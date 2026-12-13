@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { createTownFloor } from './town-floor.js';
 
-// FarmInstance uses this server height for the Rift halls. The BSP also
-// contains a lower layer under the visible stone floor at the same X/Y.
+// FarmInstance uses this server height for the Rift halls. In parts of each
+// hall the visible tiles and grates are separate from the collision BSP.
 const HALL_REFERENCE_Z = -6752;
 
 // The compiled BSP retains the actual wall openings and floor heights even
@@ -19,6 +19,8 @@ export function createRiftScene(meshes, rooms, origin, scale, limitRendering = f
   const ray = new THREE.Raycaster();
   const eye = new THREE.Vector3(), end = new THREE.Vector3();
   const sampleFloor = createTownFloor(surfaces, origin, scale, { maxBelow: 112, maxAbove: 48 });
+  const sampleHallFloor = createTownFloor(meshes.filter((mesh) => mesh.visible !== false && !mesh.userData.riftEffect),
+    origin, scale, { maxBelow: 112, maxAbove: 16, preferHighest: true, referenceZ: HALL_REFERENCE_Z });
   const floorCache = new WeakMap();
   const roomAt = (x, y) => rooms.find(([left, bottom, right, top]) => x >= left && x < right && y >= bottom && y < top);
   const roomDrawLists = new Map();
@@ -68,7 +70,7 @@ export function createRiftScene(meshes, rooms, origin, scale, limitRendering = f
     const previous = floorCache.get(position);
     if (previous && previous.x === x && previous.y === y && previous.z === z) return previous.floor;
     const room = roomAt(x, y);
-    const hit = sampleFloor(x, y, room ? Math.max(z, HALL_REFERENCE_Z) : z);
+    const hit = (room ? sampleHallFloor(x, y, HALL_REFERENCE_Z) : null) ?? sampleFloor(x, y, z);
     // Reuse a confirmed floor only across small gaps in the same room.
     const confirmed = hit === null ? previous?.confirmed : { x, y, z, room, floor: hit };
     const nearbyFloor = confirmed && room && confirmed.room === room

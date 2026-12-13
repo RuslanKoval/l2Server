@@ -1,6 +1,6 @@
 // Locate the visible floor in an exported scene independently of server
 // movement. Index triangles once so actor placement needs no per-frame raycast.
-export function createTownFloor(meshes, anchor, scale, { maxBelow = 80, maxAbove = 80 } = {}) {
+export function createTownFloor(meshes, anchor, scale, { maxBelow = 80, maxAbove = 80, preferHighest = false, referenceZ = null } = {}) {
   const grid = new Map();
   const cellSize = 4;
   for (const { geometry } of meshes) {
@@ -14,6 +14,9 @@ export function createTownFloor(meshes, anchor, scale, { maxBelow = 80, maxAbove
       const x = positions.getX(a), y = positions.getY(a), z = positions.getZ(a);
       const bx = positions.getX(b), by = positions.getY(b), bz = positions.getZ(b);
       const cx = positions.getX(c), cy = positions.getY(c), cz = positions.getZ(c);
+      if (referenceZ !== null
+        && (anchor[2] + Math.min(y, by, cy) / scale > referenceZ + maxAbove
+          || anchor[2] + Math.max(y, by, cy) / scale < referenceZ - maxBelow)) continue;
       const ux = bx - x, uy = by - y, uz = bz - z;
       const vx = cx - x, vy = cy - y, vz = cz - z;
       const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
@@ -44,7 +47,7 @@ export function createTownFloor(meshes, anchor, scale, { maxBelow = 80, maxAbove
       const v = (t.ux * dz - t.uz * dx) / t.area;
       if (u < -1e-5 || v < -1e-5 || u + v > 1 + 1e-5) continue;
       const height = anchor[2] + (t.y + u * t.uy + v * t.vy) / scale;
-      const delta = serverZ === null ? -height : Math.abs(height - expected);
+      const delta = preferHighest || serverZ === null ? -height : Math.abs(height - expected);
       if ((serverZ !== null && (height < serverZ - maxBelow || height > serverZ + maxAbove)) || delta >= distance) continue;
       floor = height;
       distance = delta;
