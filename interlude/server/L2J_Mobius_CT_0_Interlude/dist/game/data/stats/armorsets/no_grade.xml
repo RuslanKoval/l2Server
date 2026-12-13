@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/armorSets.xsd">
+	<!-- NO GRADE Armor Sets -->
+	<set id="1">
+		<chest id="23" /> <!-- Wooden Breastplate -->
+		<legs id="2386" /> <!-- Wooden Gaiters -->
+		<head id="43" /> <!-- Wooden Helmet -->
+		<skill id="3006" level="1" /> <!-- Equip Set Items -->
+		<skill id="3500" level="1" /> <!-- Wooden Set -->
+	</set>
+	<set id="2">
+		<chest id="1101" /> <!-- Tunic of Devotion -->
+		<legs id="1104" /> <!-- Stockings of Devotion -->
+		<head id="44" /> <!-- Leather Helmet -->
+		<skill id="3006" level="1" /> <!-- Equip Set Items -->
+		<skill id="3501" level="1" /> <!-- Devotion Set -->
+	</set>
+	<!-- Custom No-Grade Sets (101 - 109) -->
+	<set id="101">
+		<chest id="25" /> <!-- Piece Bone Breastplate -->
+		<legs id="32" /> <!-- Piece Bone Gaiters -->
+		<head id="44" /> <!-- Leather Helmet -->
+		<shield id="102" /> <!-- Round Shield -->
+		<skill id="3006" level="1" /> <!-- Equip Set Items -->
+		<skill id="50101" level="1" /> <!-- Piece Bone Set -->
+		<shield_skill id="50151" level="1" /> <!-- Equipped with Shield -->
+		<con val="1" />
+	</set>
+	<set id="102">
+		<chest id="26" /> <!-- Bronze Breastplate -->
+		<legs id="34" /> <!-- Bronze Gaiters -->
+		<head id="1148" /> <!-- Hard Leather Helmet -->
+		<shield id="625" /> <!-- Bone Shield -->
+		<skill id="3006" level="1" /> <!-- Equip Set Items -->
+		<skill id="50102" level="1" /> <!-- Bronze Set -->
+		<shield_skill id="50151" level="1" /> <!-- Equipped with Shield -->
+		<str val="1" />
+	</set>
+	<set id="103">
+		<chest id="22" /> <!-- Leather Shirt -->
+		<legs id="29" /> <!-- Leather Pants -->
+		<head id="42" /> <!-- Leather Cap -->
+		<skill id="3006" level="1" /> <!-- Equip Set Items -->
+		<skill id="50103" level="1" /> <!-- Leather Set -->
+	</set>
+	<set id="104">
+		<chest id="24" /> <!-- Bone Breastplate -->
+		<legs id="31" /> <!-- Bone Gaiters -->
+		<head id="44" /> <!-- Leather Helmet -->
+		<skill id="3006" level="1" /> <!-- Equip Set Items -->
+		<skill id="50104" level="1" /> <!-- Bone Set -->
+	</set>
+	<set id="105">
+		<chest id="27" /> <!-- Hard Leather Shirt -->
+		<legs id="33" /> <!-- Hard Leather Gaiters -->
+		<head id="1148" /> <!-- Hard Leather Helmet -->
+		<skill id="3006" level="1" /> <!-- Equip Set Items -->
+		<skill id="50105" level="1" /> <!-- Hard Leather Set -->
+		<dex val="1" />
+	</set>
+	<set id="106">
+		<chest id="1100" /> <!-- Cotton Tunic -->
+		<legs id="1103" /> <!-- Cotton Stockings -->
+		<head id="41" /> <!-- Cloth Cap -->
+		<skill id="3006" level="1" /> <!-- Equip Set Items -->
+		<skill id="50106" level="1" /> <!-- Cotton Tunic Set -->
+	</set>
+	<set id="107">
+		<chest id="429" /> <!-- Leather Tunic -->
+		<legs id="464" /> <!-- Leather Stockings -->
+		<head id="42" /> <!-- Leather Cap -->
+		<skill id="3006" level="1" /> <!-- Equip Set Items -->
+		<skill id="50107" level="1" /> <!-- Leather Tunic Set -->
+	</set>
+	<set id="108">
+		<chest id="1102" /> <!-- Tunic of Magic -->
+		<legs id="1105" /> <!-- Stockings of Magic -->
+		<head id="1148" /> <!-- Hard Leather Helmet -->
+		<skill id="3006" level="1" /> <!-- Equip Set Items -->
+		<skill id="50108" level="1" /> <!-- Magic Tunic Set -->
+		<int val="1" />
+	</set>
+	<set id="109">
+		<chest id="431" /> <!-- Robe of Magic -->
+		<head id="1148" /> <!-- Hard Leather Helmet -->
+		<gloves id="51" /> <!-- Bracer -->
+		<skill id="3006" level="1" /> <!-- Equip Set Items -->
+		<skill id="50109" level="1" /> <!-- Robe of Magic Set -->
+		<wit val="1" />
+	</set>
+</list>

@@ -1,0 +1,60 @@
+services:
+  db:
+    image: mariadb:10.11
+    container_name: l2-interlude-db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: l2jmobiusinterlude
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Set MARIADB_ROOT_PASSWORD}
+      MARIADB_USER: l2
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:?Set MARIADB_PASSWORD}
+    ports:
+      - "3307:3306"
+    volumes:
+      - l2_interlude_db_data:/var/lib/mysql
+      - ./db-init:/docker-entrypoint-initdb.d:ro
+      - ./server/L2J_Mobius_CT_0_Interlude/dist/db_installer/sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h localhost -uroot -p\"$$MARIADB_ROOT_PASSWORD\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  login:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: l2-interlude-login
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    working_dir: /opt/l2/login
+    command: ["java", "-server", "-Dfile.encoding=UTF-8", "-Djava.awt.headless=true", "-Dorg.slf4j.simpleLogger.log.com.zaxxer.hikari=warn", "-XX:+UseZGC", "-Xms128m", "-Xmx256m", "-jar", "../libs/LoginServer.jar"]
+    ports:
+      - "2106:2106"
+    volumes:
+      - ./server/L2J_Mobius_CT_0_Interlude/dist/login/config:/opt/l2/login/config
+
+  game:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: l2-interlude-game
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      login:
+        condition: service_started
+    working_dir: /opt/l2/game
+    command: ["java", "-server", "-Dfile.encoding=UTF-8", "-Djava.awt.headless=true", "-Djava.util.logging.manager=org.l2jmobius.log.ServerLogManager", "-Dorg.slf4j.simpleLogger.log.com.zaxxer.hikari=warn", "-XX:+UseZGC", "-Xms1g", "-Xmx2g", "-jar", "../libs/GameServer.jar"]
+    ports:
+      - "7777:7777"
+      - "127.0.0.1:8085:8085"
+    volumes:
+      - ./server/L2J_Mobius_CT_0_Interlude/dist/game/config:/opt/l2/game/config
+      - ./server/L2J_Mobius_CT_0_Interlude/dist/game/data:/opt/l2/game/data
+
+volumes:
+  l2_interlude_db_data:

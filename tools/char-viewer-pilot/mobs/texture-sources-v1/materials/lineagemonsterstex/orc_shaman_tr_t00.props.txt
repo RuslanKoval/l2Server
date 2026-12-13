@@ -1,0 +1,6 @@
+Material = Shader'orc_shaman.orc_shaman_t00_op'
+FallbackMaterial = None
+DefaultMaterial = None
+SurfaceType = 0
+bUseTextureAsHeat = false
+HeatMaterial = None

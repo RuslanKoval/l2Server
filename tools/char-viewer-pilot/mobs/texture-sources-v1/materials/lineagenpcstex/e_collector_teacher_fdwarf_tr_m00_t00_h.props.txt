@@ -1,0 +1,6 @@
+Material = Shader'e_collector_teacher_FDwarf.e_collector_teacher_FDwarf_m00_t00_h_op'
+FallbackMaterial = None
+DefaultMaterial = None
+SurfaceType = 0
+bUseTextureAsHeat = false
+HeatMaterial = None

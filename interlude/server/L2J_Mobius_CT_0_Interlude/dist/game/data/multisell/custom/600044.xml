@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A-Grade All Armor Sets -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/multisell.xsd">
+	<npcs>
+		<npc>-1</npc> <!-- CB -->
+	</npcs>
+	<!-- HEAVY - Dark Crystal Breastplate (Set #39) -->
+	<item>
+		<ingredient count="12800000" id="57" /> <!-- Adena -->
+		<production count="1" id="365" /> <!-- Dark Crystal Breastplate -->
+		<production count="1" id="388" /> <!-- Dark Crystal Gaiters -->
+		<production count="1" id="512" /> <!-- Dark Crystal Helmet -->
+		<production count="1" id="5765" /> <!-- Dark Crystal Gloves - Heavy Armor -->
+		<production count="1" id="5777" /> <!-- Dark Crystal Boots - Heavy Armor -->
+		<production count="1" id="641" /> <!-- Dark Crystal Shield -->
+	</item>
+	<!-- HEAVY - Tallum Plate Armor (Set #40) -->
+	<item>
+		<ingredient count="10830000" id="57" /> <!-- Adena -->
+		<production count="1" id="2382" /> <!-- Tallum Plate Armor -->
+		<production count="1" id="547" /> <!-- Tallum Helm -->
+		<production count="1" id="5768" /> <!-- Tallum Gloves - Heavy Armor -->
+		<production count="1" id="5780" /> <!-- Tallum Boots - Heavy Armor -->
+	</item>
+	<!-- HEAVY - Apella Plate Armor (Set #62) -->
+	<item>
+		<ingredient count="11575200" id="57" /> <!-- Adena -->
+		<production count="1" id="7861" /> <!-- Apella Plate Armor -->
+		<production count="1" id="7860" /> <!-- Apella Helm -->
+		<production count="1" id="7862" /> <!-- Apella Gauntlet - Heavy Armor -->
+		<production count="1" id="7863" /> <!-- Apella Solleret - Heavy Armor -->
+	</item>
+	<!-- HEAVY - Armor of Nightmare (Set #46) -->
+	<item>
+		<ingredient count="18310000" id="57" /> <!-- Adena -->
+		<production count="1" id="374" /> <!-- Armor of Nightmare -->
+		<production count="1" id="2418" /> <!-- Helm of Nightmare -->
+		<production count="1" id="5771" /> <!-- Gauntlets of Nightmare - Heavy Armor -->
+		<production count="1" id="5783" /> <!-- Boots of Nightmare - Heavy Armor -->
+		<production count="1" id="2498" /> <!-- Shield of Nightmare -->
+	</item>
+	<!-- HEAVY - Majestic Plate Armor (Set #47) -->
+	<item>
+		<ingredient count="16460000" id="57" /> <!-- Adena -->
+		<production count="1" id="2383" /> <!-- Majestic Plate Armor -->
+		<production count="1" id="2419" /> <!-- Majestic Circlet -->
+		<production count="1" id="5774" /> <!-- Majestic Gauntlets - Heavy Armor -->
+		<production count="1" id="5786" /> <!-- Majestic Boots - Heavy Armor -->
+	</item>
+	<!-- LIGHT - Dark Crystal Leather Armor (Set #41) -->
+	<item>
+		<ingredient count="9700000" id="57" /> <!-- Adena -->
+		<production count="1" id="2385" /> <!-- Dark Crystal Leather Armor -->
+		<production count="1" id="2389" /> <!-- Dark Crystal Leggings -->
+		<production count="1" id="512" /> <!-- Dark Crystal Helmet -->
+		<production count="1" id="5766" /> <!-- Dark Crystal Gloves - Light Armor -->
+		<production count="1" id="5778" /> <!-- Dark Crystal Boots - Light Armor -->
+	</item>
+	<!-- LIGHT - Tallum Leather Armor (Set #42) -->
+	<item>
+		<ingredient count="9140000" id="57" /> <!-- Adena -->
+		<production count="1" id="2393" /> <!-- Tallum Leather Armor -->
+		<production count="1" id="547" /> <!-- Tallum Helm -->
+		<production count="1" id="5769" /> <!-- Tallum Gloves - Light Armor -->
+		<production count="1" id="5781" /> <!-- Tallum Boots - Light Armor -->
+	</item>
+	<!-- LIGHT - Apella Brigandine (Set #63) -->
+	<item>
+		<ingredient count="9694100" id="57" /> <!-- Adena -->
+		<production count="1" id="7864" /> <!-- Apella Brigandine -->
+		<production count="1" id="7860" /> <!-- Apella Helm -->
+		<production count="1" id="7865" /> <!-- Apella Leather Gloves - Light Armor -->
+		<production count="1" id="7866" /> <!-- Apella Boots - Light Armor -->
+	</item>
+	<!-- LIGHT - Leather Armor of Nightmare (Set #48) -->
+	<item>
+		<ingredient count="13890000" id="57" /> <!-- Adena -->
+		<production count="1" id="2394" /> <!-- Leather Armor of Nightmare -->
+		<production count="1" id="2418" /> <!-- Helm of Nightmare -->
+		<production count="1" id="5772" /> <!-- Gauntlets of Nightmare - Light Armor -->
+		<production count="1" id="5784" /> <!-- Boots of Nightmare - Light Armor -->
+	</item>
+	<!-- LIGHT - Majestic Leather Armor (Set #49) -->
+	<item>
+		<ingredient count="13890000" id="57" /> <!-- Adena -->
+		<production count="1" id="2395" /> <!-- Majestic Leather Armor -->
+		<production count="1" id="2419" /> <!-- Majestic Circlet -->
+		<production count="1" id="5775" /> <!-- Majestic Gauntlets - Light Armor -->
+		<production count="1" id="5787" /> <!-- Majestic Boots - Light Armor -->
+	</item>
+	<!-- MAGIC - Tallum Tunic (Set #43) -->
+	<item>
+		<ingredient count="9700000" id="57" /> <!-- Adena -->
+		<production count="1" id="2400" /> <!-- Tallum Tunic -->
+		<production count="1" id="2405" /> <!-- Tallum Stockings -->
+		<production count="1" id="547" /> <!-- Tallum Helm -->
+		<production count="1" id="5770" /> <!-- Tallum Gloves - Robe -->
+		<production count="1" id="5782" /> <!-- Tallum Boots - Robe -->
+	</item>
+	<!-- MAGIC - Dark Crystal Robe (Set #44) -->
+	<item>
+		<ingredient count="9140000" id="57" /> <!-- Adena -->
+		<production count="1" id="2407" /> <!-- Dark Crystal Robe -->
+		<production count="1" id="512" /> <!-- Dark Crystal Helmet -->
+		<production count="1" id="5767" /> <!-- Dark Crystal Gloves - Robe -->
+		<production count="1" id="5779" /> <!-- Dark Crystal Boots - Robe -->
+	</item>
+	<!-- MAGIC - Apella Doublet (Set #64) -->
+	<item>
+		<ingredient count="9694100" id="57" /> <!-- Adena -->
+		<production count="1" id="7867" /> <!-- Apella Doublet -->
+		<production count="1" id="7860" /> <!-- Apella Helm -->
+		<production count="1" id="7868" /> <!-- Apella Silk Gloves - Robe -->
+		<production count="1" id="7869" /> <!-- Apella Sandals - Robe -->
+	</item>
+	<!-- MAGIC - Robe of Nightmare (Set #50) -->
+	<item>
+		<ingredient count="13890000" id="57" /> <!-- Adena -->
+		<production count="1" id="2408" /> <!-- Robe of Nightmare -->
+		<production count="1" id="2418" /> <!-- Helm of Nightmare -->
+		<production count="1" id="5773" /> <!-- Gauntlets of Nightmare - Robe -->
+		<production count="1" id="5785" /> <!-- Boots of Nightmare - Robe -->
+	</item>
+	<!-- MAGIC - Majestic Robe (Set #51) -->
+	<item>
+		<ingredient count="13890000" id="57" /> <!-- Adena -->
+		<production count="1" id="2409" /> <!-- Majestic Robe -->
+		<production count="1" id="2419" /> <!-- Majestic Circlet -->
+		<production count="1" id="5776" /> <!-- Majestic Gauntlets - Robe -->
+		<production count="1" id="5788" /> <!-- Majestic Boots - Robe -->
+	</item>
+</list>

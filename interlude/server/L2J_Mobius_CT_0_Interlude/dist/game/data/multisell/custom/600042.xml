@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- C-Grade All Armor Sets -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/multisell.xsd">
+	<npcs>
+		<npc>-1</npc> <!-- CB -->
+	</npcs>
+	<!-- HEAVY - Chain Mail Shirt (Set #13) -->
+	<item>
+		<ingredient count="1395000" id="57" /> <!-- Adena -->
+		<production count="1" id="354" /> <!-- Chain Mail Shirt -->
+		<production count="1" id="381" /> <!-- Chain Gaiters -->
+		<production count="1" id="2413" /> <!-- Chain Hood -->
+		<production count="1" id="2495" /> <!-- Chain Shield -->
+		<production count="1" id="2453" /> <!-- Chain Gloves -->
+		<production count="1" id="2429" /> <!-- Chain Boots -->
+	</item>
+	<!-- HEAVY - Dwarven Chain Mail Shirt (Set #124) -->
+	<item>
+		<ingredient count="1732000" id="57" /> <!-- Adena -->
+		<production count="1" id="355" /> <!-- Dwarven Chain Mail Shirt -->
+		<production count="1" id="382" /> <!-- Dwarven Chain Gaiters -->
+		<production count="1" id="500" /> <!-- Great Helmet -->
+		<production count="1" id="2456" /> <!-- Dwarven Chain Gloves -->
+		<production count="1" id="2432" /> <!-- Dwarven Chain Boots -->
+		<production count="1" id="2496" /> <!-- Dwarven Chain Shield -->
+	</item>
+	<!-- HEAVY - Composite Armor (Set #19) -->
+	<item>
+		<ingredient count="2311000" id="57" /> <!-- Adena -->
+		<production count="1" id="60" /> <!-- Composite Armor -->
+		<production count="1" id="517" /> <!-- Composite Helmet -->
+		<production count="1" id="107" /> <!-- Composite Shield -->
+		<production count="1" id="64" /> <!-- Composite Boots -->
+	</item>
+	<!-- HEAVY - Full Plate Armor (Set #23) -->
+	<item>
+		<ingredient count="3717000" id="57" /> <!-- Adena -->
+		<production count="1" id="356" /> <!-- Full Plate Armor -->
+		<production count="1" id="2414" /> <!-- Full Plate Helmet -->
+		<production count="1" id="2497" /> <!-- Full Plate Shield -->
+		<production count="1" id="2462" /> <!-- Full Plate Gauntlets -->
+		<production count="1" id="2438" /> <!-- Full Plate Boots -->
+	</item>
+	<!-- LIGHT - Mithril Shirt (Set #12) -->
+	<item>
+		<ingredient count="868000" id="57" /> <!-- Adena -->
+		<production count="1" id="397" /> <!-- Mithril Shirt -->
+		<production count="1" id="2387" /> <!-- Reinforced Mithril Gaiters -->
+		<production count="1" id="62" /> <!-- Reinforced Mithril Boots -->
+		<production count="1" id="2452" /> <!-- Reinforced Mithril Gloves -->
+	</item>
+	<!-- LIGHT - Plated Leather (Set #15) -->
+	<item>
+		<ingredient count="1000000" id="57" /> <!-- Adena -->
+		<production count="1" id="398" /> <!-- Plated Leather -->
+		<production count="1" id="418" /> <!-- Plated Leather Gaiters -->
+		<production count="1" id="2431" /> <!-- Plated Leather Boots -->
+		<production count="1" id="2455" /> <!-- Plated Leather Gloves -->
+	</item>
+	<!-- LIGHT - Rind Leather Armor (Set #125) -->
+	<item>
+		<ingredient count="1107000" id="57" /> <!-- Adena -->
+		<production count="1" id="399" /> <!-- Rind Leather Armor -->
+		<production count="1" id="419" /> <!-- Rind Leather Gaiters -->
+		<production count="1" id="2458" /> <!-- Rind Leather Gloves -->
+		<production count="1" id="2434" /> <!-- Rind Leather Boots -->
+	</item>
+	<!-- LIGHT - Theca Leather Armor (Set #21) -->
+	<item>
+		<ingredient count="1891000" id="57" /> <!-- Adena -->
+		<production count="1" id="400" /> <!-- Theca Leather Armor -->
+		<production count="1" id="420" /> <!-- Theca Leather Gaiters -->
+		<production count="1" id="2436" /> <!-- Theca Leather Boots -->
+		<production count="1" id="2460" /> <!-- Theca Leather Gloves -->
+	</item>
+	<!-- LIGHT - Drake Leather Armor (Set #22) -->
+	<item>
+		<ingredient count="2286000" id="57" /> <!-- Adena -->
+		<production count="1" id="401" /> <!-- Drake Leather Armor -->
+		<production count="1" id="2437" /> <!-- Drake Leather Boots -->
+		<production count="1" id="2461" /> <!-- Drake Leather Gloves -->
+	</item>
+	<!-- MAGIC - Karmian Tunic (Set #14) -->
+	<item>
+		<ingredient count="868000" id="57" /> <!-- Adena -->
+		<production count="1" id="439" /> <!-- Karmian Tunic -->
+		<production count="1" id="471" /> <!-- Karmian Stockings -->
+		<production count="1" id="2454" /> <!-- Karmian Gloves -->
+		<production count="1" id="2430" /> <!-- Karmian Boots -->
+	</item>
+	<!-- MAGIC - Demon's Tunic (Set #20) -->
+	<item>
+		<ingredient count="1686000" id="57" /> <!-- Adena -->
+		<production count="1" id="441" /> <!-- Demon's Tunic -->
+		<production count="1" id="472" /> <!-- Demon's Stockings -->
+		<production count="1" id="2459" /> <!-- Demon's Gloves -->
+		<production count="1" id="2435" /> <!-- Demon's Boots -->
+	</item>
+	<!-- MAGIC - Divine Tunic (Set #24) -->
+	<item>
+		<ingredient count="2457000" id="57" /> <!-- Adena -->
+		<production count="1" id="442" /> <!-- Divine Tunic -->
+		<production count="1" id="473" /> <!-- Divine Stockings -->
+		<production count="1" id="2463" /> <!-- Divine Gloves -->
+		<production count="1" id="603" /> <!-- Divine Boots -->
+	</item>
+	<!-- MAGIC - Robe of Seal (Set #126) -->
+	<item>
+		<ingredient count="994000" id="57" /> <!-- Adena -->
+		<production count="1" id="440" /> <!-- Robe of Seal -->
+		<production count="1" id="2457" /> <!-- Gloves of Seal -->
+		<production count="1" id="2433" /> <!-- Boots of Seal -->
+	</item>
+</list>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="FakePlayers_Giran">
+		<npc id="80000" x="83485" y="147998" z="-3407" heading="23509" respawnDelay="60" /> <!-- Evi -->
+		<npc id="80001" x="82920" y="148050" z="-3469" heading="16000" respawnDelay="60" /> <!-- Aurelius -->
+		<npc id="80002" x="83110" y="148150" z="-3469" heading="48000" respawnDelay="60" /> <!-- Selena -->
+		<npc id="80003" x="82780" y="147720" z="-3469" heading="8000" respawnDelay="60" /> <!-- Valkor -->
+		<npc id="80004" x="83290" y="147720" z="-3469" heading="32000" respawnDelay="60" /> <!-- Lyra -->
+		<npc id="80005" x="82850" y="148360" z="-3469" heading="55000" respawnDelay="60" /> <!-- Kaelen -->
+		<npc id="80006" x="83320" y="148320" z="-3469" heading="40000" respawnDelay="60" /> <!-- Korgath -->
+		<npc id="80007" x="82620" y="147950" z="-3469" heading="12000" respawnDelay="60" /> <!-- Bram -->
+	</spawn>
+	<spawn name="FakePlayers_Varka">
+		<npc id="81001" x="121388" y="-38689" z="-3854" heading="0" respawnDelay="60" /> <!-- Gladus -->
+		<npc id="81002" x="125721" y="-37947" z="-3742" heading="16384" respawnDelay="60" /> <!-- Hawke -->
+	</spawn>
+	<spawn name="FakePlayers_Ketra">
+		<npc id="81003" x="137734" y="-90379" z="-3610" heading="0" respawnDelay="60" /> <!-- Ignis -->
+		<npc id="81004" x="137839" y="-87200" z="-3992" heading="32768" respawnDelay="60" /> <!-- Vex -->
+	</spawn>
+	<spawn name="FakePlayers_Primeval">
+		<npc id="81005" x="5527" y="-19686" z="-3568" heading="0" respawnDelay="60" /> <!-- Grom -->
+		<npc id="81006" x="6057" y="-17409" z="-3672" heading="16384" respawnDelay="60" /> <!-- Moros -->
+	</spawn>
+</list>

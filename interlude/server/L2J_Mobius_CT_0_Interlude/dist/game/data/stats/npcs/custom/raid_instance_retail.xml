@@ -1,0 +1,2555 @@
+<?xml version='1.0' encoding='utf-8'?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
+<!-- Instance copies of retail world raid bosses for the .rb Raid Instance: own ids keep world respawn timers untouched. -->
+	<npc id="50611" level="20" type="RaidBoss" name="Discarded Guardian" title="Instance Raid" displayId="25372" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="SelfRangeCancel_a" id="4177" level="2" /> <!-- BOSS Cancel Magic -->
+			<skill name="SelfBuff_a" id="4173" level="2" /> <!-- BOSS Might -->
+			<skill name="PhysicalSpecial_a" id="4733" level="2" /> <!-- BOSS Mortal Blow -->
+			<skill name="SelfRangePhysicalSpecial_a" id="4172" level="2" /> <!-- Stun -->
+		</parameters>
+		<race>CONSTRUCT</race>
+		<sex>MALE</sex>
+		<acquire exp="436632" sp="37265" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="73694.3721507883" hpRegen="41.3500808058837" mp="192" mpRegen="1.2" />
+			<attack physical="97.6503288577427" magical="9.52955003556756" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="260.61147" magical="127.14" evasion="-18" />
+			<speed>
+				<walk ground="23" />
+				<run ground="190" />
+			</speed>
+			<hitTime>410</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4172" level="2" /> <!-- Shock -->
+			<skill id="4173" level="2" /> <!-- BOSS Might -->
+			<skill id="4177" level="2" /> <!-- BOSS Cancel Magic -->
+			<skill id="4273" level="3" /> <!-- Resist Daggers -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4416" level="2" /> <!-- Magic Creatures -->
+			<skill id="4444" level="2" /> <!-- Greater Resist Bow Weapons -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4733" level="2" /> <!-- BOSS Mortal Blow -->
+			<skill id="4933" level="1" /> <!-- Raid Boss - Level 20 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="10.837">
+					<item id="123" min="1" max="1" chance="50" /> <!-- Saber -->
+					<item id="5285" min="1" max="1" chance="50" /> <!-- Heavy Sword -->
+				</group>
+				<group chance="53.5198">
+					<item id="391" min="2" max="4" chance="29.3985" /> <!-- Puma Skin Shirt -->
+					<item id="413" min="1" max="3" chance="70.6015" /> <!-- Puma Skin Gaiters -->
+				</group>
+				<group chance="92.6555">
+					<item id="2017" min="8" max="22" chance="10.595" /> <!-- Saber Blade -->
+					<item id="5531" min="4" max="12" chance="25.0986" /> <!-- Heavy Sword Edge -->
+					<item id="955" min="1" max="1" chance="41.3398" /> <!-- Scroll: Enchant Weapon (Grade D) -->
+					<item id="956" min="8" max="22" chance="22.9667" /> <!-- Scroll: Enchant Armor (Grade D) -->
+				</group>
+				<group chance="7.98">
+					<item id="6387" min="24" max="72" chance="100" /> <!-- Blessed Scroll of Resurrection for Pets -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="20" />
+			<height normal="40.3" />
+		</collision>
+	</npc>
+	<npc id="50612" level="21" type="RaidBoss" name="Kaysha Herald of Icarus" title="Instance Raid" displayId="25380" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25381" count="1" respawnTime="360" weightPoint="1" /> <!-- Nightmare Flyer -->
+				<npc id="25382" count="4" respawnTime="360" weightPoint="1" /> <!-- Hostile Flyer -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm03_A" />
+			<skill name="DDMagic_a" id="4192" level="2" /> <!-- BOSS HP Drain -->
+			<skill name="SelfRangeDebuff_a" id="4188" level="2" /> <!-- Bleed -->
+			<skill name="SelfRangeDebuffAnother_a" id="4187" level="2" /> <!-- Decrease Speed -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>FEMALE</sex>
+		<acquire exp="578451" sp="45688" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="37886.4853669374" hpRegen="16.8269664693931" mp="205.2" mpRegen="1.5" />
+			<attack physical="53.1275788089434" magical="3.16860505219161" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="269.19177" magical="131.32" evasion="-18" />
+			<speed>
+				<walk ground="60" />
+				<run ground="190" />
+			</speed>
+			<hitTime>840</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4187" level="2" /> <!-- Decrease Speed -->
+			<skill id="4188" level="2" /> <!-- Bleed -->
+			<skill id="4192" level="2" /> <!-- BOSS HP Drain -->
+			<skill id="4278" level="1" /> <!-- Dark Attack -->
+			<skill id="4333" level="5" /> <!-- Resist Dark Attack -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4936" level="1" /> <!-- Raid Boss - Level 21 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="15.9449">
+					<item id="292" min="1" max="1" chance="100" /> <!-- Pike -->
+				</group>
+				<group chance="61.6454">
+					<item id="392" min="1" max="1" chance="55.5803" /> <!-- Lion Skin Shirt -->
+					<item id="414" min="1" max="3" chance="44.4197" /> <!-- Lion Skin Gaiters -->
+				</group>
+				<group chance="78.2643">
+					<item id="955" min="1" max="1" chance="56.6929" /> <!-- Scroll: Enchant Weapon (Grade D) -->
+					<item id="956" min="8" max="22" chance="31.4961" /> <!-- Scroll: Enchant Armor (Grade D) -->
+					<item id="6387" min="24" max="72" chance="11.811" /> <!-- Blessed Scroll of Resurrection for Pets -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="43.2" />
+		</collision>
+	</npc>
+	<npc id="50613" level="24" type="RaidBoss" name="Langk Matriarch Rashkos" title="Instance Raid" displayId="25127" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="SelfRangeCancel_a" id="4177" level="3" /> <!-- BOSS Cancel Magic -->
+			<skill name="SelfBuff_a" id="4175" level="3" /> <!-- BOSS Haste -->
+			<skill name="PhysicalSpecial_a" id="4732" level="3" /> <!-- BOSS Mortal Blow -->
+			<skill name="SelfRangePhysicalSpecial_a" id="4172" level="3" /> <!-- Stun -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="124" /> <!-- rhand: Two-Handed Sword -->
+		<acquire exp="723779" sp="67853" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="83501.9913811124" hpRegen="44.9019254294477" mp="245.52" mpRegen="1.5" />
+			<attack physical="136.640905723798" magical="17.2030105157932" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="296.12757" magical="144.46" evasion="-18" />
+			<speed>
+				<walk ground="56" />
+				<run ground="170" />
+			</speed>
+			<hitTime>650</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4172" level="3" /> <!-- Shock -->
+			<skill id="4175" level="3" /> <!-- BOSS Haste -->
+			<skill id="4177" level="3" /> <!-- BOSS Cancel Magic -->
+			<skill id="4414" level="3" /> <!-- Light Armor Type -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4732" level="3" /> <!-- BOSS Mortal Blow -->
+			<skill id="4838" level="1" /> <!-- Raid Boss - Level 24 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="20.2414">
+					<item id="222" min="1" max="1" chance="100" /> <!-- Poniard Dagger -->
+				</group>
+				<group chance="44.4861">
+					<item id="46" min="2" max="4" chance="65.1163" /> <!-- Bronze Helmet -->
+					<item id="627" min="4" max="12" chance="34.8837" /> <!-- Aspis -->
+				</group>
+				<group chance="87.6191">
+					<item id="955" min="1" max="1" chance="64.2856" /> <!-- Scroll: Enchant Weapon (Grade D) -->
+					<item id="6575" min="1" max="1" chance="3.57148" /> <!-- Blessed Scroll: Enchant Weapon (Grade D) -->
+					<item id="6576" min="1" max="1" chance="32.1429" /> <!-- Blessed Scroll: Enchant Armor (Grade D) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="19" />
+			<height normal="57" />
+		</collision>
+	</npc>
+	<npc id="50614" level="25" type="RaidBoss" name="Pan Dryad" title="Instance Raid" displayId="25019" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="SelfRangeCancel_a" id="4177" level="2" /> <!-- BOSS Cancel Magic -->
+			<skill name="SelfBuff_a" id="4175" level="2" /> <!-- BOSS Haste -->
+			<skill name="PhysicalSpecial_a" id="4732" level="2" /> <!-- BOSS Mortal Blow -->
+			<skill name="SelfRangePhysicalSpecial_a" id="4172" level="2" /> <!-- Stun -->
+		</parameters>
+		<race>FAIRY</race>
+		<sex>MALE</sex>
+		<equipment rhand="291" /> <!-- rhand: Trident -->
+		<acquire exp="730469" sp="69595" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="86632.6170728744" hpRegen="46.0963284168942" mp="259.2" mpRegen="1.5" />
+			<attack physical="148.444637760902" magical="18.7186896910546" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="305.50599" magical="149.04" evasion="-18" />
+			<speed>
+				<walk ground="45" />
+				<run ground="170" />
+			</speed>
+			<hitTime>580</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4172" level="2" /> <!-- Shock -->
+			<skill id="4175" level="2" /> <!-- BOSS Haste -->
+			<skill id="4177" level="2" /> <!-- BOSS Cancel Magic -->
+			<skill id="4416" level="13" /> <!-- Fairies -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4732" level="2" /> <!-- BOSS Mortal Blow -->
+			<skill id="4796" level="1" /> <!-- Raid Boss - Level 25 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="8.9774">
+					<item id="316" min="1" max="1" chance="50" /> <!-- Blood of Saints -->
+					<item id="317" min="1" max="1" chance="50" /> <!-- Tome of Blood -->
+				</group>
+				<group chance="49.4336">
+					<item id="416" min="1" max="1" chance="30.7443" /> <!-- Reinforced Leather Gaiters -->
+					<item id="393" min="1" max="1" chance="19.2557" /> <!-- Mithril Banded Mail -->
+					<item id="394" min="1" max="1" chance="19.2557" /> <!-- Reinforced Leather Shirt -->
+					<item id="415" min="1" max="1" chance="30.7443" /> <!-- Mithril Banded Gaiters -->
+				</group>
+				<group chance="60.1751">
+					<item id="1939" min="24" max="72" chance="21.999" /> <!-- Mithril Banded Gaiters Material -->
+					<item id="1938" min="53" max="157" chance="7.6972" /> <!-- Mithril Banded Mail Material -->
+					<item id="2030" min="3" max="9" chance="70.3038" /> <!-- Tome of Blood Page -->
+				</group>
+				<group chance="58.6108">
+					<item id="956" min="12" max="36" chance="100" /> <!-- Scroll: Enchant Armor (Grade D) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="42" />
+			<height normal="73" />
+		</collision>
+	</npc>
+	<npc id="50615" level="25" type="RaidBoss" name="Mammon Collector Talos" title="Instance Raid" displayId="25429" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25430" count="3" respawnTime="360" weightPoint="1" /> <!-- Talos' Cohort -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="RangeHold_a" id="4197" level="2" /> <!-- Hold -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="612533" sp="52699" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="43316.3085364372" hpRegen="18.4385313667577" mp="259.2" mpRegen="1.5" />
+			<attack physical="74.2223188804512" magical="4.67967242276365" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="305.50599" magical="149.04" evasion="-18" />
+			<speed>
+				<walk ground="41" />
+				<run ground="190" />
+			</speed>
+			<hitTime>500</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4197" level="2" /> <!-- Hold -->
+			<skill id="4273" level="3" /> <!-- Resist Daggers -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4444" level="2" /> <!-- Greater Resist Bow Weapons -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4983" level="1" /> <!-- Raid Boss - Level 25 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="3.5468">
+					<item id="223" min="1" max="1" chance="25" /> <!-- Kukuri -->
+					<item id="241" min="1" max="1" chance="25" /> <!-- Shilen Knife -->
+					<item id="239" min="1" max="1" chance="25" /> <!-- Mystic Knife -->
+					<item id="238" min="1" max="1" chance="25" /> <!-- Dagger of Mana -->
+				</group>
+				<group chance="29.295">
+					<item id="415" min="1" max="1" chance="30.7442" /> <!-- Mithril Banded Gaiters -->
+					<item id="393" min="1" max="1" chance="19.2558" /> <!-- Mithril Banded Mail -->
+					<item id="394" min="1" max="1" chance="19.2558" /> <!-- Reinforced Leather Shirt -->
+					<item id="416" min="1" max="1" chance="30.7442" /> <!-- Reinforced Leather Gaiters -->
+				</group>
+				<group chance="77.8715">
+					<item id="1939" min="28" max="84" chance="34.5401" /> <!-- Mithril Banded Gaiters Material -->
+					<item id="1938" min="60" max="180" chance="12.337" /> <!-- Mithril Banded Mail Material -->
+					<item id="2028" min="3" max="9" chance="43.6075" /> <!-- Shilen Knife Edge -->
+					<item id="6575" min="1" max="1" chance="9.51542" /> <!-- Blessed Scroll: Enchant Weapon (Grade D) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="37.5" />
+		</collision>
+	</npc>
+	<npc id="50616" level="29" type="RaidBoss" name="Elf Renoa" title="Instance Raid" displayId="25095" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25096" count="3" respawnTime="360" weightPoint="1" /> <!-- Renoa's Elpy -->
+				<npc id="25097" count="1" respawnTime="360" weightPoint="1" /> <!-- Renoa's Hog -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm03_A" />
+			<skill name="RangeHold_a" id="4197" level="2" /> <!-- Hold -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<acquire exp="755659" sp="76955" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="51235.8374191156" hpRegen="20.9291966395288" mp="315.12" mpRegen="1.5" />
+			<attack physical="102.72029617436" magical="6.5563877303319" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="345.01794" magical="168.32" evasion="-18" />
+			<speed>
+				<walk ground="80" />
+				<run ground="170" />
+			</speed>
+			<hitTime>410</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4197" level="2" /> <!-- Hold -->
+			<skill id="4275" level="2" /> <!-- Sacred Attack Weak Point -->
+			<skill id="4278" level="1" /> <!-- Dark Attack -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4824" level="1" /> <!-- Raid Boss - Level 29 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="4.6382">
+					<item id="279" min="1" max="1" chance="100" /> <!-- Strengthened Long Bow -->
+				</group>
+				<group chance="25.1236">
+					<item id="395" min="1" max="1" chance="38.4614" /> <!-- Manticore Skin Shirt -->
+					<item id="417" min="1" max="1" chance="61.5386" /> <!-- Manticore Skin Gaiters -->
+				</group>
+				<group chance="54.7101">
+					<item id="1942" min="8" max="22" chance="67.2666" /> <!-- Manticore Skin Shirt Texture -->
+					<item id="1943" min="24" max="72" chance="32.7334" /> <!-- Manticore Skin Gaiters Pattern -->
+				</group>
+				<group chance="62.6083">
+					<item id="2040" min="3" max="9" chance="100" /> <!-- Strengthened Long Bow Shaft -->
+				</group>
+				<group chance="84.1745">
+					<item id="6576" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Armor (Grade D) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="7" />
+			<height normal="21" />
+		</collision>
+	</npc>
+	<npc id="50617" level="30" type="RaidBoss" name="Turek Mercenary Captain" title="Instance Raid" displayId="25004" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25005" count="3" respawnTime="360" weightPoint="1" /> <!-- Turek Mercenary Archer -->
+				<npc id="25006" count="2" respawnTime="360" weightPoint="1" /> <!-- Turek Mercenary Warrior -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm03_A" />
+			<skill name="PhysicalSpecial_b" id="4739" level="3" /> <!-- BOSS Strike -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="124" /> <!-- rhand: Two-Handed Sword -->
+		<acquire exp="1424160" sp="129276" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="70742.0690017771" hpRegen="28.5646425862605" mp="329.4" mpRegen="1.5" />
+			<attack physical="208.03648068846" magical="25.0177222049995" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="355.39281" magical="173.38" evasion="-18" />
+			<speed>
+				<walk ground="45" />
+				<run ground="170" />
+			</speed>
+			<hitTime>760</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4739" level="3" /> <!-- BOSS Strike -->
+			<skill id="4791" level="1" /> <!-- Raid Boss - Level 30 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="9.1142">
+					<item id="224" min="1" max="1" chance="50" /> <!-- Maingauche -->
+					<item id="1660" min="1" max="1" chance="50" /> <!-- Cursed Maingauche -->
+				</group>
+				<group chance="39.8095">
+					<item id="352" min="1" max="1" chance="23.8217" /> <!-- Brigandine Tunic -->
+					<item id="2378" min="1" max="1" chance="38.0891" /> <!-- Brigandine Gaiters -->
+					<item id="2377" min="1" max="1" chance="38.0891" /> <!-- Mithril Scale Gaiters -->
+				</group>
+				<group chance="58.3127">
+					<item id="2919" min="81" max="243" chance="8.90406" /> <!-- Brigandine Gaiters Material -->
+					<item id="1941" min="14" max="42" chance="34.5324" /> <!-- Brigandine Temper -->
+					<item id="2918" min="40" max="120" chance="18.0309" /> <!-- Mithril Scale Gaiters Material -->
+					<item id="2044" min="8" max="22" chance="38.5326" /> <!-- Cursed Maingauche Edge -->
+				</group>
+				<group chance="69.6975">
+					<item id="2038" min="4" max="12" chance="60.4472" /> <!-- Maingauche Edge -->
+					<item id="6387" min="60" max="180" chance="39.5528" /> <!-- Blessed Scroll of Resurrection for Pets -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="35" />
+		</collision>
+	</npc>
+	<npc id="50618" level="32" type="RaidBoss" name="Skyla" title="Instance Raid" displayId="25401" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25402" count="1" respawnTime="360" weightPoint="1" /> <!-- Retainer of Skyla -->
+				<npc id="25403" count="3" respawnTime="360" weightPoint="1" /> <!-- Follower of Skyla -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="RangeHold_a" id="4197" level="3" /> <!-- Hold -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="215" /> <!-- rhand: Doom Dagger -->
+		<acquire exp="810271" sp="71493" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="59258.1847978112" hpRegen="23.5043088957683" mp="358.32" mpRegen="1.8" />
+			<attack physical="130.100600458143" magical="10.4063066607834" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<defence physical="376.73181" magical="183.78" evasion="-18" />
+			<speed>
+				<walk ground="53" />
+				<run ground="190" />
+			</speed>
+			<hitTime>460</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4197" level="3" /> <!-- Hold -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4945" level="1" /> <!-- Raid Boss - Level 32 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="4.2148">
+					<item id="224" min="1" max="1" chance="50" /> <!-- Maingauche -->
+					<item id="1660" min="1" max="1" chance="50" /> <!-- Cursed Maingauche -->
+				</group>
+				<group chance="22.8301">
+					<item id="437" min="1" max="1" chance="38.4615" /> <!-- Mithril Tunic -->
+					<item id="470" min="1" max="1" chance="61.5385" /> <!-- Mithril Stockings -->
+				</group>
+				<group chance="69.1989">
+					<item id="1944" min="8" max="22" chance="48.3275" /> <!-- Mithril Tunic Fabric -->
+					<item id="1945" min="24" max="72" chance="23.5171" /> <!-- Mithril Stocking Design -->
+					<item id="2038" min="4" max="12" chance="28.1554" /> <!-- Maingauche Edge -->
+				</group>
+				<group chance="51.9551">
+					<item id="2044" min="2" max="4" chance="100" /> <!-- Cursed Maingauche Edge -->
+				</group>
+				<group chance="53.1184">
+					<item id="956" min="12" max="36" chance="100" /> <!-- Scroll: Enchant Armor (Grade D) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="30" grown="36" />
+			<height normal="63" grown="76" />
+		</collision>
+	</npc>
+	<npc id="50619" level="34" type="RaidBoss" name="Revenant of Sir Calibus" title="Instance Raid" displayId="25383" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25384" count="3" respawnTime="360" weightPoint="1" /> <!-- Servant of Calibus -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="RangeHold_a" id="4197" level="3" /> <!-- Hold -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="75" /> <!-- rhand: Caliburs -->
+		<acquire exp="840195" sp="76283" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="65791.6741786232" hpRegen="25.6128307622386" mp="387.72" mpRegen="1.8" />
+			<attack physical="151.742801059792" magical="12.040611940131" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="398.8458" magical="194.58" evasion="-18" />
+			<speed>
+				<walk ground="27" />
+				<run ground="190" />
+			</speed>
+			<hitTime>710</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4197" level="3" /> <!-- Hold -->
+			<skill id="4273" level="3" /> <!-- Resist Daggers -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4275" level="2" /> <!-- Sacred Attack Weak Point -->
+			<skill id="4278" level="1" /> <!-- Dark Attack -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4937" level="1" /> <!-- Raid Boss - Level 34 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="3.3334">
+					<item id="225" min="1" max="1" chance="100" /> <!-- Mithril Dagger -->
+				</group>
+				<group chance="35.752">
+					<item id="851" min="1" max="1" chance="30.8221" /> <!-- Omen Beast's Eye Earring -->
+					<item id="882" min="1" max="1" chance="46.1566" /> <!-- Mithril Ring -->
+					<item id="914" min="1" max="1" chance="23.0214" /> <!-- Necklace of Darkness -->
+				</group>
+				<group chance="77.976">
+					<item id="1905" min="81" max="243" chance="5.13389" /> <!-- Omen Beast's Eye Earring Gemstone -->
+					<item id="1906" min="40" max="120" chance="14.6904" /> <!-- Mithril Ring Wire -->
+					<item id="1907" min="14" max="42" chance="21.2418" /> <!-- Necklace of Darkness Gem -->
+					<item id="2052" min="3" max="9" chance="55.609" /> <!-- Mithril Dagger Blade -->
+					<item id="6573" min="1" max="1" chance="3.32487" /> <!-- Blessed Scroll: Enchant Weapon (Grade C) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="24" />
+			<height normal="29" />
+		</collision>
+	</npc>
+	<npc id="50620" level="35" type="RaidBoss" name="Remmel" title="Instance Raid" displayId="25041" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25042" count="3" respawnTime="360" weightPoint="1" /> <!-- Remmel's Archer -->
+				<npc id="25043" count="2" respawnTime="360" weightPoint="1" /> <!-- Remmel's Guard -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="PhysicalSpecial_b" id="4752" level="3" /> <!-- BOSS Mortal Blow -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<equipment rhand="221" lhand="109" /> <!-- rhand: Assassin Knife lhand: Shield of Solar Eclipse -->
+		<acquire exp="1018607" sp="103175" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="69449.5684546156" hpRegen="26.794392073316" mp="402.6" mpRegen="1.8" />
+			<attack physical="163.695648646951" magical="12.9299967753255" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<defence physical="410.18844" magical="200.1" evasion="-18" shield="547" shieldRate="20" />
+			<speed>
+				<walk ground="50" />
+				<run ground="170" />
+			</speed>
+			<hitTime>410</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4752" level="3" /> <!-- BOSS Mortal Blow -->
+			<skill id="4804" level="1" /> <!-- Raid Boss - Level 35 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="6.7384">
+					<item id="61" min="9" max="25" chance="18.9704" /> <!-- Mithril Gloves -->
+					<item id="2451" min="11" max="33" chance="14.6593" /> <!-- Sage's Worn Gloves -->
+					<item id="2428" min="11" max="31" chance="15.3568" /> <!-- Plate Boots -->
+					<item id="2427" min="10" max="30" chance="16.124" /> <!-- Salamander Skin Boots -->
+					<item id="1125" min="10" max="28" chance="16.9729" /> <!-- Assault Boots -->
+					<item id="607" min="9" max="27" chance="17.9167" /> <!-- Ogre Power Gauntlets -->
+				</group>
+				<group chance="89.4767">
+					<item id="2933" min="46" max="136" chance="14.5647" /> <!-- Sage's Worn Gloves Lining -->
+					<item id="2932" min="36" max="108" chance="18.4083" /> <!-- Plate Boots Design -->
+					<item id="2931" min="28" max="82" chance="24.0981" /> <!-- Salamander Skin Boot Lining -->
+					<item id="1963" min="203" max="607" chance="3.2727" /> <!-- Ogre Power Gauntlets Part -->
+					<item id="1957" min="320" max="960" chance="2.07104" /> <!-- Assault Boots Part -->
+					<item id="1949" min="112" max="336" chance="5.91696" /> <!-- Mithril Gloves Design -->
+					<item id="6574" min="1" max="1" chance="31.6682" /> <!-- Blessed Scroll: Enchant Armor (Grade C) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="30" />
+			<height normal="76" />
+		</collision>
+	</npc>
+	<npc id="50621" level="35" type="RaidBoss" name="Red Eye Captain Trakia" title="Instance Raid" displayId="25388" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25389" count="3" respawnTime="360" weightPoint="1" /> <!-- Red Eye Archer -->
+				<npc id="25390" count="2" respawnTime="360" weightPoint="1" /> <!-- Red Eye Guards -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="PhysicalSpecial_b" id="4743" level="3" /> <!-- BOSS Strike -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="70" /> <!-- rhand: Claymore -->
+		<acquire exp="854153" sp="78199" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="69449.5684546156" hpRegen="26.794392073316" mp="402.6" mpRegen="1.8" />
+			<attack physical="163.695648646951" magical="12.9299967753255" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="410.18844" magical="200.1" evasion="-18" />
+			<speed>
+				<walk ground="70" />
+				<run ground="190" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4743" level="3" /> <!-- BOSS Strike -->
+			<skill id="4939" level="1" /> <!-- Raid Boss - Level 35 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="3.3616">
+					<item id="297" min="1" max="1" chance="100" /> <!-- Glaive -->
+				</group>
+				<group chance="9.403">
+					<item id="396" min="1" max="1" chance="100" /> <!-- Salamander Skin Mail -->
+				</group>
+				<group chance="91.0214">
+					<item id="1952" min="12" max="36" chance="29.5736" /> <!-- Salamander Skin Mail Texture -->
+					<item id="2055" min="3" max="9" chance="45.8055" /> <!-- Glaive Edge -->
+					<item id="6574" min="1" max="1" chance="24.6209" /> <!-- Blessed Scroll: Enchant Armor (Grade C) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="30" />
+			<height normal="55" />
+		</collision>
+	</npc>
+	<npc id="50622" level="39" type="RaidBoss" name="Nellis' Vengeful Spirit" title="Instance Raid" displayId="25504" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25505" count="3" respawnTime="360" weightPoint="1" /> <!-- Nellis' Follower -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="RangeHold_a" id="4197" level="3" /> <!-- Hold -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="8532" /> <!-- rhand: For Monsters Only (Spinebone Sword) -->
+		<acquire exp="440000" sp="40000" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="86871.3492917109" hpRegen="32.4117473308651" mp="463.32" mpRegen="1.8" />
+			<attack physical="219.969353828243" magical="17.2993902271801" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="457.40256" magical="223.14" evasion="-18" />
+			<speed>
+				<walk ground="50" />
+				<run ground="190" />
+			</speed>
+			<hitTime>630</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4197" level="1" /> <!-- Hold -->
+			<skill id="4278" level="1" /> <!-- Dark Attack -->
+			<skill id="4333" level="3" /> <!-- Resist Dark Attack -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="5026" level="1" /> <!-- Raid Boss - Level 39 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="77.6035">
+					<item id="62" min="11" max="33" chance="0.6042" /> <!-- Mithril Boots -->
+					<item id="2429" min="12" max="34" chance="0.5779" /> <!-- Chain Boots -->
+					<item id="2430" min="12" max="36" chance="0.5538" /> <!-- Karmian Boots -->
+					<item id="2431" min="13" max="37" chance="0.5317" /> <!-- Plated Leather Boots -->
+					<item id="2432" min="13" max="39" chance="0.5112" /> <!-- Dwarven Chain Boots -->
+					<item id="2433" min="1" max="1" chance="13.2923" /> <!-- Boots of Seal -->
+					<item id="2452" min="1" max="1" chance="13.2923" /> <!-- Reinforced Mithril Gloves -->
+					<item id="2453" min="1" max="1" chance="13.2923" /> <!-- Chain Gloves -->
+					<item id="2454" min="1" max="1" chance="13.2923" /> <!-- Karmian Gloves -->
+					<item id="1958" min="220" max="660" chance="1.3184" /> <!-- Mithril Boots Design -->
+					<item id="2937" min="378" max="1134" chance="0.7673" /> <!-- Chain Boots Part -->
+					<item id="2938" min="26" max="78" chance="11.1554" /> <!-- Karmian Boots Fabric -->
+					<item id="2939" min="35" max="105" chance="8.2869" /> <!-- Plate Leather Boot Lining -->
+					<item id="2940" min="45" max="135" chance="6.4454" /> <!-- Dwarven Chain Boots Part -->
+					<item id="2941" min="56" max="168" chance="5.1793" /> <!-- Boots of Seal Pattern -->
+					<item id="2942" min="68" max="204" chance="4.2653" /> <!-- Reinforced Mithril Gloves Design -->
+					<item id="2943" min="81" max="243" chance="3.5808" /> <!-- Chain Gloves Design -->
+					<item id="2944" min="95" max="285" chance="3.0532" /> <!-- Karmian Gloves Fabric -->
+				</group>
+				<group chance="79.3555">
+					<item id="96" min="1" max="1" chance="3.2219" /> <!-- Scythe -->
+					<item id="298" min="1" max="1" chance="3.2219" /> <!-- Orcish Glaive -->
+					<item id="302" min="1" max="1" chance="3.2219" /> <!-- Body Slasher -->
+					<item id="2062" min="5" max="15" chance="22.2742" /> <!-- Scythe Edge -->
+					<item id="2075" min="9" max="27" chance="12.3746" /> <!-- Orcish Glaive Blade -->
+					<item id="2076" min="2" max="6" chance="55.6855" /> <!-- Body Slasher Blade -->
+				</group>
+				<group chance="71.2939">
+					<item id="951" min="1" max="1" chance="74.5033" /> <!-- Scroll: Enchant Weapon (Grade C) -->
+					<item id="952" min="12" max="36" chance="22.7649" /> <!-- Scroll: Enchant Armor (Grade C) -->
+					<item id="6573" min="1" max="1" chance="2.7318" /> <!-- Blessed Scroll: Enchant Weapon (Grade C) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="28.1" />
+		</collision>
+	</npc>
+	<npc id="50623" level="40" type="RaidBoss" name="Wizard of Storm Teruk" title="Instance Raid" displayId="25064" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25065" count="1" respawnTime="360" weightPoint="1" /> <!-- Teruk's Escort -->
+				<npc id="25066" count="4" respawnTime="360" weightPoint="1" /> <!-- Teruk's Knight -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="DDMagic_a" id="4195" level="4" /> <!-- BOSS Twister -->
+			<skill name="SelfRangeDebuff_a" id="4185" level="4" /> <!-- Sleep -->
+			<skill name="SelfRangeDebuffAnother_a" id="4188" level="4" /> <!-- Bleed -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="90" /> <!-- rhand: Goat Head Staff -->
+		<acquire exp="1091654" sp="139773" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="91937.3861400206" hpRegen="34.0387779378852" mp="478.8" mpRegen="1.8" />
+			<attack physical="236.34363334721" magical="18.6629186045602" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="469.65105" magical="229.12" evasion="-18" />
+			<speed>
+				<walk ground="43" />
+				<run ground="170" />
+			</speed>
+			<hitTime>630</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4185" level="4" /> <!-- Sleep -->
+			<skill id="4188" level="4" /> <!-- Bleed -->
+			<skill id="4195" level="4" /> <!-- BOSS Twister -->
+			<skill id="4414" level="3" /> <!-- Light Armor Type -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4813" level="1" /> <!-- Raid Boss - Level 40 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="4.1048">
+					<item id="89" min="1" max="1" chance="12.5" /> <!-- Big Hammer -->
+					<item id="161" min="1" max="1" chance="12.5" /> <!-- Silver Axe -->
+					<item id="194" min="1" max="1" chance="12.5" /> <!-- Heavy Doom Axe -->
+					<item id="193" min="1" max="1" chance="12.5" /> <!-- Stick of Faith -->
+					<item id="192" min="1" max="1" chance="12.5" /> <!-- Crystal Staff -->
+					<item id="191" min="1" max="1" chance="12.5" /> <!-- Heavy Doom Hammer -->
+					<item id="173" min="1" max="1" chance="12.5" /> <!-- Skull Graver -->
+					<item id="160" min="1" max="1" chance="12.5" /> <!-- Battle Axe -->
+				</group>
+				<group chance="43.8401">
+					<item id="915" min="1" max="1" chance="23.0139" /> <!-- Aquastone Necklace -->
+					<item id="883" min="1" max="1" chance="46.2513" /> <!-- Aquastone Ring -->
+					<item id="852" min="1" max="1" chance="30.7349" /> <!-- Moonstone Earring -->
+				</group>
+				<group chance="88.6816">
+					<item id="1910" min="140" max="420" chance="3.16684" /> <!-- Aquastone Necklace Chain -->
+					<item id="1908" min="81" max="243" chance="6.88328" /> <!-- Moonstone Earring Wire -->
+					<item id="1909" min="40" max="120" chance="19.8772" /> <!-- Aquastone Ring Wire -->
+					<item id="2064" min="3" max="9" chance="8.533" /> <!-- Silver Axe Head -->
+					<item id="2065" min="4" max="10" chance="7.31403" /> <!-- Skull Graver Head -->
+					<item id="2066" min="10" max="30" chance="2.59761" /> <!-- Heavy Doom Hammer Head -->
+					<item id="2067" min="4" max="12" chance="5.96742" /> <!-- Crystal Staff Head -->
+					<item id="2068" min="5" max="13" chance="5.30437" /> <!-- Stick of Faith Shaft -->
+					<item id="2061" min="2" max="6" chance="12.7995" /> <!-- Big Hammer Head -->
+					<item id="2069" min="2" max="4" chance="17.3171" /> <!-- Heavy Doom Axe Blade -->
+					<item id="2063" min="3" max="7" chance="10.2397" /> <!-- Battle Axe Head -->
+				</group>
+				<group chance="82.6806">
+					<item id="4593" min="2" max="6" chance="15.3488" /> <!-- Greater Dye of DEX <Dex+2 Str-2> -->
+					<item id="4592" min="2" max="4" chance="20.4651" /> <!-- Greater Dye of CON <Con+2 Dex-2> -->
+					<item id="4591" min="1" max="3" chance="30.6976" /> <!-- Greater Dye of CON <Con+2 Str-2> -->
+					<item id="951" min="1" max="1" chance="33.4884" /> <!-- Scroll: Enchant Weapon (Grade C) -->
+				</group>
+				<group chance="50">
+					<item id="8170" min="5" max="5" chance="50" /> <!-- Angel's Soul: C-Grade -->
+					<item id="8176" min="1" max="1" chance="50" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="19" />
+			<height normal="55" />
+		</collision>
+	</npc>
+	<npc id="50624" level="40" type="RaidBoss" name="Gwindorr" title="Instance Raid" displayId="25490" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25491" count="3" respawnTime="360" weightPoint="1" /> <!-- Guard of Gwindorr -->
+				<npc id="25492" count="2" respawnTime="360" weightPoint="1" /> <!-- Follower of Gwindorr -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm03_A" />
+			<skill name="PhysicalSpecial_b" id="4743" level="4" /> <!-- BOSS Strike -->
+		</parameters>
+		<race>BEAST</race>
+		<sex>MALE</sex>
+		<equipment rhand="129" /> <!-- rhand: Sword of Revolution -->
+		<acquire exp="915400" sp="105938" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="91937.3861400206" hpRegen="34.0387779378852" mp="478.8" mpRegen="1.8" />
+			<attack physical="236.34363334721" magical="18.6629186045602" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="469.65105" magical="229.12" evasion="-18" />
+			<speed>
+				<walk ground="70" />
+				<run ground="190" />
+			</speed>
+			<hitTime>460</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4416" level="3" /> <!-- Beasts -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4743" level="4" /> <!-- BOSS Strike -->
+			<skill id="4974" level="1" /> <!-- Raid Boss - Level 40 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="3.2459">
+					<item id="263" min="1" max="1" chance="100" /> <!-- Chakram -->
+				</group>
+				<group chance="33.5781">
+					<item id="2413" min="1" max="1" chance="26.0274" /> <!-- Chain Hood -->
+					<item id="631" min="1" max="1" chance="36.9863" /> <!-- Eldarake -->
+					<item id="2495" min="1" max="1" chance="36.9863" /> <!-- Chain Shield -->
+				</group>
+				<group chance="81.9874">
+					<item id="2945" min="81" max="243" chance="5.02467" /> <!-- Chain Shield Fragment -->
+					<item id="1964" min="40" max="120" chance="10.175" /> <!-- Eldarake Temper -->
+					<item id="2936" min="14" max="42" chance="26.4043" /> <!-- Chain Hood Pattern -->
+					<item id="2073" min="3" max="9" chance="58.3961" /> <!-- Chakram Edge -->
+				</group>
+				<group chance="87.5931">
+					<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (Grade C) -->
+				</group>
+				<group chance="50">
+					<item id="8164" min="4" max="9" chance="50" /> <!-- Egg of Earth: C-Grade -->
+					<item id="8176" min="1" max="1" chance="50" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="17" />
+			<height normal="46" />
+		</collision>
+	</npc>
+	<npc id="50625" level="44" type="RaidBoss" name="Thief Kelbar" title="Instance Raid" displayId="25438" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25439" count="1" respawnTime="360" weightPoint="1" /> <!-- Kelbar's Inferior -->
+				<npc id="25440" count="3" respawnTime="360" weightPoint="1" /> <!-- Kelbar's Wizard -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="RangeHold_a" id="4197" level="4" /> <!-- Hold -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="239" /> <!-- rhand: Mystic Knife -->
+		<acquire exp="1127093" sp="127160" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="114863.791375267" hpRegen="41.3470424277186" mp="584" mpRegen="2.1" />
+			<attack physical="312.062128648025" magical="32.6327246088761" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<defence physical="520.30656" magical="253.82" evasion="-18" />
+			<speed>
+				<walk ground="80" />
+				<run ground="190" />
+			</speed>
+			<hitTime>610</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4071" level="5" /> <!-- Resist Bow Weapons -->
+			<skill id="4197" level="4" /> <!-- Hold -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4957" level="1" /> <!-- Raid Boss - Level 44 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.9535">
+					<item id="283" min="1" max="1" chance="100" /> <!-- Akat Long Bow -->
+				</group>
+				<group chance="3.889">
+					<item id="60" min="1" max="1" chance="100" /> <!-- Composite Armor -->
+				</group>
+				<group chance="69.0339">
+					<item id="1977" min="3" max="9" chance="100" /> <!-- Composite Armor Temper -->
+				</group>
+				<group chance="94.7022">
+					<item id="2109" min="3" max="9" chance="41.4448" /> <!-- Akat Longbow Shaft -->
+					<item id="4603" min="1" max="1" chance="31.9392" /> <!-- Greater Dye of CON <Con+3 Str-3> -->
+					<item id="4602" min="2" max="4" chance="10.6464" /> <!-- Greater Dye of STR <Str+3 Dex-3> -->
+					<item id="4601" min="1" max="3" chance="15.9696" /> <!-- Greater Dye of STR <Str+3 Con-3> -->
+				</group>
+				<group chance="74.7477">
+					<item id="951" min="1" max="1" chance="33.1083" /> <!-- Scroll: Enchant Weapon (Grade C) -->
+					<item id="8158" min="5" max="5" chance="33.4459" /> <!-- Skull of the Dead: C-Grade -->
+					<item id="8176" min="1" max="2" chance="33.4459" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="25" />
+			<height normal="50" />
+		</collision>
+	</npc>
+	<npc id="50626" level="45" type="RaidBoss" name="Biconne of Blue Sky" title="Instance Raid" displayId="25057" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25058" count="3" respawnTime="360" weightPoint="1" /> <!-- Beacon's Shooter -->
+				<npc id="25059" count="2" respawnTime="360" weightPoint="1" /> <!-- Beacon's Warrior -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm03_A" />
+			<skill name="PhysicalSpecial_b" id="4742" level="4" /> <!-- BOSS Strike -->
+		</parameters>
+		<race>BEAST</race>
+		<sex>MALE</sex>
+		<acquire exp="1358394" sp="171282" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="121183.101253532" hpRegen="43.342559280568" mp="610.8" mpRegen="2.1" />
+			<attack physical="333.674474509607" magical="35.7320100968747" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="533.36238" magical="260.2" evasion="-18" />
+			<speed>
+				<walk ground="100" />
+				<run ground="170" />
+			</speed>
+			<hitTime>460</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4416" level="3" /> <!-- Beasts -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4742" level="4" /> <!-- BOSS Strike -->
+			<skill id="4810" level="1" /> <!-- Raid Boss - Level 45 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="2.4846">
+					<item id="233" min="1" max="1" chance="50" /> <!-- Dark Screamer -->
+					<item id="231" min="1" max="1" chance="50" /> <!-- Grace Dagger -->
+				</group>
+				<group chance="29.07">
+					<item id="64" min="1" max="1" chance="50" /> <!-- Composite Boots -->
+					<item id="608" min="1" max="1" chance="50" /> <!-- Mithril Gauntlets -->
+				</group>
+				<group chance="98.5044">
+					<item id="2956" min="24" max="72" chance="22.1516" /> <!-- Composite Boots Part -->
+					<item id="1981" min="53" max="157" chance="10.1265" /> <!-- Mithril Gauntlets Design -->
+					<item id="2107" min="2" max="4" chance="49.2523" /> <!-- Dark Screamer Edge -->
+					<item id="2106" min="4" max="12" chance="18.4696" /> <!-- Grace Dagger Edge -->
+				</group>
+				<group chance="94.2472">
+					<item id="952" min="3" max="9" chance="40.8163" /> <!-- Scroll: Enchant Armor (Grade C) -->
+					<item id="4604" min="2" max="6" chance="10.2041" /> <!-- Greater Dye of CON <Con+3 Dex-3> -->
+					<item id="4605" min="3" max="7" chance="8.16332" /> <!-- Greater Dye of DEX <Dex+3 Str-3> -->
+					<item id="4606" min="1" max="1" chance="40.8163" /> <!-- Greater Dye of DEX <Dex+3 Con-3> -->
+				</group>
+				<group chance="50">
+					<item id="8164" min="5" max="5" chance="50" /> <!-- Egg of Earth: C-Grade -->
+					<item id="8176" min="2" max="2" chance="50" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="12" />
+			<height normal="50" />
+		</collision>
+	</npc>
+	<npc id="50627" level="45" type="RaidBoss" name="Fafurion's Henchman Istary" title="Instance Raid" displayId="25498" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25499" count="1" respawnTime="360" weightPoint="1" /> <!-- Alligator of Istary -->
+				<npc id="25500" count="4" respawnTime="360" weightPoint="1" /> <!-- Alligator of Istary -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="DDMagic_a" id="4191" level="5" /> <!-- BOSS Windstrike -->
+			<skill name="SelfRangeDebuff_a" id="4183" level="5" /> <!-- Decrease P. Atk. -->
+			<skill name="SelfRangeDebuffAnother_a" id="4182" level="5" /> <!-- Poison -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="5131" /> <!-- rhand: Parhit Staff -->
+		<acquire exp="1139085" sp="129941" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="121183.101253532" hpRegen="43.342559280568" mp="610.8" mpRegen="2.1" />
+			<attack physical="333.674474509607" magical="35.7320100968747" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="533.36238" magical="260.2" evasion="-18" />
+			<speed>
+				<walk ground="15" />
+				<run ground="190" />
+			</speed>
+			<hitTime>740</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4182" level="5" /> <!-- Poison -->
+			<skill id="4183" level="5" /> <!-- Decrease P.Atk -->
+			<skill id="4191" level="5" /> <!-- BOSS Windstrike -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4977" level="1" /> <!-- Raid Boss - Level 45 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.9668">
+					<item id="231" min="1" max="1" chance="50" /> <!-- Grace Dagger -->
+					<item id="233" min="1" max="1" chance="50" /> <!-- Dark Screamer -->
+				</group>
+				<group chance="20.7411">
+					<item id="854" min="1" max="1" chance="30.7149" /> <!-- Earring of Binding -->
+					<item id="885" min="1" max="1" chance="46.229" /> <!-- Ring of Ages -->
+					<item id="917" min="1" max="1" chance="23.0561" /> <!-- Necklace of Mermaid -->
+				</group>
+				<group chance="92.5137">
+					<item id="1916" min="20" max="60" chance="10.8052" /> <!-- Necklace of Mermaid Teardrop -->
+					<item id="1914" min="9" max="27" chance="31.7009" /> <!-- Earring of Binding Gemstone -->
+					<item id="1915" min="28" max="84" chance="15.9802" /> <!-- Ring of Ages Gemstone -->
+					<item id="2107" min="2" max="4" chance="41.5136" /> <!-- Dark Screamer Edge -->
+				</group>
+				<group chance="95.1466">
+					<item id="2106" min="4" max="12" chance="15.1369" /> <!-- Grace Dagger Edge -->
+					<item id="951" min="1" max="1" chance="26.1863" /> <!-- Scroll: Enchant Weapon (Grade C) -->
+					<item id="4601" min="1" max="3" chance="16.0028" /> <!-- Greater Dye of STR <Str+3 Con-3> -->
+					<item id="4602" min="2" max="4" chance="10.6685" /> <!-- Greater Dye of STR <Str+3 Dex-3> -->
+					<item id="4603" min="1" max="1" chance="32.0056" /> <!-- Greater Dye of CON <Con+3 Str-3> -->
+				</group>
+				<group chance="50">
+					<item id="8164" min="4" max="5" chance="50" /> <!-- Egg of Earth: C-Grade -->
+					<item id="8176" min="2" max="3" chance="50" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="24" />
+			<height normal="48" />
+		</collision>
+	</npc>
+	<npc id="50628" level="49" type="RaidBoss" name="Mirror of Oblivion" title="Instance Raid" displayId="25456" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25457" count="1" respawnTime="360" weightPoint="1" /> <!-- Shards of Oblivion -->
+				<npc id="25458" count="2" respawnTime="360" weightPoint="1" /> <!-- Shadow of Oblivion -->
+				<npc id="25459" count="1" respawnTime="360" weightPoint="1" /> <!-- Shards of Oblivion -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm03_A" />
+			<skill name="RangeDDMagic_a" id="4178" level="4" /> <!-- BOSS Flamestrike -->
+		</parameters>
+		<race>FAIRY</race>
+		<sex>MALE</sex>
+		<acquire exp="1184339" sp="140317" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="148076.094026853" hpRegen="51.7193112926872" mp="720" mpRegen="2.1" />
+			<attack physical="431.283359498593" magical="51.9275982726895" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="586.98906" magical="286.36" evasion="-18" />
+			<speed>
+				<walk ground="80" />
+				<run ground="190" />
+			</speed>
+			<hitTime>390</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4095" level="1" /> <!-- Damage Shield -->
+			<skill id="4178" level="4" /> <!-- BOSS Flamestrike -->
+			<skill id="4416" level="13" /> <!-- Fairies -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4963" level="1" /> <!-- Raid Boss - Level 49 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="32.4892">
+					<item id="2414" min="1" max="1" chance="41.1635" /> <!-- Full Plate Helmet -->
+					<item id="2497" min="1" max="1" chance="58.8365" /> <!-- Full Plate Shield -->
+				</group>
+				<group chance="99.0434">
+					<item id="2959" min="53" max="157" chance="11.9213" /> <!-- Full Plate Helmet Design -->
+					<item id="2966" min="192" max="576" chance="5.15673" /> <!-- Full Plate Shield Fragment -->
+					<item id="951" min="1" max="1" chance="25.5874" /> <!-- Scroll: Enchant Weapon (Grade C) -->
+					<item id="4601" min="1" max="3" chance="15.6367" /> <!-- Greater Dye of STR <Str+3 Con-3> -->
+					<item id="4602" min="2" max="4" chance="10.4245" /> <!-- Greater Dye of STR <Str+3 Dex-3> -->
+					<item id="4603" min="1" max="1" chance="31.2734" /> <!-- Greater Dye of CON <Con+3 Str-3> -->
+				</group>
+				<group chance="25">
+					<item id="8176" min="1" max="1" chance="100" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="45" />
+			<height normal="78" />
+		</collision>
+	</npc>
+	<npc id="50629" level="50" type="RaidBoss" name="Ghost of Peasant Leader" title="Instance Raid" displayId="25013" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25014" count="1" respawnTime="360" weightPoint="1" /> <!-- Ghost of Peasant -->
+				<npc id="25015" count="4" respawnTime="360" weightPoint="1" /> <!-- Ghost of Peasant -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="DDMagic_a" id="4192" level="5" /> <!-- BOSS HP Drain -->
+			<skill name="SelfRangeDebuff_a" id="4188" level="5" /> <!-- Bleed -->
+			<skill name="SelfRangeDebuffAnother_a" id="4190" level="5" /> <!-- Decrease MP -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="145" /> <!-- rhand: Sword of Whispering Death -->
+		<acquire exp="2494222" sp="346727" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="213145.164737758" hpRegen="73.9338965895966" mp="747.8" mpRegen="2.1" />
+			<attack physical="857.796934516553" magical="196.056732211217" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="600.71532" magical="293.06" evasion="-18" />
+			<speed>
+				<walk ground="40" />
+				<run ground="170" />
+			</speed>
+			<hitTime>170</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4188" level="5" /> <!-- Bleed -->
+			<skill id="4190" level="5" /> <!-- Decrease MP -->
+			<skill id="4192" level="5" /> <!-- BOSS HP Drain -->
+			<skill id="4275" level="2" /> <!-- Sacred Attack Weak Point -->
+			<skill id="4278" level="1" /> <!-- Dark Attack -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4794" level="1" /> <!-- Raid Boss - Level 50 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="2.6354">
+					<item id="300" min="1" max="1" chance="100" /> <!-- Great Axe -->
+				</group>
+				<group chance="10.7127">
+					<item id="2384" min="1" max="1" chance="30.4181" /> <!-- Zubei's Leather Shirt -->
+					<item id="2388" min="1" max="1" chance="48.7692" /> <!-- Zubei's Leather Gaiters -->
+					<item id="2390" min="1" max="1" chance="20.8127" /> <!-- Avadon Leather Armor -->
+				</group>
+				<group chance="97.3965">
+					<item id="4068" min="14" max="42" chance="16.8813" /> <!-- Avadon Leather Armor Lining -->
+					<item id="4066" min="9" max="27" chance="34.1813" /> <!-- Zubei's Leather Shirt Fabric -->
+					<item id="4067" min="40" max="120" chance="11.6773" /> <!-- Zubei's Leather Gaiter Texture -->
+					<item id="4113" min="12" max="36" chance="25.1785" /> <!-- Great Axe Head -->
+					<item id="952" min="21" max="63" chance="12.0815" /> <!-- Scroll: Enchant Armor (Grade C) -->
+				</group>
+				<group chance="75.7946">
+					<item id="4604" min="2" max="6" chance="27.1687" /> <!-- Greater Dye of CON <Con+3 Dex-3> -->
+					<item id="4605" min="3" max="7" chance="21.7349" /> <!-- Greater Dye of DEX <Dex+3 Str-3> -->
+					<item id="4606" min="3" max="9" chance="18.1125" /> <!-- Greater Dye of DEX <Dex+3 Con-3> -->
+					<item id="8159" min="4" max="4" chance="32.9839" /> <!-- Skull of the Dead: B-Grade -->
+				</group>
+				<group chance="25">
+					<item id="8176" min="7" max="7" chance="100" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="39" />
+		</collision>
+	</npc>
+	<npc id="50630" level="51" type="RaidBoss" name="Deadman Ereve" title="Instance Raid" displayId="25460" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25461" count="2" respawnTime="360" weightPoint="1" /> <!-- Ereve's Knight -->
+				<npc id="25462" count="1" respawnTime="360" weightPoint="1" /> <!-- Ereve's Squire -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="RangeHold_a" id="4197" level="5" /> <!-- Hold -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="194" /> <!-- rhand: Heavy Doom Axe -->
+		<acquire exp="1381165" sp="185853" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="162046.294593743" hpRegen="55.9818993783759" mp="775.8" mpRegen="2.4" />
+			<attack physical="486.776561681345" magical="67.954249090525" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="614.55582" magical="299.8" evasion="-18" />
+			<speed>
+				<walk ground="100" />
+				<run ground="190" />
+			</speed>
+			<hitTime>450</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4197" level="5" /> <!-- Hold -->
+			<skill id="4273" level="3" /> <!-- Resist Daggers -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4275" level="2" /> <!-- Sacred Attack Weak Point -->
+			<skill id="4278" level="1" /> <!-- Dark Attack -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4964" level="1" /> <!-- Raid Boss - Level 51 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.2762">
+					<item id="300" min="1" max="1" chance="100" /> <!-- Great Axe -->
+				</group>
+				<group chance="4.6156">
+					<item id="357" min="1" max="1" chance="19.2304" /> <!-- Zubei's Breastplate -->
+					<item id="383" min="1" max="1" chance="30.7696" /> <!-- Zubei's Gaiters -->
+					<item id="2376" min="1" max="1" chance="19.2304" /> <!-- Avadon Breastplate -->
+					<item id="2379" min="1" max="1" chance="30.7696" /> <!-- Avadon Gaiters -->
+				</group>
+				<group chance="72.4498">
+					<item id="4064" min="3" max="7" chance="46.1221" /> <!-- Avadon Breastplate Part -->
+					<item id="4056" min="16" max="48" chance="7.20665" /> <!-- Zubei's Breastplate Part -->
+					<item id="4057" min="6" max="18" chance="29.6997" /> <!-- Zubei's Gaiter Material -->
+					<item id="4065" min="11" max="31" chance="16.9715" /> <!-- Avadon Gaiters Material -->
+				</group>
+				<group chance="80.1313">
+					<item id="4113" min="3" max="9" chance="59.275" /> <!-- Great Axe Head -->
+					<item id="951" min="1" max="1" chance="40.725" /> <!-- Scroll: Enchant Weapon (Grade C) -->
+				</group>
+				<group chance="93.2093">
+					<item id="4601" min="1" max="3" chance="21.3956" /> <!-- Greater Dye of STR <Str+3 Con-3> -->
+					<item id="4602" min="2" max="4" chance="14.2638" /> <!-- Greater Dye of STR <Str+3 Dex-3> -->
+					<item id="4603" min="2" max="6" chance="10.6979" /> <!-- Greater Dye of CON <Con+3 Str-3> -->
+					<item id="8159" min="1" max="2" chance="26.8214" /> <!-- Skull of the Dead: B-Grade -->
+					<item id="8176" min="2" max="3" chance="26.8214" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="45" />
+			<height normal="141" />
+		</collision>
+	</npc>
+	<npc id="50631" level="54" type="RaidBoss" name="Paniel the Unicorn" title="Instance Raid" displayId="25159" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25160" count="2" respawnTime="360" weightPoint="1" /> <!-- Rapini the Unicorn -->
+				<npc id="25161" count="2" respawnTime="360" weightPoint="1" /> <!-- Ririf the Unicorn -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm03_A" />
+			<skill name="RangeDDMagic_a" id="4178" level="5" /> <!-- BOSS Flamestrike -->
+		</parameters>
+		<race>ELEMENTAL</race>
+		<sex>MALE</sex>
+		<acquire exp="1983647" sp="381736" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="182880.877655972" hpRegen="62.194388632129" mp="861" mpRegen="2.4" />
+			<attack physical="578.020172848672" magical="87.1154246692405" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="656.68767" magical="320.36" evasion="-18" />
+			<speed>
+				<walk ground="46" />
+				<run ground="170" />
+			</speed>
+			<hitTime>740</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4178" level="5" /> <!-- BOSS Flamestrike -->
+			<skill id="4414" level="3" /> <!-- Light Armor Type -->
+			<skill id="4416" level="7" /> <!-- Spirits -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4850" level="1" /> <!-- Raid Boss - Level 54 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="20.944">
+					<item id="357" min="1" max="1" chance="19.2308" /> <!-- Zubei's Breastplate -->
+					<item id="2379" min="1" max="1" chance="30.7692" /> <!-- Avadon Gaiters -->
+					<item id="2376" min="1" max="1" chance="19.2308" /> <!-- Avadon Breastplate -->
+					<item id="383" min="1" max="1" chance="30.7692" /> <!-- Zubei's Gaiters -->
+				</group>
+				<group chance="92.8246">
+					<item id="4065" min="116" max="346" chance="5.46461" /> <!-- Avadon Gaiters Material -->
+					<item id="4064" min="23" max="67" chance="18.1503" /> <!-- Avadon Breastplate Part -->
+					<item id="4057" min="60" max="180" chance="10.5189" /> <!-- Zubei's Gaiter Material -->
+					<item id="4056" min="16" max="48" chance="25.5238" /> <!-- Zubei's Breastplate Part -->
+					<item id="4619" min="1" max="3" chance="24.2054" /> <!-- Greater Dye of INT <Int+4 Men-4> -->
+					<item id="4620" min="2" max="4" chance="16.137" /> <!-- Greater Dye of INT <Int+4 Wit-4> -->
+				</group>
+				<group chance="95.868">
+					<item id="4621" min="1" max="1" chance="46.8739" /> <!-- Greater Dye of MEN <Men+4 Int-4> -->
+					<item id="6571" min="1" max="1" chance="0.97102" /> <!-- Blessed Scroll: Enchant Weapon (Grade B) -->
+					<item id="8171" min="2" max="2" chance="26.0775" /> <!-- Angel's Soul: B-Grade -->
+					<item id="8176" min="3" max="3" chance="26.0775" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="30" />
+		</collision>
+	</npc>
+	<npc id="50632" level="55" type="RaidBoss" name="Furious Thieles" title="Instance Raid" displayId="25010" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25011" count="3" respawnTime="360" weightPoint="1" /> <!-- Guard of Thieles -->
+				<npc id="25012" count="2" respawnTime="360" weightPoint="1" /> <!-- Follower of Thieles -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="PhysicalSpecial_b" id="4740" level="5" /> <!-- BOSS Strike -->
+		</parameters>
+		<race>ELEMENTAL</race>
+		<sex>MALE</sex>
+		<acquire exp="2988757" sp="448385" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="262379.847926583" hpRegen="88.6953584956072" mp="889.8" mpRegen="2.4" />
+			<attack physical="1142.75903411993" magical="324.540533096856" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="670.9086" magical="327.3" evasion="-18" />
+			<speed>
+				<walk ground="12" />
+				<run ground="50" />
+			</speed>
+			<hitTime>610</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4416" level="7" /> <!-- Spirits -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4740" level="5" /> <!-- BOSS Strike -->
+			<skill id="4793" level="1" /> <!-- Raid Boss - Level 55 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="3.2033">
+					<item id="300" min="1" max="1" chance="100" /> <!-- Great Axe -->
+				</group>
+				<group chance="13.0208">
+					<item id="2397" min="1" max="1" chance="30.4183" /> <!-- Tunic of Zubei -->
+					<item id="2402" min="1" max="1" chance="48.7689" /> <!-- Stockings of Zubei -->
+					<item id="2406" min="1" max="1" chance="20.8129" /> <!-- Avadon Robe -->
+				</group>
+				<group chance="99.1818">
+					<item id="4069" min="81" max="243" chance="4.53319" /> <!-- Tunic of Zubei Fabric -->
+					<item id="4070" min="40" max="120" chance="13.9378" /> <!-- Stockings of Zubei Fabric -->
+					<item id="4071" min="14" max="42" chance="20.1491" /> <!-- Avadon Robe Fabric -->
+					<item id="4113" min="12" max="36" chance="30.0527" /> <!-- Great Axe Head -->
+					<item id="4622" min="1" max="3" chance="31.3272" /> <!-- Greater Dye of MEN <Men+4 Wit-4> -->
+				</group>
+				<group chance="98.2635">
+					<item id="4623" min="2" max="4" chance="21.0801" /> <!-- Greater Dye of WIT <Wit+4 Int-4> -->
+					<item id="4624" min="2" max="6" chance="15.8099" /> <!-- Greater Dye of WIT <Wit+4 Men-4> -->
+					<item id="6572" min="1" max="1" chance="12.2264" /> <!-- Blessed Scroll: Enchant Armor (Grade B) -->
+					<item id="8171" min="1" max="1" chance="25.4418" /> <!-- Angel's Soul: B-Grade -->
+					<item id="8176" min="1" max="1" chance="25.4418" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="23" />
+			<height normal="90" />
+		</collision>
+	</npc>
+	<npc id="50633" level="55" type="RaidBoss" name="Bandit Leader Barda" title="Instance Raid" displayId="25434" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25435" count="1" respawnTime="360" weightPoint="1" /> <!-- Barda's Bandit -->
+				<npc id="25436" count="3" respawnTime="360" weightPoint="1" /> <!-- Barda's Shaman -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="RangeHold_a" id="4197" level="5" /> <!-- Hold -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="121" /> <!-- rhand: Sword of Watershadow -->
+		<acquire exp="1432099" sp="216652" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="189660.129360453" hpRegen="64.1713408913048" mp="889.8" mpRegen="2.4" />
+			<attack physical="610.439011291351" magical="93.5186493178929" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="670.9086" magical="327.3" evasion="-18" />
+			<speed>
+				<walk ground="70" />
+				<run ground="190" />
+			</speed>
+			<hitTime>650</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4197" level="5" /> <!-- Hold -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4955" level="1" /> <!-- Raid Boss - Level 55 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.4133">
+					<item id="78" min="1" max="1" chance="33.3333" /> <!-- Great Sword -->
+					<item id="148" min="1" max="1" chance="33.3333" /> <!-- Sword of Valhalla -->
+					<item id="142" min="1" max="1" chance="33.3333" /> <!-- Keshanberk -->
+				</group>
+				<group chance="15.7564">
+					<item id="2464" min="1" max="1" chance="25" /> <!-- Avadon Gloves -->
+					<item id="612" min="1" max="1" chance="25" /> <!-- Zubei's Gauntlets -->
+					<item id="600" min="1" max="1" chance="25" /> <!-- Avadon Boots -->
+					<item id="554" min="1" max="1" chance="25" /> <!-- Zubei's Boots -->
+				</group>
+				<group chance="76.3083">
+					<item id="4097" min="60" max="180" chance="5.80946" /> <!-- Zubei's Boots Design -->
+					<item id="4100" min="16" max="48" chance="21.7856" /> <!-- Zubei's Gauntlets Part -->
+					<item id="4073" min="23" max="67" chance="15.4922" /> <!-- Avadon Gloves Part -->
+					<item id="4098" min="11" max="31" chance="33.197" /> <!-- Avadon Boots Design -->
+					<item id="4104" min="5" max="15" chance="15.3307" /> <!-- Great Sword Blade -->
+					<item id="4107" min="9" max="27" chance="8.38506" /> <!-- Keshanberk Blade -->
+				</group>
+				<group chance="95.0459">
+					<item id="4108" min="2" max="6" chance="30.2939" /> <!-- Sword of Valhalla Blade -->
+					<item id="948" min="1" max="1" chance="69.7061" /> <!-- Scroll: Enchant Armor (Grade B) -->
+				</group>
+				<group chance="57.067">
+					<item id="6572" min="1" max="1" chance="12.3837" /> <!-- Blessed Scroll: Enchant Armor (Grade B) -->
+					<item id="8159" min="1" max="1" chance="43.8082" /> <!-- Skull of the Dead: B-Grade -->
+					<item id="8176" min="3" max="3" chance="43.8082" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="30" />
+			<height normal="60" />
+		</collision>
+	</npc>
+	<npc id="50634" level="59" type="RaidBoss" name="Abyss Brukunt" title="Instance Raid" displayId="25238" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25239" count="2" respawnTime="360" weightPoint="1" /> <!-- Monstrous Beast of Abyss Brukunt -->
+				<npc id="25240" count="2" respawnTime="360" weightPoint="1" /> <!-- Wild Beast of Abyss Brukunt -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm03_A" />
+			<skill name="RangeDDMagic_a" id="4178" level="5" /> <!-- BOSS Flamestrike -->
+		</parameters>
+		<race>DRAGON</race>
+		<sex>MALE</sex>
+		<acquire exp="2508399" sp="600107" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="215207.60963262" hpRegen="71.371053660127" mp="1007" mpRegen="2.4" />
+			<attack physical="748.775260587043" magical="122.635476321723" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="728.44779" magical="355.36" evasion="-18" />
+			<speed>
+				<walk ground="70" />
+				<run ground="185" />
+			</speed>
+			<hitTime>840</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4178" level="6" /> <!-- BOSS Flamestrike -->
+			<skill id="4416" level="10" /> <!-- Dragons -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4876" level="1" /> <!-- Raid Boss - Level 59 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.489">
+					<item id="80" min="1" max="1" chance="50" /> <!-- Tallum Blade -->
+					<item id="150" min="1" max="1" chance="50" /> <!-- Elemental Sword -->
+				</group>
+				<group chance="11.9236">
+					<item id="5289" min="1" max="1" chance="29.1867" /> <!-- Sealed Dark Crystal Helmet -->
+					<item id="5292" min="1" max="1" chance="41.6267" /> <!-- Sealed Dark Crystal Shield -->
+					<item id="5294" min="1" max="1" chance="29.1867" /> <!-- Sealed Tallum Helmet -->
+				</group>
+				<group chance="95.0875">
+					<item id="5494" min="40" max="120" chance="8.35893" /> <!-- Sealed Dark Crystal Shield Fragment -->
+					<item id="5526" min="14" max="42" chance="17.5789" /> <!-- Sealed Tallum Helm Design -->
+					<item id="5525" min="9" max="27" chance="27.3447" /> <!-- Sealed Dark Crystal Helmet Design -->
+					<item id="5548" min="4" max="12" chance="30.4679" /> <!-- Tallum Blade Edge -->
+					<item id="5547" min="8" max="22" chance="16.2496" /> <!-- Elemental Sword Edge -->
+				</group>
+				<group chance="81.3852">
+					<item id="730" min="1" max="1" chance="60.28" /> <!-- Scroll: Enchant Armor (Grade A) -->
+					<item id="729" min="1" max="1" chance="8.03733" /> <!-- Scroll: Enchant Weapon (Grade A) -->
+					<item id="6569" min="1" max="1" chance="0.96455" /> <!-- Blessed Scroll: Enchant Weapon (Grade A) -->
+					<item id="8162" min="1" max="3" chance="30.7181" /> <!-- Dragon's Heart: B-Grade -->
+				</group>
+				<group chance="25">
+					<item id="8176" min="1" max="3" chance="100" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="45" />
+			<height normal="150" />
+		</collision>
+	</npc>
+	<npc id="50635" level="60" type="RaidBoss" name="The 3rd Underwater Guardian" title="Instance Raid" displayId="25016" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25017" count="2" respawnTime="360" weightPoint="1" /> <!-- Escort of the 3rd Guardian -->
+				<npc id="25018" count="2" respawnTime="360" weightPoint="1" /> <!-- Support of the 3rd Guardian -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm03_A" />
+			<skill name="RangeDDMagic_a" id="4178" level="6" /> <!-- BOSS Flamestrike -->
+		</parameters>
+		<race>CONSTRUCT</race>
+		<sex>MALE</sex>
+		<acquire exp="3346092" sp="522780" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="307124.575734241" hpRegen="101.297743589404" mp="1036.8" mpRegen="2.4" />
+			<attack physical="1468.52522558981" magical="462.900273177621" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="742.95024" magical="362.44" evasion="-18" />
+			<speed>
+				<walk ground="27" />
+				<run ground="150" />
+			</speed>
+			<hitTime>430</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4178" level="6" /> <!-- BOSS Flamestrike -->
+			<skill id="4414" level="3" /> <!-- Light Armor Type -->
+			<skill id="4416" level="2" /> <!-- Magic Creatures -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4795" level="1" /> <!-- Raid Boss - Level 60 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="2.4403">
+					<item id="268" min="1" max="1" chance="100" /> <!-- Bellion Cestus -->
+				</group>
+				<group chance="26.5068">
+					<item id="601" min="1" max="1" chance="25" /> <!-- Boots of Doom -->
+					<item id="2439" min="1" max="1" chance="25" /> <!-- Blue Wolf Boots -->
+					<item id="2475" min="1" max="1" chance="25" /> <!-- Doom Gloves -->
+					<item id="2487" min="1" max="1" chance="25" /> <!-- Blue Wolf Gloves -->
+				</group>
+				<group chance="94.6553">
+					<item id="4091" min="192" max="576" chance="3.29025" /> <!-- Doom Gloves Part -->
+					<item id="4090" min="116" max="346" chance="5.46953" /> <!-- Blue Wolf Boots Design -->
+					<item id="4099" min="60" max="180" chance="10.5288" /> <!-- Doom Boots Part -->
+					<item id="4096" min="23" max="67" chance="28.0768" /> <!-- Blue Wolf Gloves Fabric -->
+					<item id="4120" min="12" max="36" chance="30.7452" /> <!-- Bellion Cestus Edge -->
+					<item id="947" min="1" max="1" chance="21.8893" /> <!-- Scroll: Enchant Weapon (Grade B) -->
+				</group>
+				<group chance="77.4">
+					<item id="4619" min="1" max="3" chance="46.1539" /> <!-- Greater Dye of INT <Int+4 Men-4> -->
+					<item id="4620" min="2" max="4" chance="30.7691" /> <!-- Greater Dye of INT <Int+4 Wit-4> -->
+					<item id="4621" min="2" max="6" chance="23.077" /> <!-- Greater Dye of MEN <Men+4 Int-4> -->
+				</group>
+				<group chance="25">
+					<item id="8176" min="8" max="8" chance="100" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="40" />
+			<height normal="73" />
+		</collision>
+	</npc>
+	<npc id="50636" level="60" type="RaidBoss" name="Ancient Weird Drake" title="Instance Raid" displayId="25234" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="SelfRangeCancel_a" id="4177" level="6" /> <!-- BOSS Cancel Magic -->
+			<skill name="SelfBuff_a" id="4175" level="6" /> <!-- BOSS Haste -->
+			<skill name="PhysicalSpecial_a" id="4731" level="6" /> <!-- BOSS Mortal Blow -->
+			<skill name="SelfRangePhysicalSpecial_a" id="4172" level="6" /> <!-- Stun -->
+		</parameters>
+		<race>DRAGON</race>
+		<sex>MALE</sex>
+		<acquire exp="2460640" sp="581209" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="442200.04994986" hpRegen="182.410955849033" mp="1036.8" mpRegen="2.4" />
+			<attack physical="1570.35490008098" magical="534.047830747273" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="742.95024" magical="362.44" evasion="-18" />
+			<speed>
+				<walk ground="70" />
+				<run ground="170" />
+			</speed>
+			<hitTime>840</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4172" level="6" /> <!-- Shock -->
+			<skill id="4175" level="6" /> <!-- BOSS Haste -->
+			<skill id="4177" level="6" /> <!-- BOSS Cancel Magic -->
+			<skill id="4276" level="1" /> <!-- Bow Weapon Weak Point -->
+			<skill id="4416" level="10" /> <!-- Dragons -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4731" level="6" /> <!-- BOSS Mortal Blow -->
+			<skill id="4874" level="1" /> <!-- Raid Boss - Level 60 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.471">
+					<item id="212" min="1" max="1" chance="50" /> <!-- Dasparion's Staff -->
+					<item id="2504" min="1" max="1" chance="50" /> <!-- Meteor Shower -->
+				</group>
+				<group chance="11.7791">
+					<item id="5289" min="1" max="1" chance="29.1864" /> <!-- Sealed Dark Crystal Helmet -->
+					<item id="5292" min="1" max="1" chance="41.6271" /> <!-- Sealed Dark Crystal Shield -->
+					<item id="5294" min="1" max="1" chance="29.1864" /> <!-- Sealed Tallum Helmet -->
+				</group>
+				<group chance="93.8155">
+					<item id="5494" min="40" max="120" chance="8.36962" /> <!-- Sealed Dark Crystal Shield Fragment -->
+					<item id="5526" min="14" max="42" chance="17.6013" /> <!-- Sealed Tallum Helm Design -->
+					<item id="5525" min="9" max="27" chance="27.3797" /> <!-- Sealed Dark Crystal Helmet Design -->
+					<item id="5543" min="4" max="12" chance="30.5227" /> <!-- Dasparion's Staff Edge -->
+					<item id="5532" min="8" max="22" chance="16.1268" /> <!-- Meteor Shower Head -->
+				</group>
+				<group chance="80.7021">
+					<item id="730" min="1" max="1" chance="60.0537" /> <!-- Scroll: Enchant Armor (Grade A) -->
+					<item id="729" min="1" max="1" chance="8.00723" /> <!-- Scroll: Enchant Weapon (Grade A) -->
+					<item id="6569" min="1" max="1" chance="0.96094" /> <!-- Blessed Scroll: Enchant Weapon (Grade A) -->
+					<item id="8162" min="4" max="9" chance="30.9781" /> <!-- Dragon's Heart: B-Grade -->
+				</group>
+				<group chance="25">
+					<item id="8176" min="2" max="3" chance="100" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="45" />
+			<height normal="150" />
+		</collision>
+	</npc>
+	<npc id="50637" level="64" type="RaidBoss" name="Gorgolos" title="Instance Raid" displayId="25467" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25468" count="4" respawnTime="360" weightPoint="1" /> <!-- Cursed Life -->
+				<npc id="25469" count="1" respawnTime="360" weightPoint="1" /> <!-- Cursed Soul -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="DDMagic_a" id="4196" level="6" /> <!-- Decrease Speed -->
+			<skill name="SelfRangeDebuff_a" id="4185" level="6" /> <!-- Sleep -->
+			<skill name="SelfRangeDebuffAnother_a" id="4190" level="6" /> <!-- Decrease MP -->
+		</parameters>
+		<race>CONSTRUCT</race>
+		<sex>MALE</sex>
+		<acquire exp="1744167" sp="326947" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="242374.623236392" hpRegen="78.4516811865918" mp="1158" mpRegen="2.7" />
+			<attack physical="935.281402739188" magical="169.895221587679" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="801.13404" magical="390.82" evasion="-18" />
+			<speed>
+				<walk ground="70" />
+				<run ground="190" />
+			</speed>
+			<hitTime>410</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4185" level="6" /> <!-- Sleep -->
+			<skill id="4190" level="6" /> <!-- Decrease MP -->
+			<skill id="4196" level="6" /> <!-- Decrease Speed -->
+			<skill id="4276" level="1" /> <!-- Bow Weapon Weak Point -->
+			<skill id="4281" level="1" /> <!-- Wind Attack Weak Point -->
+			<skill id="4416" level="2" /> <!-- Magic Creatures -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4966" level="1" /> <!-- Raid Boss - Level 64 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="0.9098">
+					<item id="269" min="1" max="1" chance="100" /> <!-- Blood Tornado -->
+				</group>
+				<group chance="7.2852">
+					<item id="5289" min="1" max="1" chance="29.1866" /> <!-- Sealed Dark Crystal Helmet -->
+					<item id="5292" min="1" max="1" chance="41.6269" /> <!-- Sealed Dark Crystal Shield -->
+					<item id="5294" min="1" max="1" chance="29.1866" /> <!-- Sealed Tallum Helmet -->
+				</group>
+				<group chance="64.9487">
+					<item id="5494" min="5" max="15" chance="59.8161" /> <!-- Sealed Dark Crystal Shield Fragment -->
+					<item id="5526" min="14" max="42" chance="15.7241" /> <!-- Sealed Tallum Helm Design -->
+					<item id="5525" min="9" max="27" chance="24.4598" /> <!-- Sealed Dark Crystal Helmet Design -->
+				</group>
+				<group chance="81.2376">
+					<item id="5539" min="3" max="9" chance="57.5925" /> <!-- Blood Tornado Edge -->
+					<item id="730" min="1" max="1" chance="36.8974" /> <!-- Scroll: Enchant Armor (Grade A) -->
+					<item id="729" min="1" max="1" chance="4.91964" /> <!-- Scroll: Enchant Weapon (Grade A) -->
+					<item id="6569" min="1" max="1" chance="0.59037" /> <!-- Blessed Scroll: Enchant Weapon (Grade A) -->
+				</group>
+				<group chance="50">
+					<item id="8169" min="1" max="1" chance="50" /> <!-- False Nucleus of Life: A-Grade -->
+					<item id="8176" min="2" max="3" chance="50" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="45" />
+			<height normal="96" />
+		</collision>
+	</npc>
+	<npc id="50638" level="65" type="RaidBoss" name="Rahha" title="Instance Raid" displayId="25051" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25052" count="2" respawnTime="360" weightPoint="1" /> <!-- Priestess of Rahha -->
+				<npc id="25053" count="2" respawnTime="360" weightPoint="1" /> <!-- Fanatics of Rahha -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="RangeDDMagic_a" id="4178" level="6" /> <!-- BOSS Flamestrike -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>FEMALE</sex>
+		<acquire exp="3674504" sp="679343" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="344100.501827331" hpRegen="110.823040573561" mp="1188.8" mpRegen="2.7" />
+			<attack physical="1815.50759772758" magical="606.309452565447" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="815.67099" magical="397.92" evasion="-18" />
+			<speed>
+				<walk ground="60" />
+				<run ground="190" />
+			</speed>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4178" level="6" /> <!-- BOSS Flamestrike -->
+			<skill id="4278" level="1" /> <!-- Dark Attack -->
+			<skill id="4333" level="5" /> <!-- Resist Dark Attack -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4808" level="1" /> <!-- Raid Boss - Level 65 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="2.0469">
+					<item id="235" min="1" max="1" chance="100" /> <!-- Bloody Orchid -->
+				</group>
+				<group chance="5.9076">
+					<item id="5287" min="1" max="1" chance="30.432" /> <!-- Sealed Dark Crystal breastplate -->
+					<item id="5288" min="1" max="1" chance="48.7542" /> <!-- Sealed Dark Crystal Gaiters -->
+					<item id="5293" min="1" max="1" chance="20.8139" /> <!-- Sealed Tallum Plate Armor -->
+				</group>
+				<group chance="86.6591">
+					<item id="5520" min="9" max="27" chance="17.2051" /> <!-- Sealed Dark Crystal Breastplate Pattern -->
+					<item id="5524" min="28" max="84" chance="8.45255" /> <!-- Sealed Dark Crystal Gaiters Pattern -->
+					<item id="5521" min="3" max="7" chance="43.706" /> <!-- Sealed Tallum Plate Armor Pattern -->
+					<item id="5536" min="12" max="36" chance="30.6364" /> <!-- Bloody Orchid Head -->
+				</group>
+				<group chance="77.5085">
+					<item id="730" min="1" max="1" chance="87.007" /> <!-- Scroll: Enchant Armor (Grade A) -->
+					<item id="729" min="1" max="1" chance="11.6009" /> <!-- Scroll: Enchant Weapon (Grade A) -->
+					<item id="6569" min="1" max="1" chance="1.39211" /> <!-- Blessed Scroll: Enchant Weapon (Grade A) -->
+				</group>
+				<group chance="50">
+					<item id="8160" min="1" max="3" chance="50" /> <!-- Skull of the Dead: A-Grade -->
+					<item id="8176" min="3" max="9" chance="50" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="34" />
+		</collision>
+	</npc>
+	<npc id="50639" level="65" type="RaidBoss" name="Shilen's Priest Hisilrome" title="Instance Raid" displayId="25478" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25479" count="1" respawnTime="360" weightPoint="1" /> <!-- Hisilrome's Servitor -->
+				<npc id="25480" count="1" respawnTime="360" weightPoint="1" /> <!-- Hisilrome's Page -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="DDMagic_a" id="4195" level="6" /> <!-- BOSS Twister -->
+			<skill name="SelfRangeDebuff_a" id="4182" level="6" /> <!-- Poison -->
+			<skill name="SelfRangeDebuffAnother_a" id="4189" level="6" /> <!-- Paralysis -->
+		</parameters>
+		<race>BEAST</race>
+		<sex>FEMALE</sex>
+		<equipment rhand="230" /> <!-- rhand: Wolverine Needle -->
+		<acquire exp="1760714" sp="332726" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="247116.172387501" hpRegen="79.6115910136094" mp="1188.8" mpRegen="2.7" />
+			<attack physical="973.344775145867" magical="175.351426223128" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<defence physical="815.67099" magical="397.92" evasion="-18" />
+			<speed>
+				<walk ground="70" />
+				<run ground="190" />
+			</speed>
+			<hitTime>430</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4182" level="6" /> <!-- Poison -->
+			<skill id="4189" level="6" /> <!-- Paralysis -->
+			<skill id="4195" level="6" /> <!-- BOSS Twister -->
+			<skill id="4416" level="3" /> <!-- Beasts -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4970" level="1" /> <!-- Raid Boss - Level 65 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="0.9154">
+					<item id="235" min="1" max="1" chance="100" /> <!-- Bloody Orchid -->
+				</group>
+				<group chance="3.5209">
+					<item id="5304" min="1" max="1" chance="30.4666" /> <!-- Sealed Tallum Tunic -->
+					<item id="5305" min="1" max="1" chance="48.7205" /> <!-- Sealed Tallum Stockings -->
+					<item id="5308" min="1" max="1" chance="20.8129" /> <!-- Sealed Dark Crystal Robe -->
+				</group>
+				<group chance="61.4242">
+					<item id="5486" min="3" max="7" chance="35.8567" /> <!-- Sealed Dark Crystal Robe Fabric -->
+					<item id="5485" min="9" max="27" chance="14.1548" /> <!-- Sealed Tallum Tunic Texture -->
+					<item id="5489" min="4" max="12" chance="49.9884" /> <!-- Sealed Tallum Stockings Fabric -->
+				</group>
+				<group chance="84.5533">
+					<item id="5536" min="3" max="9" chance="56.1664" /> <!-- Bloody Orchid Head -->
+					<item id="729" min="1" max="1" chance="7.13325" /> <!-- Scroll: Enchant Weapon (Grade A) -->
+					<item id="6570" min="1" max="1" chance="7.13325" /> <!-- Blessed Scroll: Enchant Armor (Grade A) -->
+					<item id="8166" min="1" max="1" chance="29.5672" /> <!-- Egg of Earth: A-Grade -->
+				</group>
+				<group chance="25">
+					<item id="8176" min="1" max="3" chance="100" /> <!-- Destruction Tombstone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="25" />
+			<height normal="65" />
+		</collision>
+	</npc>
+	<npc id="50640" level="69" type="RaidBoss" name="Spirit of Andras, the Betrayer" title="Instance Raid" displayId="25233" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="SelfRangeCancel_a" id="4177" level="6" /> <!-- BOSS Cancel Magic -->
+			<skill name="SelfBuff_a" id="4173" level="6" /> <!-- BOSS Might -->
+			<skill name="PhysicalSpecial_a" id="4721" level="6" /> <!-- BOSS Strike -->
+			<skill name="SelfRangePhysicalSpecial_a" id="4736" level="6" /> <!-- BOSS Spinning Slash -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="2500" /> <!-- rhand: Dark Legion's Edge -->
+		<acquire exp="2558623" sp="621496" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="528013.331878827" hpRegen="208.900753341411" mp="1314" mpRegen="2.7" />
+			<attack physical="2246.91708261089" magical="804.539610755299" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="873.45189" magical="426.1" evasion="-18" />
+			<speed>
+				<walk ground="70" />
+				<run ground="190" />
+			</speed>
+			<hitTime>520</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4173" level="6" /> <!-- BOSS Might -->
+			<skill id="4177" level="6" /> <!-- BOSS Cancel Magic -->
+			<skill id="4273" level="3" /> <!-- Resist Daggers -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4275" level="2" /> <!-- Sacred Attack Weak Point -->
+			<skill id="4278" level="1" /> <!-- Dark Attack -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4721" level="6" /> <!-- BOSS Strike -->
+			<skill id="4736" level="6" /> <!-- BOSS Spinning Slash -->
+			<skill id="4873" level="1" /> <!-- Raid Boss - Level 69 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.023">
+					<item id="236" min="1" max="1" chance="100" /> <!-- Soul Separator -->
+				</group>
+				<group chance="10.2296">
+					<item id="6326" min="1" max="1" chance="23.0772" /> <!-- Sealed Majestic Necklace -->
+					<item id="6327" min="1" max="1" chance="30.7695" /> <!-- Sealed Majestic Earring -->
+					<item id="6328" min="1" max="1" chance="46.1533" /> <!-- Sealed Majestic Ring -->
+				</group>
+				<group chance="67.7093">
+					<item id="6344" min="20" max="60" chance="16.6107" /> <!-- Sealed Majestic Necklace Beads -->
+					<item id="6346" min="28" max="84" chance="26.3504" /> <!-- Sealed Majestic Ring Gemstone -->
+					<item id="6342" min="9" max="27" chance="57.0388" /> <!-- Sealed Majestic Earring Gemstone -->
+				</group>
+				<group chance="93.3142">
+					<item id="5537" min="3" max="9" chance="67.6667" /> <!-- Soul Separator Head -->
+					<item id="6569" min="1" max="1" chance="1.27901" /> <!-- Blessed Scroll: Enchant Weapon (Grade A) -->
+					<item id="6578" min="1" max="1" chance="4.26312" /> <!-- Blessed Scroll: Enchant Armor (Grade S) -->
+					<item id="8160" min="1" max="1" chance="26.7912" /> <!-- Skull of the Dead: A-Grade -->
+				</group>
+				<group chance="50">
+					<item id="8176" min="3" max="9" chance="50" /> <!-- Destruction Tombstone -->
+					<item id="8619" min="1" max="1" chance="50" /> <!-- Ancient Book - Divine Inspiration (Original Language Version) -->
+				</group>
+				<group chance="100">
+					<item id="8619" min="1" max="1" chance="75" /> <!-- Ancient Book - Divine Inspiration (Original Language Version) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="30" grown="40" />
+			<height normal="46.5" grown="48.4" />
+		</collision>
+	</npc>
+	<npc id="50641" level="70" type="RaidBoss" name="Korim" title="Instance Raid" displayId="25092" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25093" count="1" respawnTime="360" weightPoint="1" /> <!-- Korim Chief Guard Kaywon -->
+				<npc id="25094" count="4" respawnTime="360" weightPoint="1" /> <!-- Korim Guards -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="DDMagic_a" id="4195" level="7" /> <!-- BOSS Twister -->
+			<skill name="SelfRangeDebuff_a" id="4182" level="7" /> <!-- Poison -->
+			<skill name="SelfRangeDebuffAnother_a" id="4190" level="7" /> <!-- Decrease MP -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="201" /> <!-- rhand: Club of Nature -->
+		<acquire exp="3859833" sp="738431" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="373386.071242416" hpRegen="117.68436242886" mp="1345.8" mpRegen="2.7" />
+			<attack physical="2154.88111713047" magical="717.403871261232" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="887.74791" magical="433.08" evasion="-18" />
+			<speed>
+				<walk ground="29" />
+				<run ground="170" />
+			</speed>
+			<hitTime>220</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4182" level="7" /> <!-- Poison -->
+			<skill id="4190" level="7" /> <!-- Decrease MP -->
+			<skill id="4195" level="7" /> <!-- BOSS Twister -->
+			<skill id="4414" level="3" /> <!-- Light Armor Type -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4823" level="1" /> <!-- Raid Boss - Level 70 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.4329">
+					<item id="305" min="1" max="1" chance="100" /> <!-- Tallum Glaive -->
+				</group>
+				<group chance="11.1604">
+					<item id="5312" min="1" max="1" chance="29.18" /> <!-- Sealed Helm of Nightmare -->
+					<item id="5315" min="1" max="1" chance="41.6401" /> <!-- Sealed Shield of Nightmare -->
+					<item id="5317" min="1" max="1" chance="29.18" /> <!-- Sealed Majestic Circlet -->
+				</group>
+				<group chance="77.1712">
+					<item id="5527" min="9" max="27" chance="36.9992" /> <!-- Sealed Helm of Nightmare Design -->
+					<item id="5495" min="40" max="120" chance="10.5731" /> <!-- Sealed Shield of Nightmare Fragment -->
+					<item id="5528" min="14" max="42" chance="23.7853" /> <!-- Sealed Majestic Circlet Design -->
+					<item id="5541" min="12" max="36" chance="28.6424" /> <!-- Tallum Glaive Edge -->
+				</group>
+				<group chance="82.8125">
+					<item id="730" min="1" max="3" chance="63.0824" /> <!-- Scroll: Enchant Armor (Grade A) -->
+					<item id="6578" min="1" max="1" chance="6.72894" /> <!-- Blessed Scroll: Enchant Armor (Grade S) -->
+					<item id="8160" min="1" max="3" chance="30.1887" /> <!-- Skull of the Dead: A-Grade -->
+				</group>
+				<group chance="50">
+					<item id="8176" min="3" max="9" chance="50" /> <!-- Destruction Tombstone -->
+					<item id="8619" min="1" max="1" chance="50" /> <!-- Ancient Book - Divine Inspiration (Original Language Version) -->
+				</group>
+				<group chance="100">
+					<item id="8619" min="1" max="1" chance="75" /> <!-- Ancient Book - Divine Inspiration (Original Language Version) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="19.5" />
+			<height normal="51" />
+		</collision>
+	</npc>
+	<npc id="50642" level="71" type="RaidBoss" name="Immortal Savior Mardil" title="Instance Raid" displayId="25447" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25448" count="2" respawnTime="360" weightPoint="1" /> <!-- Immortal Savior -->
+				<npc id="25449" count="2" respawnTime="360" weightPoint="1" /> <!-- Immortal Guide -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="RangeDDMagic_a" id="4178" level="7" /> <!-- BOSS Flamestrike -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>FEMALE</sex>
+		<equipment rhand="3939" /> <!-- rhand: Lady's Fan -->
+		<acquire exp="2068252" sp="367642" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="271409.0955071" hpRegen="85.2293587663441" mp="1377.8" mpRegen="3" />
+			<attack physical="1194.92418292309" magical="231.088899947572" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="901.96077" magical="440.02" evasion="-18" />
+			<speed>
+				<walk ground="80" />
+				<run ground="190" />
+			</speed>
+			<hitTime>560</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4178" level="7" /> <!-- BOSS Flamestrike -->
+			<skill id="4278" level="1" /> <!-- Dark Attack -->
+			<skill id="4333" level="5" /> <!-- Resist Dark Attack -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4960" level="1" /> <!-- Raid Boss - Level 71 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="0.6452">
+					<item id="164" min="1" max="1" chance="50" /> <!-- Elysian -->
+					<item id="213" min="1" max="1" chance="50" /> <!-- Branch of The Mother Tree -->
+				</group>
+				<group chance="1.5024">
+					<item id="5326" min="1" max="1" chance="50" /> <!-- Sealed Nightmare Robe -->
+					<item id="5329" min="1" max="1" chance="50" /> <!-- Sealed Majestic Robe -->
+				</group>
+				<group chance="99.695">
+					<item id="5488" min="2" max="4" chance="43.7122" /> <!-- Sealed Majestic Robe Fabric -->
+					<item id="5487" min="4" max="12" chance="16.3921" /> <!-- Sealed Nightmare Robe Fabric -->
+					<item id="5544" min="2" max="4" chance="39.8957" /> <!-- Branch of The Mother Tree Head -->
+				</group>
+				<group chance="81.74">
+					<item id="5533" min="4" max="12" chance="18.2652" /> <!-- Elysian Head -->
+					<item id="960" min="1" max="1" chance="18.4164" /> <!-- Scroll: Enchant Armor (Grade S) -->
+					<item id="959" min="1" max="1" chance="1.84169" /> <!-- Scroll: Enchant Weapon (Grade S) -->
+					<item id="6577" min="1" max="1" chance="0.30707" /> <!-- Blessed Scroll: Enchant Weapon (Grade S) -->
+					<item id="8160" min="1" max="3" chance="30.5848" /> <!-- Skull of the Dead: A-Grade -->
+					<item id="8176" min="3" max="9" chance="30.5848" /> <!-- Destruction Tombstone -->
+				</group>
+				<group chance="25">
+					<item id="8619" min="1" max="1" chance="100" /> <!-- Ancient Book - Divine Inspiration (Original Language Version) -->
+				</group>
+				<group chance="100">
+					<item id="8619" min="1" max="1" chance="75" /> <!-- Ancient Book - Divine Inspiration (Original Language Version) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="13.5" />
+			<height normal="38" />
+		</collision>
+	</npc>
+	<npc id="50643" level="74" type="RaidBoss" name="Krokian Padisha Sobekk" title="Instance Raid" displayId="25202" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25203" count="2" respawnTime="360" weightPoint="1" /> <!-- Parhit Padisha Sobekk -->
+				<npc id="25204" count="2" respawnTime="360" weightPoint="1" /> <!-- Krokian Padisha Sobekk -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="RangeDDMagic_a" id="4178" level="7" /> <!-- BOSS Flamestrike -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="5130" /> <!-- rhand: Nos Sword -->
+		<acquire exp="2212304" sp="1028870" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="392895.926408634" hpRegen="122.142751323234" mp="1475" mpRegen="3" />
+			<attack physical="2396.99018807273" magical="851.89721101842" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="943.97961" magical="460.5" evasion="-18" />
+			<speed>
+				<walk ground="18" />
+				<run ground="170" />
+			</speed>
+			<hitTime>780</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4178" level="7" /> <!-- BOSS Flamestrike -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4987" level="1" /> <!-- Raid Boss - Level 74 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.6113">
+					<item id="81" min="1" max="1" chance="33.3333" /> <!-- Dragon Slayer -->
+					<item id="2500" min="1" max="1" chance="33.3333" /> <!-- Dark Legion's Edge -->
+					<item id="151" min="1" max="1" chance="33.3333" /> <!-- Sword of Miracles -->
+				</group>
+				<group chance="3.7516">
+					<item id="5326" min="1" max="1" chance="50" /> <!-- Sealed Nightmare Robe -->
+					<item id="5329" min="1" max="1" chance="50" /> <!-- Sealed Majestic Robe -->
+				</group>
+				<group chance="74.9745">
+					<item id="5488" min="12" max="36" chance="27.2153" /> <!-- Sealed Majestic Robe Fabric -->
+					<item id="5487" min="7" max="21" chance="46.6548" /> <!-- Sealed Nightmare Robe Fabric -->
+					<item id="5546" min="18" max="54" chance="12.1416" /> <!-- Sword of Miracles Edge -->
+					<item id="5545" min="33" max="99" chance="6.02952" /> <!-- Dark Legion's Edge Blade -->
+					<item id="5529" min="25" max="75" chance="7.95884" /> <!-- Dragon Slayer Edge -->
+				</group>
+				<group chance="77.4731">
+					<item id="960" min="1" max="1" chance="60.6542" /> <!-- Scroll: Enchant Armor (Grade S) -->
+					<item id="959" min="1" max="1" chance="6.06546" /> <!-- Scroll: Enchant Weapon (Grade S) -->
+					<item id="6577" min="1" max="1" chance="1.01106" /> <!-- Blessed Scroll: Enchant Weapon (Grade S) -->
+					<item id="8166" min="1" max="3" chance="32.2693" /> <!-- Egg of Earth: A-Grade -->
+				</group>
+				<group chance="50">
+					<item id="8176" min="3" max="9" chance="50" /> <!-- Destruction Tombstone -->
+					<item id="8619" min="1" max="1" chance="50" /> <!-- Ancient Book - Divine Inspiration (Original Language Version) -->
+				</group>
+				<group chance="100">
+					<item id="8619" min="1" max="1" chance="75" /> <!-- Ancient Book - Divine Inspiration (Original Language Version) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="52" />
+			<height normal="86" />
+		</collision>
+	</npc>
+	<npc id="50644" level="75" type="RaidBoss" name="Storm Winged Naga" title="Instance Raid" displayId="25229" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm03_A" />
+			<param name="doSummonNPC" value="1" />
+			<skill name="SelfRangeCancel_a" id="4177" level="8" /> <!-- BOSS Cancel Magic -->
+			<skill name="SelfBuff_a" id="4175" level="8" /> <!-- BOSS Haste -->
+			<skill name="PhysicalSpecial_a" id="4170" level="8" /> <!-- BOSS Mortal Blow -->
+			<skill name="SelfRangePhysicalSpecial_a" id="4172" level="8" /> <!-- Stun -->
+		</parameters>
+		<race>DRAGON</race>
+		<sex>MALE</sex>
+		<acquire exp="2238750" sp="1054472" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="794874.502880181" hpRegen="308.04072385958" mp="1507.8" mpRegen="3" />
+			<attack physical="4902.4469608376" magical="3475.50410725631" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="957.73869" magical="467.22" evasion="-18" />
+			<speed>
+				<walk ground="70" />
+				<run ground="200" />
+			</speed>
+			<hitTime>190</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4170" level="8" /> <!-- BOSS Mortal Blow -->
+			<skill id="4172" level="8" /> <!-- Shock -->
+			<skill id="4175" level="8" /> <!-- BOSS Haste -->
+			<skill id="4177" level="8" /> <!-- BOSS Cancel Magic -->
+			<skill id="4416" level="10" /> <!-- Dragons -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4871" level="1" /> <!-- Raid Boss - Level 75 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.1317">
+					<item id="7575" min="1" max="1" chance="100" /> <!-- Draconic Bow -->
+				</group>
+				<group chance="7.5903">
+					<item id="6678" min="1" max="1" chance="32.2517" /> <!-- Sealed Imperial Crusader Shield -->
+					<item id="6679" min="1" max="1" chance="22.5828" /> <!-- Sealed Imperial Crusader Helmet -->
+					<item id="6683" min="1" max="1" chance="22.5828" /> <!-- Sealed Draconic Leather Helmet -->
+					<item id="6687" min="1" max="1" chance="22.5828" /> <!-- Sealed Major Arcana Circlet -->
+				</group>
+				<group chance="80.1583">
+					<item id="6705" min="23" max="67" chance="17.7934" /> <!-- Sealed Imperial Crusader Shield Part -->
+					<item id="6714" min="16" max="48" chance="29.1054" /> <!-- Sealed Major Arcana Circlet Pattern -->
+					<item id="6706" min="60" max="180" chance="7.76152" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
+					<item id="6710" min="116" max="346" chance="4.03202" /> <!-- Sealed Draconic Leather Helmet Pattern -->
+					<item id="7579" min="12" max="36" chance="31.3842" /> <!-- Draconic Bow Shaft -->
+					<item id="6578" min="1" max="1" chance="9.92349" /> <!-- Blessed Scroll: Enchant Armor (Grade S) -->
+				</group>
+				<group chance="89.4876">
+					<item id="3936" min="1" max="1" chance="100" /> <!-- Blessed Scroll of Resurrection -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="58" />
+			<height normal="108" />
+		</collision>
+	</npc>
+	<npc id="50645" level="76" type="RaidBoss" name="Ocean Flame Ashakiel" title="Instance Raid" displayId="25205" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25206" count="1" respawnTime="360" weightPoint="1" /> <!-- Ashakiel's Blade -->
+				<npc id="25207" count="4" respawnTime="360" weightPoint="1" /> <!-- Ashakiel's Rod -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<param name="doSummonNPC" value="1" />
+			<skill name="DDMagic_a" id="4193" level="8" /> <!-- BOSS Life Drain -->
+			<skill name="SelfRangeDebuff_a" id="4183" level="8" /> <!-- Decrease P. Atk. -->
+			<skill name="SelfRangeDebuffAnother_a" id="4189" level="8" /> <!-- Paralysis -->
+		</parameters>
+		<race>DIVINE</race>
+		<sex>MALE</sex>
+		<equipment rhand="98" /> <!-- rhand: Halberd -->
+		<acquire exp="4888056" sp="961047" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="401886.766608773" hpRegen="124.302529182249" mp="1540.8" mpRegen="3" />
+			<attack physical="2501.79548333906" magical="888.048862829437" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="971.35365" magical="473.86" evasion="-18" />
+			<speed>
+				<walk ground="50" />
+				<run ground="170" />
+			</speed>
+			<hitTime>760</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4183" level="8" /> <!-- Decrease P.Atk -->
+			<skill id="4189" level="8" /> <!-- Paralysis -->
+			<skill id="4193" level="8" /> <!-- BOSS Life Drain -->
+			<skill id="4416" level="8" /> <!-- Angels -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4988" level="1" /> <!-- Raid Boss - Level 76 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="0.2721">
+					<item id="6371" min="1" max="1" chance="100" /> <!-- Demon Splinter -->
+				</group>
+				<group chance="10.9457">
+					<item id="6687" min="1" max="1" chance="22.5824" /> <!-- Sealed Major Arcana Circlet -->
+					<item id="6683" min="1" max="1" chance="22.5824" /> <!-- Sealed Draconic Leather Helmet -->
+					<item id="6679" min="1" max="1" chance="22.5824" /> <!-- Sealed Imperial Crusader Helmet -->
+					<item id="6678" min="1" max="1" chance="32.2529" /> <!-- Sealed Imperial Crusader Shield -->
+				</group>
+				<group chance="81.6591">
+					<item id="6714" min="208" max="624" chance="4.75403" /> <!-- Sealed Major Arcana Circlet Pattern -->
+					<item id="6710" min="126" max="378" chance="7.84775" /> <!-- Sealed Draconic Leather Helmet Pattern -->
+					<item id="6706" min="66" max="198" chance="14.9822" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
+					<item id="6705" min="23" max="67" chance="37.7818" /> <!-- Sealed Imperial Crusader Shield Part -->
+					<item id="6695" min="5" max="15" chance="25.8546" /> <!-- Demon Splinter Blade -->
+					<item id="6578" min="1" max="1" chance="8.77967" /> <!-- Blessed Scroll: Enchant Armor (Grade S) -->
+				</group>
+				<group chance="80.655">
+					<item id="3936" min="1" max="1" chance="100" /> <!-- Blessed Scroll of Resurrection -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="22" />
+			<height normal="120" />
+		</collision>
+	</npc>
+	<npc id="50646" level="79" type="RaidBoss" name="Cherub Galaxia" title="Instance Raid" displayId="25450" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25451" count="3" respawnTime="360" weightPoint="1" /> <!-- Galaxia's Guards -->
+				<npc id="25452" count="1" respawnTime="360" weightPoint="1" /> <!-- Messenger of Angel -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<param name="doSummonNPC" value="1" />
+			<skill name="DDMagic_a" id="4194" level="8" /> <!-- BOSS Aura Burn -->
+			<skill name="SelfRangeDebuff_a" id="4183" level="8" /> <!-- Decrease P. Atk. -->
+			<skill name="SelfRangeDebuffAnother_a" id="4190" level="8" /> <!-- Decrease MP -->
+		</parameters>
+		<race>DIVINE</race>
+		<sex>MALE</sex>
+		<equipment rhand="97" /> <!-- rhand: Lance -->
+		<acquire exp="2377821" sp="1136977" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="414903.39163531" hpRegen="127.691727959173" mp="1641" mpRegen="3" />
+			<attack physical="2633.52325550856" magical="947.573725160725" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1011.21024" magical="493.3" evasion="-18" />
+			<speed>
+				<walk ground="50" />
+				<run ground="190" />
+			</speed>
+			<hitTime>760</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4183" level="8" /> <!-- Decrease P.Atk -->
+			<skill id="4190" level="8" /> <!-- Decrease MP -->
+			<skill id="4194" level="8" /> <!-- BOSS Aura Burn -->
+			<skill id="4416" level="8" /> <!-- Angels -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4961" level="1" /> <!-- Raid Boss - Level 79 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.1848">
+					<item id="6372" min="1" max="1" chance="50" /> <!-- Heaven's Divider -->
+					<item id="6364" min="1" max="1" chance="50" /> <!-- Forgotten Blade -->
+				</group>
+				<group chance="10.7658">
+					<item id="6686" min="1" max="1" chance="16.6667" /> <!-- Sealed Major Arcana Boots -->
+					<item id="6685" min="1" max="1" chance="16.6667" /> <!-- Sealed Major Arcana Glove -->
+					<item id="6682" min="1" max="1" chance="16.6667" /> <!-- Sealed Draconic Leather Boots -->
+					<item id="6681" min="1" max="1" chance="16.6667" /> <!-- Sealed Draconic Leather Glove -->
+					<item id="6677" min="1" max="1" chance="16.6667" /> <!-- Sealed Imperial Crusader Boots -->
+					<item id="6676" min="1" max="1" chance="16.6667" /> <!-- Sealed Imperial Crusader Gauntlet -->
+				</group>
+				<group chance="70.9254">
+					<item id="6713" min="46" max="136" chance="7.08477" /> <!-- Sealed Major Arcana Boots Design -->
+					<item id="6712" min="36" max="108" chance="8.95462" /> <!-- Sealed Major Arcana Gloves fabric -->
+					<item id="6709" min="28" max="82" chance="11.7223" /> <!-- Sealed Draconic Leather Boots Design -->
+					<item id="6708" min="20" max="60" chance="16.1181" /> <!-- Sealed Draconic Leather Gloves Fabric -->
+					<item id="6704" min="14" max="40" chance="23.8786" /> <!-- Sealed Imperial Crusader Boots Design -->
+					<item id="6703" min="112" max="336" chance="2.87824" /> <!-- Sealed Imperial Crusader Gauntlets Design -->
+					<item id="6688" min="8" max="22" chance="29.3634" /> <!-- Forgotten Blade Edge -->
+				</group>
+				<group chance="95.4574">
+					<item id="6696" min="4" max="12" chance="41.5572" /> <!-- Heavens Divider Edge -->
+					<item id="960" min="1" max="1" chance="52.3368" /> <!-- Scroll: Enchant Armor (Grade S) -->
+					<item id="6577" min="1" max="1" chance="0.87233" /> <!-- Blessed Scroll: Enchant Weapon (Grade S) -->
+					<item id="959" min="1" max="1" chance="5.23375" /> <!-- Scroll: Enchant Weapon (Grade S) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="22" />
+			<height normal="120" />
+		</collision>
+	</npc>
+	<npc id="50647" level="80" type="RaidBoss" name="Ketra's Hero Hekaton" title="Instance Raid" displayId="25299" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25300" count="3" respawnTime="360" weightPoint="1" /> <!-- Scout of Hekaton -->
+				<npc id="25301" count="2" respawnTime="360" weightPoint="1" /> <!-- Servant of Hekaton -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="PhysicalSpecial_b" id="4746" level="9" /> <!-- Stun -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="6719" /> <!-- rhand: Monster Only(Ketra Orc Chieftain) -->
+		<acquire exp="3206477" sp="835990" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="300327.053710865" hpRegen="92.3387631310317" mp="1674.8" mpRegen="3" />
+			<attack physical="1445.33274686674" magical="280.52213944732" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="1024.125" magical="499.6" evasion="-18" />
+			<speed>
+				<walk ground="24" />
+				<run ground="190" />
+			</speed>
+			<hitTime>510</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4746" level="9" /> <!-- Shock -->
+			<skill id="4903" level="1" /> <!-- Raid Boss - Level 80 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="0.6828">
+					<item id="6367" min="1" max="1" chance="100" /> <!-- Angel Slayer -->
+				</group>
+				<group chance="1.2765">
+					<item id="6680" min="1" max="1" chance="100" /> <!-- Sealed Draconic Leather Armor -->
+				</group>
+				<group chance="82.9345">
+					<item id="6707" min="12" max="36" chance="27.6445" /> <!-- Sealed Draconic Leather Armor Part -->
+					<item id="6691" min="3" max="9" chance="72.3555" /> <!-- Angel Slayer Blade -->
+				</group>
+				<group chance="58.7828">
+					<item id="3936" min="1" max="1" chance="91.8366" /> <!-- Blessed Scroll of Resurrection -->
+					<item id="6578" min="1" max="1" chance="8.16344" /> <!-- Blessed Scroll: Enchant Armor (Grade S) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="17" />
+			<height normal="46.2" />
+		</collision>
+	</npc>
+	<npc id="50648" level="84" type="RaidBoss" name="Ketra's Commander Tayr" title="Instance Raid" displayId="25302" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25303" count="3" respawnTime="360" weightPoint="1" /> <!-- Tayr's Aide -->
+				<npc id="25304" count="1" respawnTime="360" weightPoint="1" /> <!-- Tayr's Guard -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="RangeHold_a" id="4197" level="9" /> <!-- Hold -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="80" /> <!-- rhand: Tallum Blade -->
+		<acquire exp="3065357" sp="898478" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="325022.397859132" hpRegen="99.9316106802954" mp="1884.48" mpRegen="3.12" />
+			<attack physical="1504.01905217385" magical="322.556104854345" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1116.5457576" magical="544.6896" evasion="-14" />
+			<speed>
+				<walk ground="27" />
+				<run ground="190" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4197" level="9" /> <!-- Hold -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4904" level="1" /> <!-- Raid Boss - Level 84 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="0.7036">
+					<item id="6370" min="1" max="1" chance="100" /> <!-- Saint Spear -->
+				</group>
+				<group chance="1.3154">
+					<item id="6684" min="1" max="1" chance="100" /> <!-- Sealed Major Arcana Robe -->
+				</group>
+				<group chance="86.582">
+					<item id="6711" min="12" max="36" chance="27.2867" /> <!-- Sealed Major Arcana Robe Part -->
+					<item id="6694" min="3" max="9" chance="72.7133" /> <!-- Saint Spear Blade -->
+				</group>
+				<group chance="60.5739">
+					<item id="3936" min="1" max="1" chance="91.8366" /> <!-- Blessed Scroll of Resurrection -->
+					<item id="6578" min="1" max="1" chance="8.16342" /> <!-- Blessed Scroll: Enchant Armor (Grade S) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="36" />
+		</collision>
+	</npc>
+	<npc id="50649" level="84" type="RaidBoss" name="Varka's Commander Mos" title="Instance Raid" displayId="25312" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25313" count="2" respawnTime="360" weightPoint="1" /> <!-- Mos' Aide -->
+				<npc id="25314" count="2" respawnTime="360" weightPoint="1" /> <!-- Mos' Guard -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="RangeDDMagic_a" id="4178" level="9" /> <!-- BOSS Flamestrike -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="2500" /> <!-- rhand: Dark Legion's Edge -->
+		<acquire exp="3065357" sp="898478" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="325022.397859132" hpRegen="99.9316106802954" mp="1884.48" mpRegen="3.12" />
+			<attack physical="1504.01905217385" magical="322.556104854345" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="1116.5457576" magical="544.6896" evasion="-14" />
+			<speed>
+				<walk ground="25" />
+				<run ground="190" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4178" level="9" /> <!-- BOSS Flamestrike -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4908" level="1" /> <!-- Raid Boss - Level 84 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="0.7036">
+					<item id="6372" min="1" max="1" chance="50" /> <!-- Heaven's Divider -->
+					<item id="6364" min="1" max="1" chance="50" /> <!-- Forgotten Blade -->
+				</group>
+				<group chance="6.6951">
+					<item id="6726" min="1" max="1" chance="23.0676" /> <!-- Sealed Tateossian Necklace -->
+					<item id="6725" min="1" max="1" chance="46.1337" /> <!-- Sealed Tateossian Ring -->
+					<item id="6724" min="1" max="1" chance="30.7986" /> <!-- Sealed Tateossian Earring -->
+				</group>
+				<group chance="91.8865">
+					<item id="6700" min="14" max="42" chance="17.7496" /> <!-- Sealed Tateossian Necklace Chain -->
+					<item id="6699" min="40" max="120" chance="11.3104" /> <!-- Sealed Tateossian Ring Gem -->
+					<item id="6698" min="9" max="27" chance="45.3015" /> <!-- Sealed Tateossian Earring Part -->
+					<item id="6696" min="4" max="12" chance="25.6385" /> <!-- Heavens Divider Edge -->
+				</group>
+				<group chance="45.4985">
+					<item id="6688" min="8" max="22" chance="27.1831" /> <!-- Forgotten Blade Edge -->
+					<item id="6577" min="1" max="1" chance="1.08707" /> <!-- Blessed Scroll: Enchant Weapon (Grade S) -->
+					<item id="960" min="1" max="1" chance="65.209" /> <!-- Scroll: Enchant Armor (Grade S) -->
+					<item id="959" min="1" max="1" chance="6.52087" /> <!-- Scroll: Enchant Weapon (Grade S) -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="22" />
+			<height normal="51" />
+		</collision>
+	</npc>
+</list>

@@ -1,0 +1,6 @@
+Material = Shader'e_traderB_FDwarf.e_traderB_FDwarf_m00_t00_op'
+FallbackMaterial = None
+DefaultMaterial = None
+SurfaceType = 0
+bUseTextureAsHeat = false
+HeatMaterial = None

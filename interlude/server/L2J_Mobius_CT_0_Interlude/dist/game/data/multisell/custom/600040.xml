@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NG-Grade All Armor Sets -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/multisell.xsd">
+	<npcs>
+		<npc>-1</npc> <!-- CB -->
+	</npcs>
+	<!-- HEAVY - Piece Bone Breastplate (Set #101) -->
+	<item>
+		<ingredient count="69010" id="57" /> <!-- Adena -->
+		<production count="1" id="25" /> <!-- Piece Bone Breastplate -->
+		<production count="1" id="32" /> <!-- Piece Bone Gaiters -->
+		<production count="1" id="44" /> <!-- Leather Helmet -->
+		<production count="1" id="102" /> <!-- Round Shield -->
+	</item>
+	<!-- HEAVY - Bronze Breastplate (Set #102) -->
+	<item>
+		<ingredient count="111200" id="57" /> <!-- Adena -->
+		<production count="1" id="26" /> <!-- Bronze Breastplate -->
+		<production count="1" id="34" /> <!-- Bronze Gaiters -->
+		<production count="1" id="1148" /> <!-- Hard Leather Helmet -->
+		<production count="1" id="625" /> <!-- Bone Shield -->
+	</item>
+	<!-- LIGHT - Leather Shirt (Set #103) -->
+	<item>
+		<ingredient count="4861" id="57" /> <!-- Adena -->
+		<production count="1" id="22" /> <!-- Leather Shirt -->
+		<production count="1" id="29" /> <!-- Leather Pants -->
+		<production count="1" id="42" /> <!-- Leather Cap -->
+	</item>
+	<!-- LIGHT - Wooden Breastplate (Set #1) -->
+	<item>
+		<ingredient count="16910" id="57" /> <!-- Adena -->
+		<production count="1" id="23" /> <!-- Wooden Breastplate -->
+		<production count="1" id="2386" /> <!-- Wooden Gaiters -->
+		<production count="1" id="43" /> <!-- Wooden Helmet -->
+	</item>
+	<!-- LIGHT - Bone Breastplate (Set #104) -->
+	<item>
+		<ingredient count="43200" id="57" /> <!-- Adena -->
+		<production count="1" id="24" /> <!-- Bone Breastplate -->
+		<production count="1" id="31" /> <!-- Bone Gaiters -->
+		<production count="1" id="44" /> <!-- Leather Helmet -->
+	</item>
+	<!-- LIGHT - Hard Leather Shirt (Set #105) -->
+	<item>
+		<ingredient count="78300" id="57" /> <!-- Adena -->
+		<production count="1" id="27" /> <!-- Hard Leather Shirt -->
+		<production count="1" id="33" /> <!-- Hard Leather Gaiters -->
+		<production count="1" id="1148" /> <!-- Hard Leather Helmet -->
+	</item>
+	<!-- MAGIC - Cotton Tunic (Set #106) -->
+	<item>
+		<ingredient count="4050" id="57" /> <!-- Adena -->
+		<production count="1" id="1100" /> <!-- Cotton Tunic -->
+		<production count="1" id="1103" /> <!-- Cotton Stockings -->
+		<production count="1" id="41" /> <!-- Cloth Cap -->
+	</item>
+	<!-- MAGIC - Leather Tunic (Set #107) -->
+	<item>
+		<ingredient count="13841" id="57" /> <!-- Adena -->
+		<production count="1" id="429" /> <!-- Leather Tunic -->
+		<production count="1" id="464" /> <!-- Leather Stockings -->
+		<production count="1" id="42" /> <!-- Leather Cap -->
+	</item>
+	<!-- MAGIC - Tunic of Devotion (Set #2) -->
+	<item>
+		<ingredient count="43200" id="57" /> <!-- Adena -->
+		<production count="1" id="1101" /> <!-- Tunic of Devotion -->
+		<production count="1" id="1104" /> <!-- Stockings of Devotion -->
+		<production count="1" id="44" /> <!-- Leather Helmet -->
+	</item>
+	<!-- MAGIC - Tunic of Magic (Set #108) -->
+	<item>
+		<ingredient count="78300" id="57" /> <!-- Adena -->
+		<production count="1" id="1102" /> <!-- Tunic of Magic -->
+		<production count="1" id="1105" /> <!-- Stockings of Magic -->
+		<production count="1" id="1148" /> <!-- Hard Leather Helmet -->
+	</item>
+	<!-- MAGIC - Robe of Magic (Set #109) -->
+	<item>
+		<ingredient count="84600" id="57" /> <!-- Adena -->
+		<production count="1" id="431" /> <!-- Robe of Magic -->
+		<production count="1" id="1148" /> <!-- Hard Leather Helmet -->
+		<production count="1" id="51" /> <!-- Bracer -->
+	</item>
+</list>

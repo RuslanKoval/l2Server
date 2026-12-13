@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
+	<!-- Duelist -->
+	<npc id="81001" level="85" type="Monster" name="Gladus" title="Duelist">
+		<race>HUMAN</race>
+		<sex>MALE</sex>
+		<stats str="88" int="39" dex="55" wit="39" con="82" men="38">
+			<vitals hp="22228" hpRegen="10.8" mp="3681" mpRegen="3.0" />
+			<attack physical="4425" magical="1284" random="30" critical="94" accuracy="206" attackSpeed="517" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="3613" magical="2307" />
+			<speed>
+				<walk ground="82" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status talkable="false" attackable="true" />
+		<fakePlayer classId="88" hair="0" hairColor="0" face="0" equipRHand="5706" equipHead="2419" equipGloves="5774" equipChest="2383" equipFeet="5786" />
+		<ai type="FIGHTER" clanHelpRange="1000" aggroRange="1000" isAggressive="true"> <!-- FIGHTER, ARCHER, BALANCED, MAGE, HEALER -->
+			<clanList>
+				<clan>FAKE_PLAYER</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="9" />
+			<height normal="23" />
+		</collision>
+		<parameters>
+			<skill name="Skill01_ID" id="261" level="22" />
+			<skill name="Skill02_ID" id="1" level="37" />
+			<skill name="Skill03_ID" id="6" level="37" />
+			<skill name="Skill04_ID" id="8" level="7" />
+		</parameters>
+		<skillList>
+			<skill id="261" level="22" /> <!-- Triple Sonic Slash -->
+			<skill id="1" level="37" /> <!-- Triple Slash -->
+			<skill id="6" level="37" /> <!-- Sonic Blaster -->
+			<skill id="8" level="7" /> <!-- Sonic Focus -->
+		</skillList>
+	</npc>
+	<!-- Sagittarius -->
+	<npc id="81002" level="80" type="Monster" name="Hawke" title="Sagittarius">
+		<race>HUMAN</race>
+		<sex>MALE</sex>
+		<stats str="82" int="39" dex="64" wit="36" con="78" men="35">
+			<vitals hp="17500" hpRegen="10.8" mp="3200" mpRegen="3.0" />
+			<attack physical="7200" magical="1100" random="30" critical="190" accuracy="215" attackSpeed="540" type="BOW" range="500" distance="80" width="120" />
+			<defence physical="2950" magical="2200" />
+			<speed>
+				<walk ground="85" />
+				<run ground="145" />
+			</speed>
+		</stats>
+		<status talkable="false" attackable="true" />
+		<fakePlayer classId="92" hair="1" hairColor="1" face="0" equipRHand="7575" equipHead="6382" equipChest="6379" equipGloves="6380" equipFeet="6381" weaponEnchantLevel="6" />
+		<ai type="ARCHER" clanHelpRange="1000" aggroRange="1000" isAggressive="true">
+			<clanList>
+				<clan>FAKE_PLAYER</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="9" />
+			<height normal="23" />
+		</collision>
+		<parameters>
+			<skill name="Skill01_ID" id="101" level="40" />
+			<skill name="Skill02_ID" id="343" level="1" />
+			<skill name="Skill03_ID" id="354" level="1" />
+		</parameters>
+		<skillList>
+			<skill id="101" level="40" /> <!-- Stunning Shot -->
+			<skill id="343" level="1" /> <!-- Lethal Shot -->
+			<skill id="354" level="1" /> <!-- Hamstring Shot -->
+		</skillList>
+	</npc>
+	<!-- Archmage -->
+	<npc id="81003" level="80" type="Monster" name="Ignis" title="Archmage">
+		<race>HUMAN</race>
+		<sex>FEMALE</sex>
+		<stats str="50" int="70" dex="40" wit="55" con="65" men="55">
+			<vitals hp="14500" hpRegen="10.8" mp="6200" mpRegen="4.5" />
+			<attack physical="1500" magical="6800" random="30" critical="90" accuracy="150" attackSpeed="400" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="2450" magical="3100" />
+			<speed>
+				<walk ground="82" />
+				<run ground="135" />
+			</speed>
+		</stats>
+		<status talkable="false" attackable="true" />
+		<fakePlayer classId="94" hair="2" hairColor="2" face="1" equipRHand="6579" equipHead="6386" equipChest="6383" equipGloves="6384" equipFeet="6385" weaponEnchantLevel="6" />
+		<ai type="MAGE" clanHelpRange="1000" aggroRange="1000" isAggressive="true">
+			<clanList>
+				<clan>FAKE_PLAYER</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="7.5" />
+			<height normal="22.5" />
+		</collision>
+		<parameters>
+			<skill name="Skill01_ID" id="1230" level="28" />
+			<skill name="Skill02_ID" id="1231" level="28" />
+		</parameters>
+		<skillList>
+			<skill id="1230" level="28" /> <!-- Prominence -->
+			<skill id="1231" level="28" /> <!-- Aura Flare -->
+		</skillList>
+	</npc>
+	<!-- Adventurer -->
+	<npc id="81004" level="80" type="Monster" name="Vex" title="Adventurer">
+		<race>HUMAN</race>
+		<sex>MALE</sex>
+		<stats str="82" int="39" dex="64" wit="35" con="78" men="35">
+			<vitals hp="18500" hpRegen="10.8" mp="3300" mpRegen="3.0" />
+			<attack physical="5200" magical="1100" random="30" critical="170" accuracy="215" attackSpeed="580" type="DAGGER" range="40" distance="80" width="120" />
+			<defence physical="3050" magical="2350" />
+			<speed>
+				<walk ground="88" />
+				<run ground="148" />
+			</speed>
+		</stats>
+		<status talkable="false" attackable="true" />
+		<fakePlayer classId="93" hair="0" hairColor="3" face="1" equipRHand="6367" equipHead="6382" equipChest="6379" equipGloves="6380" equipFeet="6381" weaponEnchantLevel="7" />
+		<ai type="FIGHTER" clanHelpRange="1000" aggroRange="1000" isAggressive="true">
+			<clanList>
+				<clan>FAKE_PLAYER</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="9" />
+			<height normal="23" />
+		</collision>
+		<parameters>
+			<skill name="Skill01_ID" id="263" level="37" />
+			<skill name="Skill02_ID" id="321" level="10" />
+			<skill name="Skill03_ID" id="344" level="1" />
+			<skill name="Skill04_ID" id="358" level="1" />
+		</parameters>
+		<skillList>
+			<skill id="263" level="37" /> <!-- Deadly Blow -->
+			<skill id="321" level="10" /> <!-- Blinding Blow -->
+			<skill id="344" level="1" /> <!-- Lethal Blow -->
+			<skill id="358" level="1" /> <!-- Bluff -->
+		</skillList>
+	</npc>
+	<!-- Titan -->
+	<npc id="81005" level="80" type="Monster" name="Grom" title="Titan">
+		<race>ORC</race>
+		<sex>MALE</sex>
+		<stats str="92" int="35" dex="48" wit="35" con="90" men="35">
+			<vitals hp="25000" hpRegen="12.0" mp="2900" mpRegen="3.0" />
+			<attack physical="6500" magical="1000" random="30" critical="120" accuracy="195" attackSpeed="460" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="3700" magical="2400" />
+			<speed>
+				<walk ground="80" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status talkable="false" attackable="true" />
+		<fakePlayer classId="113" hair="0" hairColor="0" face="0" equipRHand="6372" equipHead="6378" equipChest="6373" equipLegs="6374" equipGloves="6375" equipFeet="6376" weaponEnchantLevel="7" />
+		<ai type="FIGHTER" clanHelpRange="1000" aggroRange="1000" isAggressive="true">
+			<clanList>
+				<clan>FAKE_PLAYER</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="11" />
+			<height normal="27" />
+		</collision>
+		<parameters>
+			<skill name="Skill01_ID" id="315" level="16" />
+			<skill name="Skill02_ID" id="362" level="1" />
+			<skill name="Skill03_ID" id="190" level="37" />
+		</parameters>
+		<skillList>
+			<skill id="315" level="16" /> <!-- Crush of Doom -->
+			<skill id="362" level="1" /> <!-- Armor Crush -->
+			<skill id="190" level="37" /> <!-- Fatal Strike -->
+		</skillList>
+	</npc>
+	<!-- Soultaker -->
+	<npc id="81006" level="80" type="Monster" name="Moros" title="Soultaker">
+		<race>HUMAN</race>
+		<sex>MALE</sex>
+		<stats str="50" int="70" dex="40" wit="55" con="66" men="55">
+			<vitals hp="15500" hpRegen="10.8" mp="6000" mpRegen="4.5" />
+			<attack physical="1500" magical="6700" random="30" critical="90" accuracy="150" attackSpeed="400" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="2550" magical="3050" />
+			<speed>
+				<walk ground="82" />
+				<run ground="135" />
+			</speed>
+		</stats>
+		<status talkable="false" attackable="true" />
+		<fakePlayer classId="95" hair="3" hairColor="0" face="2" equipRHand="6579" equipHead="6386" equipChest="6383" equipGloves="6384" equipFeet="6385" weaponEnchantLevel="6" />
+		<ai type="MAGE" clanHelpRange="1000" aggroRange="1000" isAggressive="true">
+			<clanList>
+				<clan>FAKE_PLAYER</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="9" />
+			<height normal="23" />
+		</collision>
+		<parameters>
+			<skill name="Skill01_ID" id="1234" level="28" />
+			<skill name="Skill02_ID" id="1263" level="13" />
+			<skill name="Skill03_ID" id="1337" level="1" />
+		</parameters>
+		<skillList>
+			<skill id="1234" level="28" /> <!-- Vampiric Claw -->
+			<skill id="1263" level="13" /> <!-- Curse Gloom -->
+			<skill id="1337" level="1" /> <!-- Curse of Abyss -->
+		</skillList>
+	</npc>
+</list>

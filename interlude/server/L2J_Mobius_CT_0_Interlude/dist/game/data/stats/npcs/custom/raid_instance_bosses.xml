@@ -1,0 +1,773 @@
+<?xml version='1.0' encoding='utf-8'?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
+	<npc id="50601" level="20" type="RaidBoss" name="Zombie Lord Farakelsus" title="Instance Raid" displayId="25375" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="RangeDDMagic_a" id="4178" level="2" />
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<acquire exp="436632" sp="37265" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="36847.1860753942" hpRegen="16.5400323223535" mp="192" mpRegen="1.2" />
+			<attack physical="48.8251644288713" magical="2.38238750889189" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="260.61147" magical="127.14" evasion="-18" />
+			<speed>
+				<walk ground="15" />
+				<run ground="190" />
+			</speed>
+			<hitTime>430</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4178" level="2" />
+			<skill id="4273" level="3" />
+			<skill id="4274" level="1" />
+			<skill id="4275" level="2" />
+			<skill id="4278" level="1" />
+			<skill id="4416" level="1" />
+			<skill id="4494" level="1" />
+			<skill id="4899" level="1" />
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="21.6738">
+					<item id="156" min="1" max="1" chance="33.3333" />
+					<item id="167" min="1" max="1" chance="33.3333" />
+					<item id="178" min="1" max="1" chance="33.3333" />
+				</group>
+				<group chance="63.6905">
+					<item id="347" min="1" max="1" chance="55.5615" />
+					<item id="376" min="1" max="3" chance="44.4385" />
+				</group>
+				<group chance="59.5838">
+					<item id="955" min="1" max="1" chance="64.2856" />
+					<item id="6575" min="1" max="1" chance="3.57144" />
+					<item id="6576" min="1" max="1" chance="32.143" />
+				</group>
+				<group chance="100">
+					<item id="57" min="50000" max="100000" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="6673" min="1" max="2" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="955" min="1" max="1" chance="40" />
+					<item id="956" min="1" max="1" chance="60" />
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="12" />
+			<height normal="27.5" />
+		</collision>
+	</npc>
+	<npc id="50602" level="30" type="RaidBoss" name="Apepi" title="Instance Raid" displayId="25188" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm03_A" />
+			<skill name="SelfRangeCancel_a" id="4177" level="3" />
+			<skill name="SelfBuff_a" id="4175" level="3" />
+			<skill name="PhysicalSpecial_a" id="4732" level="3" />
+			<skill name="SelfRangePhysicalSpecial_a" id="4172" level="3" />
+		</parameters>
+		<race>BEAST</race>
+		<sex>MALE</sex>
+		<acquire exp="759553" sp="78807" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="107380.067377021" hpRegen="54.2850964385025" mp="329.4" mpRegen="1.5" />
+			<attack physical="222.437554766423" magical="28.8595106837795" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="355.39281" magical="173.38" evasion="-18" />
+			<speed>
+				<walk ground="100" />
+				<run ground="170" />
+			</speed>
+			<hitTime>460</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4172" level="3" />
+			<skill id="4175" level="3" />
+			<skill id="4177" level="3" />
+			<skill id="4416" level="3" />
+			<skill id="4494" level="1" />
+			<skill id="4732" level="3" />
+			<skill id="4861" level="1" />
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="4.63">
+					<item id="88" min="1" max="1" chance="20" />
+					<item id="90" min="1" max="1" chance="20" />
+					<item id="158" min="1" max="1" chance="20" />
+					<item id="169" min="1" max="1" chance="20" />
+					<item id="172" min="1" max="1" chance="20" />
+				</group>
+				<group chance="49.6071">
+					<item id="2493" min="1" max="1" chance="37.037" />
+					<item id="2411" min="1" max="1" chance="25.9259" />
+					<item id="629" min="1" max="1" chance="37.037" />
+				</group>
+				<group chance="81.6985">
+					<item id="2929" min="60" max="180" chance="10.578" />
+					<item id="2922" min="27" max="81" chance="6.28739" />
+					<item id="1947" min="280" max="840" chance="2.26675" />
+					<item id="2037" min="3" max="7" chance="16.0625" />
+					<item id="2036" min="2" max="6" chance="20.0783" />
+					<item id="2035" min="2" max="4" chance="26.7711" />
+					<item id="2032" min="3" max="9" chance="12.2192" />
+					<item id="2031" min="7" max="21" chance="5.7367" />
+				</group>
+				<group chance="98.0301">
+					<item id="4556" min="1" max="3" chance="21.4286" />
+					<item id="4557" min="2" max="4" chance="14.2857" />
+					<item id="4558" min="1" max="1" chance="42.857" />
+					<item id="6576" min="1" max="1" chance="21.4286" />
+				</group>
+				<group chance="100">
+					<item id="57" min="100000" max="200000" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="6673" min="1" max="3" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="955" min="1" max="1" chance="40" />
+					<item id="956" min="1" max="1" chance="60" />
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="12" />
+			<height normal="50" />
+		</collision>
+	</npc>
+	<npc id="50603" level="40" type="RaidBoss" name="Water Spirit Lian" title="Instance Raid" displayId="25487" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm03_A" />
+			<skill name="RangeHold_a" id="4197" level="4" />
+		</parameters>
+		<race>FAIRY</race>
+		<sex>FEMALE</sex>
+		<acquire exp="915400" sp="105938" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="91937.3861400206" hpRegen="34.0387779378852" mp="478.8" mpRegen="1.8" />
+			<attack physical="236.34363334721" magical="18.6629186045602" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="469.65105" magical="229.12" evasion="-18" />
+			<speed>
+				<walk ground="80" />
+				<run ground="190" />
+			</speed>
+			<hitTime>720</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4010" level="5" />
+			<skill id="4045" level="1" />
+			<skill id="4197" level="4" />
+			<skill id="4279" level="1" />
+			<skill id="4416" level="13" />
+			<skill id="4494" level="1" />
+			<skill id="4973" level="1" />
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="3.2464">
+					<item id="89" min="1" max="1" chance="12.5" />
+					<item id="160" min="1" max="1" chance="12.5" />
+					<item id="161" min="1" max="1" chance="12.5" />
+					<item id="173" min="1" max="1" chance="12.5" />
+					<item id="191" min="1" max="1" chance="12.5" />
+					<item id="192" min="1" max="1" chance="12.5" />
+					<item id="193" min="1" max="1" chance="12.5" />
+					<item id="194" min="1" max="1" chance="12.5" />
+				</group>
+				<group chance="39.3282">
+					<item id="62" min="1" max="1" chance="11.1111" />
+					<item id="2430" min="1" max="1" chance="11.1111" />
+					<item id="2431" min="1" max="1" chance="11.1111" />
+					<item id="2432" min="1" max="1" chance="11.1111" />
+					<item id="2433" min="1" max="1" chance="11.1111" />
+					<item id="2452" min="1" max="1" chance="11.1111" />
+					<item id="2453" min="1" max="1" chance="11.1111" />
+					<item id="2454" min="1" max="1" chance="11.1111" />
+					<item id="2429" min="1" max="1" chance="11.1111" />
+				</group>
+				<group chance="94.3879">
+					<item id="2937" min="18" max="54" chance="7.2825" />
+					<item id="2938" min="26" max="78" chance="5.04175" />
+					<item id="2939" min="35" max="105" chance="3.74529" />
+					<item id="2940" min="45" max="135" chance="2.91309" />
+					<item id="2941" min="56" max="168" chance="2.34077" />
+					<item id="2942" min="68" max="204" chance="1.92779" />
+					<item id="2943" min="81" max="243" chance="1.61843" />
+					<item id="2944" min="95" max="285" chance="1.38026" />
+					<item id="1958" min="11" max="33" chance="11.9168" />
+					<item id="2069" min="2" max="4" chance="12.8682" />
+					<item id="2061" min="2" max="6" chance="9.51118" />
+					<item id="2068" min="5" max="13" chance="3.94161" />
+					<item id="2067" min="4" max="12" chance="4.43436" />
+					<item id="2066" min="1" max="3" chance="19.3022" />
+					<item id="2065" min="4" max="10" chance="5.43502" />
+					<item id="2064" min="3" max="9" chance="6.34086" />
+				</group>
+				<group chance="84.7113">
+					<item id="2063" min="3" max="7" chance="8.47821" />
+					<item id="6574" min="1" max="1" chance="32.4978" />
+					<item id="8170" min="4" max="9" chance="29.512" />
+					<item id="8176" min="1" max="1" chance="29.512" />
+				</group>
+				<group chance="100">
+					<item id="57" min="250000" max="450000" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="6673" min="2" max="4" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="951" min="1" max="1" chance="40" />
+					<item id="952" min="1" max="1" chance="60" />
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="54" />
+		</collision>
+	</npc>
+	<npc id="50604" level="50" type="RaidBoss" name="Carnage Lord Gato" title="Instance Raid" displayId="25131" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="PhysicalSpecial_b" id="4741" level="5" />
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="71" />
+		<acquire exp="1670250" sp="297042" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="155046.064475059" hpRegen="53.8546339421093" mp="747.8" mpRegen="2.1" />
+			<attack physical="458.480434603136" magical="56.5276785347001" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="600.71532" magical="293.06" evasion="-18" />
+			<speed>
+				<walk ground="70" />
+				<run ground="170" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4416" level="6" />
+			<skill id="4494" level="1" />
+			<skill id="4741" level="5" />
+			<skill id="4840" level="1" />
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.8966">
+					<item id="91" min="1" max="1" chance="50" />
+					<item id="92" min="1" max="1" chance="50" />
+				</group>
+				<group chance="7.7092">
+					<item id="2397" min="1" max="1" chance="30.4182" />
+					<item id="2402" min="1" max="1" chance="48.769" />
+					<item id="2406" min="1" max="1" chance="20.8128" />
+				</group>
+				<group chance="88.8541">
+					<item id="4069" min="9" max="27" chance="26.9627" />
+					<item id="4070" min="40" max="120" chance="9.21128" />
+					<item id="4071" min="14" max="42" chance="13.3162" />
+					<item id="4106" min="8" max="22" chance="17.3795" />
+					<item id="4105" min="4" max="12" chance="33.1303" />
+				</group>
+				<group chance="79.4575">
+					<item id="4610" min="1" max="3" chance="37.3002" />
+					<item id="4611" min="2" max="4" chance="24.8668" />
+					<item id="4612" min="2" max="6" chance="18.6501" />
+					<item id="6574" min="1" max="1" chance="19.183" />
+				</group>
+				<group chance="50">
+					<item id="8159" min="2" max="3" chance="50" />
+					<item id="8176" min="2" max="2" chance="50" />
+				</group>
+				<group chance="100">
+					<item id="57" min="450000" max="750000" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="6673" min="3" max="5" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="951" min="1" max="1" chance="40" />
+					<item id="952" min="1" max="1" chance="60" />
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="30" />
+			<height normal="57" />
+		</collision>
+	</npc>
+	<npc id="50605" level="55" type="RaidBoss" name="Ghost Knight Kabed" title="Instance Raid" displayId="25475" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="PhysicalSpecial_b" id="4743" level="5" />
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="145" />
+		<acquire exp="1393657" sp="221098" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="189660.129360453" hpRegen="64.1713408913048" mp="889.8" mpRegen="2.4" />
+			<attack physical="610.439011291351" magical="93.5186493178929" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="670.9086" magical="327.3" evasion="-18" />
+			<speed>
+				<walk ground="70" />
+				<run ground="190" />
+			</speed>
+			<hitTime>520</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4273" level="3" />
+			<skill id="4274" level="1" />
+			<skill id="4275" level="2" />
+			<skill id="4278" level="1" />
+			<skill id="4414" level="3" />
+			<skill id="4416" level="1" />
+			<skill id="4494" level="1" />
+			<skill id="4743" level="5" />
+			<skill id="4969" level="1" />
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.3677">
+					<item id="78" min="1" max="1" chance="33.3333" />
+					<item id="148" min="1" max="1" chance="33.3333" />
+					<item id="142" min="1" max="1" chance="33.3333" />
+				</group>
+				<group chance="4.9462">
+					<item id="2379" min="1" max="1" chance="30.7691" />
+					<item id="2376" min="1" max="1" chance="19.2309" />
+					<item id="383" min="1" max="1" chance="30.7691" />
+					<item id="357" min="1" max="1" chance="19.2309" />
+				</group>
+				<group chance="82.9601">
+					<item id="4056" min="16" max="48" chance="6.74409" />
+					<item id="4064" min="23" max="67" chance="4.7958" />
+					<item id="4065" min="11" max="31" chance="15.8821" />
+					<item id="4057" min="6" max="18" chance="27.7936" />
+					<item id="4107" min="2" max="4" chance="44.7844" />
+				</group>
+				<group chance="81.5001">
+					<item id="4108" min="2" max="6" chance="34.1901" />
+					<item id="4104" min="5" max="15" chance="13.8913" />
+					<item id="948" min="1" max="3" chance="39.3322" />
+					<item id="947" min="1" max="1" chance="12.5864" />
+				</group>
+				<group chance="85.372">
+					<item id="4617" min="1" max="1" chance="41.4328" />
+					<item id="8159" min="1" max="1" chance="29.2836" />
+					<item id="8176" min="2" max="2" chance="29.2836" />
+				</group>
+				<group chance="100">
+					<item id="57" min="700000" max="1200000" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="6673" min="3" max="6" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="947" min="1" max="1" chance="40" />
+					<item id="948" min="1" max="1" chance="60" />
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="30" grown="40" />
+			<height normal="46.5" grown="48.4" />
+		</collision>
+	</npc>
+	<npc id="50606" level="60" type="RaidBoss" name="Lord Ishka" title="Instance Raid" displayId="25407" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="RangeHold_a" id="4197" level="6" />
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="1472" />
+		<acquire exp="1496444" sp="237315" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="221100.02497493" hpRegen="72.9643823396131" mp="1036.8" mpRegen="2.4" />
+			<attack physical="785.177450040489" magical="133.511957686818" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="742.95024" magical="362.44" evasion="-18" />
+			<speed>
+				<walk ground="100" />
+				<run ground="190" />
+			</speed>
+			<hitTime>450</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4197" level="6" />
+			<skill id="4273" level="3" />
+			<skill id="4274" level="1" />
+			<skill id="4275" level="2" />
+			<skill id="4278" level="1" />
+			<skill id="4416" level="1" />
+			<skill id="4494" level="1" />
+			<skill id="4947" level="1" />
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="0.9633">
+					<item id="97" min="1" max="1" chance="100" />
+				</group>
+				<group chance="4.531">
+					<item id="2398" min="1" max="1" chance="19.2606" />
+					<item id="2399" min="1" max="1" chance="19.2606" />
+					<item id="2403" min="1" max="1" chance="30.7394" />
+					<item id="2404" min="1" max="1" chance="30.7394" />
+				</group>
+				<group chance="74.5721">
+					<item id="4086" min="6" max="18" chance="27.5737" />
+					<item id="4084" min="16" max="48" chance="7.65823" />
+					<item id="4085" min="3" max="7" chance="49.0118" />
+					<item id="4087" min="11" max="31" chance="15.7563" />
+				</group>
+				<group chance="82.2558">
+					<item id="4115" min="3" max="9" chance="55.7702" />
+					<item id="947" min="1" max="1" chance="9.94325" />
+					<item id="4613" min="1" max="1" chance="34.2866" />
+				</group>
+				<group chance="81.4054">
+					<item id="4614" min="1" max="1" chance="34.6448" />
+					<item id="4615" min="1" max="1" chance="34.6448" />
+					<item id="8159" min="4" max="5" chance="30.7105" />
+				</group>
+				<group chance="25">
+					<item id="8176" min="1" max="3" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="57" min="1000000" max="1600000" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="6673" min="4" max="7" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="947" min="1" max="1" chance="40" />
+					<item id="948" min="1" max="1" chance="60" />
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="22" />
+			<height normal="67" />
+		</collision>
+	</npc>
+	<npc id="50607" level="65" type="RaidBoss" name="Hekaton Prime" title="Instance Raid" displayId="25140" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="DDMagic_a" id="4195" level="6" />
+			<skill name="SelfRangeDebuff_a" id="4184" level="6" />
+			<skill name="SelfRangeDebuffAnother_a" id="4189" level="6" />
+		</parameters>
+		<race>CONSTRUCT</race>
+		<sex>MALE</sex>
+		<acquire exp="3674504" sp="679343" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="344100.501827331" hpRegen="110.823040573561" mp="1188.8" mpRegen="2.7" />
+			<attack physical="1815.50759772758" magical="606.309452565447" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="815.67099" magical="397.92" evasion="-18" />
+			<speed>
+				<walk ground="27" />
+				<run ground="170" />
+			</speed>
+			<hitTime>430</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4184" level="6" />
+			<skill id="4189" level="6" />
+			<skill id="4195" level="6" />
+			<skill id="4416" level="2" />
+			<skill id="4494" level="1" />
+			<skill id="4843" level="1" />
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="2.0469">
+					<item id="98" min="1" max="1" chance="100" />
+				</group>
+				<group chance="20.6945">
+					<item id="6325" min="1" max="1" chance="46.1794" />
+					<item id="6323" min="1" max="1" chance="23.1163" />
+					<item id="6324" min="1" max="1" chance="30.7043" />
+				</group>
+				<group chance="85.1035">
+					<item id="6345" min="40" max="120" chance="23.3856" />
+					<item id="6343" min="14" max="42" chance="37.3437" />
+					<item id="6341" min="81" max="243" chance="8.34948" />
+					<item id="5542" min="12" max="36" chance="30.9212" />
+				</group>
+				<group chance="77.5085">
+					<item id="730" min="1" max="1" chance="87.007" />
+					<item id="729" min="1" max="1" chance="11.6009" />
+					<item id="6569" min="1" max="1" chance="1.39211" />
+				</group>
+				<group chance="50">
+					<item id="8169" min="1" max="3" chance="50" />
+					<item id="8176" min="4" max="8" chance="50" />
+				</group>
+				<group chance="100">
+					<item id="57" min="1500000" max="2500000" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="6673" min="5" max="8" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="729" min="1" max="1" chance="40" />
+					<item id="730" min="1" max="1" chance="60" />
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="20" grown="25" />
+			<height normal="35" grown="41.5" />
+		</collision>
+	</npc>
+	<npc id="50608" level="70" type="RaidBoss" name="Shilen's Messenger Cabrio" title="Instance Raid" displayId="25035" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="PhysicalSpecial_b" id="4180" level="7" />
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<equipment rhand="189" />
+		<acquire exp="1915900" sp="918808" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="373386.071242416" hpRegen="117.68436242886" mp="1345.8" mpRegen="2.7" />
+			<attack physical="2154.88111713047" magical="717.403871261232" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="887.74791" magical="433.08" evasion="-18" />
+			<speed>
+				<walk ground="70" />
+				<run ground="170" />
+			</speed>
+			<hitTime>740</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4180" level="7" />
+			<skill id="4278" level="1" />
+			<skill id="4333" level="5" />
+			<skill id="4416" level="9" />
+			<skill id="4494" level="1" />
+			<skill id="4802" level="1" />
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="47.8648">
+					<item id="5313" min="1" max="1" chance="25" />
+					<item id="5314" min="1" max="1" chance="25" />
+					<item id="5318" min="1" max="1" chance="25" />
+					<item id="5319" min="1" max="1" chance="25" />
+				</group>
+				<group chance="78.9684">
+					<item id="5503" min="293" max="877" chance="3.84989" />
+					<item id="5502" min="116" max="346" chance="9.74947" />
+					<item id="5515" min="192" max="576" chance="5.865" />
+					<item id="5514" min="60" max="180" chance="18.7676" />
+					<item id="6577" min="1" max="1" chance="0.92201" />
+					<item id="959" min="1" max="1" chance="5.53145" />
+					<item id="960" min="1" max="1" chance="55.3145" />
+				</group>
+				<group chance="75">
+					<item id="8160" min="1" max="3" chance="33.3333" />
+					<item id="8176" min="3" max="9" chance="33.3333" />
+					<item id="8619" min="1" max="1" chance="33.3333" />
+				</group>
+				<group chance="100">
+					<item id="8619" min="1" max="1" chance="75" />
+				</group>
+				<group chance="100">
+					<item id="57" min="2200000" max="3500000" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="6673" min="6" max="10" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="729" min="1" max="1" chance="40" />
+					<item id="730" min="1" max="1" chance="60" />
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="18" />
+			<height normal="63" />
+		</collision>
+	</npc>
+	<npc id="50609" level="75" type="RaidBoss" name="Kernon" title="Instance Raid" displayId="25054" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="DDMagic_a" id="4195" level="8" />
+			<skill name="SelfRangeDebuff_a" id="4182" level="8" />
+			<skill name="SelfRangeDebuffAnother_a" id="4190" level="8" />
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="2238750" sp="1054472" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="397437.25144009" hpRegen="123.216289543832" mp="1507.8" mpRegen="3" />
+			<attack physical="2451.2234804188" magical="868.876026814078" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="957.73869" magical="467.22" evasion="-18" />
+			<speed>
+				<walk ground="37" />
+				<run ground="170" />
+			</speed>
+			<hitTime>450</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4182" level="8" />
+			<skill id="4190" level="8" />
+			<skill id="4195" level="8" />
+			<skill id="4278" level="1" />
+			<skill id="4333" level="5" />
+			<skill id="4416" level="9" />
+			<skill id="4494" level="1" />
+			<skill id="4809" level="1" />
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.1317">
+					<item id="6371" min="1" max="1" chance="100" />
+				</group>
+				<group chance="10.2846">
+					<item id="6686" min="1" max="1" chance="16.6667" />
+					<item id="6685" min="1" max="1" chance="16.6667" />
+					<item id="6682" min="1" max="1" chance="16.6667" />
+					<item id="6681" min="1" max="1" chance="16.6667" />
+					<item id="6677" min="1" max="1" chance="16.6667" />
+					<item id="6676" min="1" max="1" chance="16.6667" />
+				</group>
+				<group chance="73.0572">
+					<item id="6713" min="46" max="136" chance="6.57074" />
+					<item id="6712" min="36" max="108" chance="8.30486" />
+					<item id="6709" min="28" max="82" chance="10.8718" />
+					<item id="6708" min="20" max="60" chance="14.9487" />
+					<item id="6704" min="14" max="40" chance="22.1461" />
+					<item id="6703" min="112" max="336" chance="2.66942" />
+					<item id="6695" min="12" max="36" chance="33.3996" />
+					<item id="6577" min="1" max="1" chance="1.08887" />
+				</group>
+				<group chance="52.4998">
+					<item id="960" min="1" max="1" chance="90.9091" />
+					<item id="959" min="1" max="1" chance="9.09089" />
+				</group>
+				<group chance="100">
+					<item id="57" min="3200000" max="5000000" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="6673" min="8" max="12" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="729" min="1" max="1" chance="35" />
+					<item id="730" min="1" max="1" chance="35" />
+					<item id="960" min="1" max="1" chance="30" />
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="24" grown="29" />
+			<height normal="40" grown="48" />
+		</collision>
+	</npc>
+	<npc id="50610" level="80" type="RaidBoss" name="Queen Shyeed" title="Instance Raid" displayId="25514" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="RangeHold_a" id="4197" level="8" />
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="3206477" sp="835990" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="300327.053710865" hpRegen="92.3387631310317" mp="1674.8" mpRegen="3" />
+			<attack physical="1445.33274686674" magical="280.52213944732" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1024.125" magical="499.6" evasion="-18" />
+			<speed>
+				<walk ground="45" />
+				<run ground="190" />
+			</speed>
+			<hitTime>430</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4197" level="1" />
+			<skill id="4416" level="6" />
+			<skill id="4494" level="1" />
+			<skill id="5031" level="1" />
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="15.9422">
+					<item id="6678" min="1" max="1" chance="36.7703" />
+					<item id="6683" min="1" max="1" chance="30.0467" />
+					<item id="6679" min="1" max="1" chance="33.183" />
+				</group>
+				<group chance="98.2399">
+					<item id="6714" min="16" max="45" chance="15.1025" />
+					<item id="6710" min="14" max="30" chance="18.8399" />
+					<item id="6706" min="9" max="18" chance="4.02739" />
+					<item id="6705" min="3" max="6" chance="43.0773" />
+					<item id="6697" min="3" max="7" chance="18.9529" />
+				</group>
+				<group chance="98.0976">
+					<item id="6689" min="16" max="48" chance="4.66393" />
+					<item id="6690" min="11" max="31" chance="7.25716" />
+					<item id="6691" min="3" max="9" chance="35.7026" />
+					<item id="6693" min="6" max="18" chance="8.20652" />
+					<item id="8732" min="1" max="1" chance="23.7257" />
+					<item id="8742" min="1" max="1" chance="11.4499" />
+					<item id="8752" min="2" max="4" chance="8.99421" />
+				</group>
+				<group chance="100">
+					<item id="57" min="5000000" max="8000000" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="6673" min="10" max="15" chance="100" />
+				</group>
+				<group chance="100">
+					<item id="959" min="1" max="1" chance="40" />
+					<item id="960" min="1" max="1" chance="60" />
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="45" />
+			<height normal="50.8" />
+		</collision>
+	</npc>
+</list>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- D-Grade All Armor Sets -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/multisell.xsd">
+	<npcs>
+		<npc>-1</npc> <!-- CB -->
+	</npcs>
+	<!-- HEAVY - Ring Mail Breastplate (Set #110) -->
+	<item>
+		<ingredient count="188900" id="57" /> <!-- Adena -->
+		<production count="1" id="347" /> <!-- Ring Mail Breastplate -->
+		<production count="1" id="376" /> <!-- Iron Plate Gaiters -->
+		<production count="1" id="45" /> <!-- Bone Helmet -->
+		<production count="1" id="626" /> <!-- Bronze Shield -->
+	</item>
+	<!-- HEAVY - Scale Mail (Set #111) -->
+	<item>
+		<ingredient count="301300" id="57" /> <!-- Adena -->
+		<production count="1" id="348" /> <!-- Scale Mail -->
+		<production count="1" id="377" /> <!-- Scale Gaiters -->
+		<production count="1" id="46" /> <!-- Bronze Helmet -->
+		<production count="1" id="627" /> <!-- Aspis -->
+	</item>
+	<!-- HEAVY - Mithril Breastplate (Set #3) -->
+	<item>
+		<ingredient count="439500" id="57" /> <!-- Adena -->
+		<production count="1" id="58" /> <!-- Mithril Breastplate -->
+		<production count="1" id="59" /> <!-- Mithril Gaiters -->
+		<production count="1" id="47" /> <!-- Helmet -->
+		<production count="1" id="628" /> <!-- Hoplon -->
+	</item>
+	<!-- HEAVY - Compound Scale Mail (Set #112) -->
+	<item>
+		<ingredient count="439500" id="57" /> <!-- Adena -->
+		<production count="1" id="349" /> <!-- Compound Scale Mail -->
+		<production count="1" id="378" /> <!-- Compound Scale Gaiters -->
+		<production count="1" id="47" /> <!-- Helmet -->
+		<production count="1" id="628" /> <!-- Hoplon -->
+	</item>
+	<!-- HEAVY - Dwarven Scale Mail (Set #113) -->
+	<item>
+		<ingredient count="439500" id="57" /> <!-- Adena -->
+		<production count="1" id="350" /> <!-- Dwarven Scale Mail -->
+		<production count="1" id="379" /> <!-- Dwarven Scale Gaiters -->
+		<production count="1" id="47" /> <!-- Helmet -->
+		<production count="1" id="628" /> <!-- Hoplon -->
+	</item>
+	<!-- HEAVY - Blast Plate (Set #114) -->
+	<item>
+		<ingredient count="580400" id="57" /> <!-- Adena -->
+		<production count="1" id="351" /> <!-- Blast Plate -->
+		<production count="1" id="2377" /> <!-- Mithril Scale Gaiters -->
+		<production count="1" id="2411" /> <!-- Brigandine Helmet -->
+		<production count="1" id="629" /> <!-- Kite Shield -->
+	</item>
+	<!-- HEAVY - Brigandine Tunic (Set #7) -->
+	<item>
+		<ingredient count="825800" id="57" /> <!-- Adena -->
+		<production count="1" id="352" /> <!-- Brigandine Tunic -->
+		<production count="1" id="2378" /> <!-- Brigandine Gaiters -->
+		<production count="1" id="2411" /> <!-- Brigandine Helmet -->
+		<production count="1" id="2493" /> <!-- Brigandine Shield -->
+		<production count="1" id="2449" /> <!-- Brigandine Gauntlets -->
+		<production count="1" id="2425" /> <!-- Brigandine Boots -->
+	</item>
+	<!-- HEAVY - Half Plate Armor (Set #115) -->
+	<item>
+		<ingredient count="1080600" id="57" /> <!-- Adena -->
+		<production count="1" id="353" /> <!-- Half Plate Armor -->
+		<production count="1" id="380" /> <!-- Plate Gaiters -->
+		<production count="1" id="2412" /> <!-- Plate Helmet -->
+		<production count="1" id="61" /> <!-- Mithril Plate Gloves -->
+		<production count="1" id="2428" /> <!-- Plate Boots -->
+		<production count="1" id="2494" /> <!-- Plate Shield -->
+	</item>
+	<!-- HEAVY - Clan Oath Armor (Set #59) -->
+	<item>
+		<ingredient count="507910" id="57" /> <!-- Adena -->
+		<production count="1" id="7851" /> <!-- Clan Oath Armor -->
+		<production count="1" id="7850" /> <!-- Clan Oath Helm -->
+		<production count="1" id="7852" /> <!-- Clan Oath Gauntlets - Heavy Armor -->
+		<production count="1" id="7853" /> <!-- Clan Oath Sabaton - Heavy Armor -->
+	</item>
+	<!-- LIGHT - Puma Skin Shirt (Set #116) -->
+	<item>
+		<ingredient count="122600" id="57" /> <!-- Adena -->
+		<production count="1" id="391" /> <!-- Puma Skin Shirt -->
+		<production count="1" id="413" /> <!-- Puma Skin Gaiters -->
+		<production count="1" id="40" /> <!-- Leather Boots -->
+	</item>
+	<!-- LIGHT - Lion Skin Shirt (Set #117) -->
+	<item>
+		<ingredient count="195700" id="57" /> <!-- Adena -->
+		<production count="1" id="392" /> <!-- Lion Skin Shirt -->
+		<production count="1" id="414" /> <!-- Lion Skin Gaiters -->
+		<production count="1" id="1123" /> <!-- Blue Buckskin Boots -->
+	</item>
+	<!-- LIGHT - Reinforced Leather Shirt (Set #4) -->
+	<item>
+		<ingredient count="348800" id="57" /> <!-- Adena -->
+		<production count="1" id="394" /> <!-- Reinforced Leather Shirt -->
+		<production count="1" id="416" /> <!-- Reinforced Leather Gaiters -->
+		<production count="1" id="2422" /> <!-- Reinforced Leather Boots -->
+		<production count="1" id="2446" /> <!-- Reinforced Leather Gloves -->
+	</item>
+	<!-- LIGHT - Mithril Banded Mail (Set #118) -->
+	<item>
+		<ingredient count="298000" id="57" /> <!-- Adena -->
+		<production count="1" id="393" /> <!-- Mithril Banded Mail -->
+		<production count="1" id="415" /> <!-- Mithril Banded Gaiters -->
+		<production count="1" id="553" /> <!-- Iron Boots -->
+	</item>
+	<!-- LIGHT - Manticore Skin Shirt (Set #6) -->
+	<item>
+		<ingredient count="513400" id="57" /> <!-- Adena -->
+		<production count="1" id="395" /> <!-- Manticore Skin Shirt -->
+		<production count="1" id="417" /> <!-- Manticore Skin Gaiters -->
+		<production count="1" id="2424" /> <!-- Manticore Skin Boots -->
+		<production count="1" id="2448" /> <!-- Manticore Skin Gloves -->
+	</item>
+	<!-- LIGHT - Clan Oath Brigandine (Set #60) -->
+	<item>
+		<ingredient count="425360" id="57" /> <!-- Adena -->
+		<production count="1" id="7854" /> <!-- Clan Oath Brigandine -->
+		<production count="1" id="7850" /> <!-- Clan Oath Helm -->
+		<production count="1" id="7855" /> <!-- Clan Oath Leather Gloves - Light Armor -->
+		<production count="1" id="7856" /> <!-- Clan Oath Boots - Light Armor -->
+	</item>
+	<!-- LIGHT - Salamander Skin Mail (Set #119) -->
+	<item>
+		<ingredient count="624600" id="57" /> <!-- Adena -->
+		<production count="1" id="396" /> <!-- Salamander Skin Mail -->
+		<production count="1" id="607" /> <!-- Ogre Power Gauntlets -->
+		<production count="1" id="2427" /> <!-- Salamander Skin Boots -->
+	</item>
+	<!-- MAGIC - Cursed Tunic (Set #120) -->
+	<item>
+		<ingredient count="122600" id="57" /> <!-- Adena -->
+		<production count="1" id="432" /> <!-- Cursed Tunic -->
+		<production count="1" id="465" /> <!-- Cursed Stockings -->
+		<production count="1" id="604" /> <!-- Crafted Leather Gloves -->
+	</item>
+	<!-- MAGIC - Elven Tunic (Set #121) -->
+	<item>
+		<ingredient count="195700" id="57" /> <!-- Adena -->
+		<production count="1" id="433" /> <!-- Elven Tunic -->
+		<production count="1" id="466" /> <!-- Elven Stockings -->
+		<production count="1" id="605" /> <!-- Leather Gauntlets -->
+	</item>
+	<!-- MAGIC - Mystic's Tunic (Set #122) -->
+	<item>
+		<ingredient count="195700" id="57" /> <!-- Adena -->
+		<production count="1" id="435" /> <!-- Mystic's Tunic -->
+		<production count="1" id="468" /> <!-- Mystic's Stockings -->
+		<production count="1" id="605" /> <!-- Leather Gauntlets -->
+	</item>
+	<!-- MAGIC - Tunic of Knowledge (Set #5) -->
+	<item>
+		<ingredient count="348800" id="57" /> <!-- Adena -->
+		<production count="1" id="436" /> <!-- Tunic of Knowledge -->
+		<production count="1" id="469" /> <!-- Stockings of Knowledge -->
+		<production count="1" id="2447" /> <!-- Gloves of Knowledge -->
+		<production count="1" id="2423" /> <!-- Boots of Knowledge -->
+	</item>
+	<!-- MAGIC - Mithril Tunic (Set #8) -->
+	<item>
+		<ingredient count="513400" id="57" /> <!-- Adena -->
+		<production count="1" id="437" /> <!-- Mithril Tunic -->
+		<production count="1" id="470" /> <!-- Mithril Stockings -->
+		<production count="1" id="2450" /> <!-- Mithril Gloves -->
+		<production count="1" id="2426" /> <!-- Elven Mithril Boots -->
+	</item>
+	<!-- MAGIC - Clan Oath Aketon (Set #61) -->
+	<item>
+		<ingredient count="425360" id="57" /> <!-- Adena -->
+		<production count="1" id="7857" /> <!-- Clan Oath Aketon -->
+		<production count="1" id="7850" /> <!-- Clan Oath Helm -->
+		<production count="1" id="7858" /> <!-- Clan Oath Padded Gloves - Robe -->
+		<production count="1" id="7859" /> <!-- Clan Oath Sandals - Robe -->
+	</item>
+	<!-- MAGIC - Sage's Rag (Set #123) -->
+	<item>
+		<ingredient count="601500" id="57" /> <!-- Adena -->
+		<production count="1" id="438" /> <!-- Sage's Rag -->
+		<production count="1" id="2451" /> <!-- Sage's Worn Gloves -->
+		<production count="1" id="2426" /> <!-- Elven Mithril Boots -->
+	</item>
+</list>

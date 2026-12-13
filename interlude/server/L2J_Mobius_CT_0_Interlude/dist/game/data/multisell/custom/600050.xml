@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NG-Grade Weapons -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/multisell.xsd">
+	<npcs>
+		<npc>-1</npc> <!-- CB -->
+	</npcs>
+	<!-- SWORD - Short Sword (pAtk:8 mAtk:6) -->
+	<item>
+		<ingredient count="768" id="57" /> <!-- Adena -->
+		<production count="1" id="1" /> <!-- Short Sword -->
+	</item>
+	<!-- SWORD - Broadsword (pAtk:11 mAtk:9) -->
+	<item>
+		<ingredient count="12500" id="57" /> <!-- Adena -->
+		<production count="1" id="3" /> <!-- Broadsword -->
+	</item>
+	<!-- SWORD - Gladius (pAtk:17 mAtk:12) -->
+	<item>
+		<ingredient count="54100" id="57" /> <!-- Adena -->
+		<production count="1" id="66" /> <!-- Gladius -->
+	</item>
+	<!-- SWORD - Orcish Sword (pAtk:17 mAtk:12) -->
+	<item>
+		<ingredient count="54100" id="57" /> <!-- Adena -->
+		<production count="1" id="67" /> <!-- Orcish Sword -->
+	</item>
+	<!-- SWORD - Handmade Sword (pAtk:17 mAtk:12) -->
+	<item>
+		<ingredient count="54100" id="57" /> <!-- Adena -->
+		<production count="1" id="122" /> <!-- Handmade Sword -->
+	</item>
+	<!-- SWORD - Long Sword (pAtk:24 mAtk:17) -->
+	<item>
+		<ingredient count="136000" id="57" /> <!-- Adena -->
+		<production count="1" id="2" /> <!-- Long Sword -->
+	</item>
+	<!-- SWORD - Sword of Reflection (pAtk:24 mAtk:17) -->
+	<item>
+		<ingredient count="136000" id="57" /> <!-- Adena -->
+		<production count="1" id="120" /> <!-- Sword of Reflection -->
+	</item>
+	<!-- SWORD - Sword of Watershadow (pAtk:24 mAtk:17) -->
+	<item>
+		<ingredient count="136000" id="57" /> <!-- Adena -->
+		<production count="1" id="121" /> <!-- Sword of Watershadow -->
+	</item>
+	<!-- SWORD - Falchion (pAtk:31 mAtk:21) -->
+	<item>
+		<ingredient count="244000" id="57" /> <!-- Adena -->
+		<production count="1" id="68" /> <!-- Falchion -->
+	</item>
+	<!-- SWORD - Zweihander (pAtk:38 mAtk:21) -->
+	<item>
+		<ingredient count="244000" id="57" /> <!-- Adena -->
+		<production count="1" id="5284" /> <!-- Zweihander -->
+	</item>
+	<!-- BLUNT - Apprentice's Rod (pAtk:6 mAtk:8) -->
+	<item>
+		<ingredient count="768" id="57" /> <!-- Adena -->
+		<production count="1" id="7" /> <!-- Apprentice's Rod -->
+	</item>
+	<!-- BLUNT - Club (pAtk:8 mAtk:6) -->
+	<item>
+		<ingredient count="768" id="57" /> <!-- Adena -->
+		<production count="1" id="4" /> <!-- Club -->
+	</item>
+	<!-- BLUNT - Heavy Chisel (pAtk:10 mAtk:8) -->
+	<item>
+		<ingredient count="8070" id="57" /> <!-- Adena -->
+		<production count="1" id="152" /> <!-- Heavy Chisel -->
+	</item>
+	<!-- BLUNT - Mace (pAtk:11 mAtk:9) -->
+	<item>
+		<ingredient count="12500" id="57" /> <!-- Adena -->
+		<production count="1" id="5" /> <!-- Mace -->
+	</item>
+	<!-- BLUNT - Willow Staff (pAtk:11 mAtk:13) -->
+	<item>
+		<ingredient count="12500" id="57" /> <!-- Adena -->
+		<production count="1" id="8" /> <!-- Willow Staff -->
+	</item>
+	<!-- BLUNT - Sigil (pAtk:12 mAtk:9) -->
+	<item>
+		<ingredient count="18500" id="57" /> <!-- Adena -->
+		<production count="1" id="153" /> <!-- Sigil -->
+	</item>
+	<!-- BLUNT - Cedar Staff (pAtk:16 mAtk:18) -->
+	<item>
+		<ingredient count="54100" id="57" /> <!-- Adena -->
+		<production count="1" id="9" /> <!-- Cedar Staff -->
+	</item>
+	<!-- BLUNT - Dwarven Mace (pAtk:17 mAtk:12) -->
+	<item>
+		<ingredient count="54100" id="57" /> <!-- Adena -->
+		<production count="1" id="154" /> <!-- Dwarven Mace -->
+	</item>
+	<!-- BLUNT - Apprentice's Staff (pAtk:23 mAtk:24) -->
+	<item>
+		<ingredient count="136000" id="57" /> <!-- Adena -->
+		<production count="1" id="176" /> <!-- Apprentice's Staff -->
+	</item>
+	<!-- BLUNT - Bone Club (pAtk:24 mAtk:17) -->
+	<item>
+		<ingredient count="136000" id="57" /> <!-- Adena -->
+		<production count="1" id="2501" /> <!-- Bone Club -->
+	</item>
+	<!-- BLUNT - Mage Staff (pAtk:30 mAtk:31) -->
+	<item>
+		<ingredient count="244000" id="57" /> <!-- Adena -->
+		<production count="1" id="177" /> <!-- Mage Staff -->
+	</item>
+	<!-- BLUNT - Iron Hammer (pAtk:31 mAtk:21) -->
+	<item>
+		<ingredient count="244000" id="57" /> <!-- Adena -->
+		<production count="1" id="87" /> <!-- Iron Hammer -->
+	</item>
+	<!-- BLUNT - Flanged Mace (pAtk:31 mAtk:21) -->
+	<item>
+		<ingredient count="244000" id="57" /> <!-- Adena -->
+		<production count="1" id="155" /> <!-- Flanged Mace -->
+	</item>
+	<!-- DAGGER - Bone Dagger (pAtk:7 mAtk:6) -->
+	<item>
+		<ingredient count="768" id="57" /> <!-- Adena -->
+		<production count="1" id="11" /> <!-- Bone Dagger -->
+	</item>
+	<!-- DAGGER - Knife (pAtk:10 mAtk:9) -->
+	<item>
+		<ingredient count="12500" id="57" /> <!-- Adena -->
+		<production count="1" id="12" /> <!-- Knife -->
+	</item>
+	<!-- DAGGER - Doom Dagger (pAtk:10 mAtk:9) -->
+	<item>
+		<ingredient count="12500" id="57" /> <!-- Adena -->
+		<production count="1" id="215" /> <!-- Doom Dagger -->
+	</item>
+	<!-- DAGGER - Dirk (pAtk:15 mAtk:12) -->
+	<item>
+		<ingredient count="54100" id="57" /> <!-- Adena -->
+		<production count="1" id="216" /> <!-- Dirk -->
+	</item>
+	<!-- DAGGER - Shining Knife (pAtk:21 mAtk:17) -->
+	<item>
+		<ingredient count="136000" id="57" /> <!-- Adena -->
+		<production count="1" id="217" /> <!-- Shining Knife -->
+	</item>
+	<!-- DAGGER - Throwing Knife (pAtk:21 mAtk:17) -->
+	<item>
+		<ingredient count="136000" id="57" /> <!-- Adena -->
+		<production count="1" id="218" /> <!-- Throwing Knife -->
+	</item>
+	<!-- DAGGER - Sword Breaker (pAtk:27 mAtk:21) -->
+	<item>
+		<ingredient count="244000" id="57" /> <!-- Adena -->
+		<production count="1" id="219" /> <!-- Sword Breaker -->
+	</item>
+	<!-- BOW - Short Bow (pAtk:16 mAtk:6) -->
+	<item>
+		<ingredient count="768" id="57" /> <!-- Adena -->
+		<production count="1" id="13" /> <!-- Short Bow -->
+	</item>
+	<!-- BOW - Bow (pAtk:23 mAtk:9) -->
+	<item>
+		<ingredient count="12500" id="57" /> <!-- Adena -->
+		<production count="1" id="14" /> <!-- Bow -->
+	</item>
+	<!-- BOW - Hunting Bow (pAtk:34 mAtk:12) -->
+	<item>
+		<ingredient count="54100" id="57" /> <!-- Adena -->
+		<production count="1" id="271" /> <!-- Hunting Bow -->
+	</item>
+	<!-- BOW - Forest Bow (pAtk:49 mAtk:17) -->
+	<item>
+		<ingredient count="136000" id="57" /> <!-- Adena -->
+		<production count="1" id="272" /> <!-- Forest Bow -->
+	</item>
+	<!-- BOW - Composite Bow (pAtk:64 mAtk:21) -->
+	<item>
+		<ingredient count="244000" id="57" /> <!-- Adena -->
+		<production count="1" id="273" /> <!-- Composite Bow -->
+	</item>
+	<!-- DUALFIST - Spiked Gloves (pAtk:10 mAtk:6) -->
+	<item>
+		<ingredient count="768" id="57" /> <!-- Adena -->
+		<production count="1" id="253" /> <!-- Spiked Gloves -->
+	</item>
+	<!-- DUALFIST - Iron Gloves (pAtk:13 mAtk:9) -->
+	<item>
+		<ingredient count="12500" id="57" /> <!-- Adena -->
+		<production count="1" id="254" /> <!-- Iron Gloves -->
+	</item>
+	<!-- DUALFIST - Fox Claw Gloves (pAtk:21 mAtk:12) -->
+	<item>
+		<ingredient count="54100" id="57" /> <!-- Adena -->
+		<production count="1" id="255" /> <!-- Fox Claw Gloves -->
+	</item>
+	<!-- DUALFIST - Cestus (pAtk:29 mAtk:17) -->
+	<item>
+		<ingredient count="136000" id="57" /> <!-- Adena -->
+		<production count="1" id="256" /> <!-- Cestus -->
+	</item>
+	<!-- DUALFIST - Viper Fang (pAtk:38 mAtk:21) -->
+	<item>
+		<ingredient count="244000" id="57" /> <!-- Adena -->
+		<production count="1" id="257" /> <!-- Viper Fang -->
+	</item>
+	<!-- POLE - Short Spear (pAtk:24 mAtk:17) -->
+	<item>
+		<ingredient count="136000" id="57" /> <!-- Adena -->
+		<production count="1" id="15" /> <!-- Short Spear -->
+	</item>
+	<!-- POLE - Great Spear (pAtk:31 mAtk:21) -->
+	<item>
+		<ingredient count="244000" id="57" /> <!-- Adena -->
+		<production count="1" id="16" /> <!-- Great Spear -->
+	</item>
+</list>

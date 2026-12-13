@@ -1,0 +1,6 @@
+Material = Shader'orc.orc_t01_op'
+FallbackMaterial = None
+DefaultMaterial = None
+SurfaceType = 0
+bUseTextureAsHeat = false
+HeatMaterial = None

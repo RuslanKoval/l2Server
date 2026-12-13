@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A-Grade Weapons -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/multisell.xsd">
+	<npcs>
+		<npc>-1</npc> <!-- CB -->
+	</npcs>
+	<!-- SWORD - Phantom Sword (pAtk:170 mAtk:143) -->
+	<item>
+		<ingredient count="18300000" id="57" /> <!-- Adena -->
+		<production count="1" id="85" /> <!-- Phantom Sword -->
+	</item>
+	<!-- SWORD - Tear of Darkness (pAtk:170 mAtk:143) -->
+	<item>
+		<ingredient count="18300000" id="57" /> <!-- Adena -->
+		<production count="1" id="147" /> <!-- Tear of Darkness -->
+	</item>
+	<!-- SWORD - Sword of Life (pAtk:170 mAtk:143) -->
+	<item>
+		<ingredient count="18300000" id="57" /> <!-- Adena -->
+		<production count="1" id="149" /> <!-- Sword of Life -->
+	</item>
+	<!-- SWORD - Elemental Sword (pAtk:170 mAtk:143) -->
+	<item>
+		<ingredient count="18300000" id="57" /> <!-- Adena -->
+		<production count="1" id="150" /> <!-- Elemental Sword -->
+	</item>
+	<!-- SWORD - Sword of Miracles (pAtk:186 mAtk:152) -->
+	<item>
+		<ingredient count="27000000" id="57" /> <!-- Adena -->
+		<production count="1" id="151" /> <!-- Sword of Miracles -->
+	</item>
+	<!-- SWORD - Themis' Tongue (pAtk:202 mAtk:161) -->
+	<item>
+		<ingredient count="35300000" id="57" /> <!-- Adena -->
+		<production count="1" id="8686" /> <!-- Themis' Tongue -->
+	</item>
+	<!-- SWORD - Tallum Blade (pAtk:213 mAtk:107) -->
+	<item>
+		<ingredient count="18300000" id="57" /> <!-- Adena -->
+		<production count="1" id="80" /> <!-- Tallum Blade -->
+	</item>
+	<!-- SWORD - Dark Legion's Edge (pAtk:232 mAtk:114) -->
+	<item>
+		<ingredient count="27000000" id="57" /> <!-- Adena -->
+		<production count="1" id="2500" /> <!-- Dark Legion's Edge -->
+	</item>
+	<!-- SWORD - Sirra's Blade (pAtk:251 mAtk:121) -->
+	<item>
+		<ingredient count="35300000" id="57" /> <!-- Adena -->
+		<production count="1" id="8678" /> <!-- Sirra's Blade -->
+	</item>
+	<!-- SWORD - Infernal Master (pAtk:259 mAtk:107) -->
+	<item>
+		<ingredient count="18327400" id="57" /> <!-- Adena -->
+		<production count="1" id="7884" /> <!-- Infernal Master -->
+	</item>
+	<!-- SWORD - Dragon Slayer (pAtk:282 mAtk:114) -->
+	<item>
+		<ingredient count="27000000" id="57" /> <!-- Adena -->
+		<production count="1" id="81" /> <!-- Dragon Slayer -->
+	</item>
+	<!-- SWORD - Sword of Ipos (pAtk:305 mAtk:121) -->
+	<item>
+		<ingredient count="35300000" id="57" /> <!-- Adena -->
+		<production count="1" id="8679" /> <!-- Sword of Ipos -->
+	</item>
+	<!-- BLUNT - Spiritual Eye (pAtk:170 mAtk:143) -->
+	<item>
+		<ingredient count="18327400" id="57" /> <!-- Adena -->
+		<production count="1" id="7894" /> <!-- Spiritual Eye -->
+	</item>
+	<!-- BLUNT - Flaming Dragon Skull (pAtk:186 mAtk:152) -->
+	<item>
+		<ingredient count="26963300" id="57" /> <!-- Adena -->
+		<production count="1" id="7895" /> <!-- Flaming Dragon Skull -->
+	</item>
+	<!-- BLUNT - Cabrio's Hand (pAtk:202 mAtk:161) -->
+	<item>
+		<ingredient count="35300000" id="57" /> <!-- Adena -->
+		<production count="1" id="8687" /> <!-- Cabrio's Hand -->
+	</item>
+	<!-- BLUNT - Dasparion's Staff (pAtk:207 mAtk:157) -->
+	<item>
+		<ingredient count="18300000" id="57" /> <!-- Adena -->
+		<production count="1" id="212" /> <!-- Dasparion's Staff -->
+	</item>
+	<!-- BLUNT - Meteor Shower (pAtk:213 mAtk:107) -->
+	<item>
+		<ingredient count="18300000" id="57" /> <!-- Adena -->
+		<production count="1" id="2504" /> <!-- Meteor Shower -->
+	</item>
+	<!-- BLUNT - Branch of the Mother Tree (pAtk:226 mAtk:167) -->
+	<item>
+		<ingredient count="27000000" id="57" /> <!-- Adena -->
+		<production count="1" id="213" /> <!-- Branch of the Mother Tree -->
+	</item>
+	<!-- BLUNT - Elysian (pAtk:232 mAtk:114) -->
+	<item>
+		<ingredient count="27000000" id="57" /> <!-- Adena -->
+		<production count="1" id="164" /> <!-- Elysian -->
+	</item>
+	<!-- BLUNT - Daimon Crystal (pAtk:245 mAtk:161) -->
+	<item>
+		<ingredient count="35300000" id="57" /> <!-- Adena -->
+		<production count="1" id="8688" /> <!-- Daimon Crystal -->
+	</item>
+	<!-- BLUNT - Barakiel's Axe (pAtk:251 mAtk:121) -->
+	<item>
+		<ingredient count="35300000" id="57" /> <!-- Adena -->
+		<production count="1" id="8680" /> <!-- Barakiel's Axe -->
+	</item>
+	<!-- BLUNT - Destroyer Hammer (pAtk:259 mAtk:107) -->
+	<item>
+		<ingredient count="18327400" id="57" /> <!-- Adena -->
+		<production count="1" id="7899" /> <!-- Destroyer Hammer -->
+	</item>
+	<!-- BLUNT - Doom Crusher (pAtk:282 mAtk:114) -->
+	<item>
+		<ingredient count="26963300" id="57" /> <!-- Adena -->
+		<production count="1" id="7902" /> <!-- Doom Crusher -->
+	</item>
+	<!-- BLUNT - Behemoth's Tuning Fork (pAtk:305 mAtk:121) -->
+	<item>
+		<ingredient count="35300000" id="57" /> <!-- Adena -->
+		<production count="1" id="8681" /> <!-- Behemoth's Tuning Fork -->
+	</item>
+	<!-- DAGGER - Bloody Orchid (pAtk:186 mAtk:107) -->
+	<item>
+		<ingredient count="18300000" id="57" /> <!-- Adena -->
+		<production count="1" id="235" /> <!-- Bloody Orchid -->
+	</item>
+	<!-- DAGGER - Soul Separator (pAtk:203 mAtk:114) -->
+	<item>
+		<ingredient count="27000000" id="57" /> <!-- Adena -->
+		<production count="1" id="236" /> <!-- Soul Separator -->
+	</item>
+	<!-- DAGGER - Naga Storm (pAtk:220 mAtk:121) -->
+	<item>
+		<ingredient count="35300000" id="57" /> <!-- Adena -->
+		<production count="1" id="8682" /> <!-- Naga Storm -->
+	</item>
+	<!-- BOW - Carnage Bow (pAtk:440 mAtk:107) -->
+	<item>
+		<ingredient count="18300000" id="57" /> <!-- Adena -->
+		<production count="1" id="288" /> <!-- Carnage Bow -->
+	</item>
+	<!-- BOW - Soul Bow (pAtk:528 mAtk:125) -->
+	<item>
+		<ingredient count="27000000" id="57" /> <!-- Adena -->
+		<production count="1" id="289" /> <!-- Soul Bow -->
+	</item>
+	<!-- BOW - Shyeed's Bow (pAtk:570 mAtk:133) -->
+	<item>
+		<ingredient count="35300000" id="57" /> <!-- Adena -->
+		<production count="1" id="8684" /> <!-- Shyeed's Bow -->
+	</item>
+	<!-- DUALFIST - Blood Tornado (pAtk:259 mAtk:107) -->
+	<item>
+		<ingredient count="18300000" id="57" /> <!-- Adena -->
+		<production count="1" id="269" /> <!-- Blood Tornado -->
+	</item>
+	<!-- DUALFIST - Dragon Grinder (pAtk:282 mAtk:114) -->
+	<item>
+		<ingredient count="27000000" id="57" /> <!-- Adena -->
+		<production count="1" id="270" /> <!-- Dragon Grinder -->
+	</item>
+	<!-- DUALFIST - Sobekk's Hurricane (pAtk:305 mAtk:121) -->
+	<item>
+		<ingredient count="35300000" id="57" /> <!-- Adena -->
+		<production count="1" id="8685" /> <!-- Sobekk's Hurricane -->
+	</item>
+	<!-- POLE - Halberd (pAtk:213 mAtk:107) -->
+	<item>
+		<ingredient count="18300000" id="57" /> <!-- Adena -->
+		<production count="1" id="98" /> <!-- Halberd -->
+	</item>
+	<!-- POLE - Orcish Halberd (pAtk:219 mAtk:109) -->
+	<item>
+		<ingredient count="21300000" id="57" /> <!-- Adena -->
+		<production count="1" id="304" /> <!-- Orcish Halberd -->
+	</item>
+	<!-- POLE - Tallum Glaive (pAtk:232 mAtk:114) -->
+	<item>
+		<ingredient count="27000000" id="57" /> <!-- Adena -->
+		<production count="1" id="305" /> <!-- Tallum Glaive -->
+	</item>
+	<!-- POLE - Tiphon's Spear (pAtk:251 mAtk:121) -->
+	<item>
+		<ingredient count="35300000" id="57" /> <!-- Adena -->
+		<production count="1" id="8683" /> <!-- Tiphon's Spear -->
+	</item>
+	<!-- DUAL - Keshanberk*Keshanberk (pAtk:259 mAtk:107) -->
+	<item>
+		<ingredient count="18300000" id="57" /> <!-- Adena -->
+		<production count="1" id="5233" /> <!-- Keshanberk*Keshanberk -->
+	</item>
+	<!-- DUAL - Keshanberk*Damascus (pAtk:275 mAtk:112) -->
+	<item>
+		<ingredient count="24100000" id="57" /> <!-- Adena -->
+		<production count="1" id="5705" /> <!-- Keshanberk*Damascus -->
+	</item>
+	<!-- DUAL - Damascus*Damascus (pAtk:282 mAtk:114) -->
+	<item>
+		<ingredient count="27000000" id="57" /> <!-- Adena -->
+		<production count="1" id="5706" /> <!-- Damascus*Damascus -->
+	</item>
+	<!-- DUAL - Damascus * Tallum Blade (pAtk:305 mAtk:121) -->
+	<item>
+		<ingredient count="35058920" id="57" /> <!-- Adena -->
+		<production count="1" id="8938" /> <!-- Damascus * Tallum Blade -->
+	</item>
+</list>

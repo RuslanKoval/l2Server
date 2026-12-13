@@ -1,0 +1,1149 @@
+/*
+ * Copyright (c) 2013 L2jMobius
+ * 
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * 
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ * 
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+package custom;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Consumer;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+import org.l2jmobius.commons.database.DatabaseFactory;
+import org.l2jmobius.commons.threads.ThreadPool;
+import org.l2jmobius.gameserver.config.PlayerConfig;
+import org.l2jmobius.gameserver.config.custom.AutoPotionsConfig;
+import org.l2jmobius.gameserver.config.custom.OfflinePlayConfig;
+import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.entity.Location;
+import org.l2jmobius.gameserver.entity.World;
+import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.instance.Monster;
+import org.l2jmobius.gameserver.entity.groups.Party;
+import org.l2jmobius.gameserver.entity.groups.PartyDistributionType;
+import org.l2jmobius.gameserver.entity.groups.PartyMessageType;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
+import org.l2jmobius.gameserver.entity.item.type.CrystalType;
+import org.l2jmobius.gameserver.entity.zone.ZoneId;
+import org.l2jmobius.gameserver.handler.IVoicedCommandHandler;
+import org.l2jmobius.gameserver.handler.VoicedCommandHandler;
+import org.l2jmobius.gameserver.managers.AiBotManager;
+import org.l2jmobius.gameserver.managers.InstanceManager;
+import org.l2jmobius.gameserver.managers.PassiveBuffManager;
+import org.l2jmobius.gameserver.mechanics.effects.EffectType;
+import org.l2jmobius.gameserver.mechanics.events.Containers;
+import org.l2jmobius.gameserver.mechanics.events.EventType;
+import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogin;
+import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogout;
+import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
+import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.taskmanagers.AutoPlayTaskManager;
+import org.l2jmobius.gameserver.taskmanagers.AutoPotionTaskManager;
+import org.l2jmobius.gameserver.taskmanagers.AutoUseTaskManager;
+
+/**
+ * Keeps configured &amp; Telegram-created player characters farming automatically in offline auto-play mode
+ * whenever their owner is not actively logged in via the desktop client.
+ */
+public class AutoOfflineKeeper
+{
+	private static final Logger LOGGER = Logger.getLogger(AutoOfflineKeeper.class.getName());
+	
+	private static final Set<String> KEPT_CHARACTERS = Set.of("harley");
+	
+	public static final class CharFarmConfig
+	{
+		public volatile long tgId = 0L;
+		public volatile boolean paused = false;
+		public volatile String farmMode = "auto";
+		public volatile int prefRoom = 0;
+		public volatile String prefDiff = "auto";
+		public volatile int prefTier = -1;
+		public volatile int targetPartySize = 7;
+		/** When false the keeper never recruits/prunes AI bots: the party is managed by the player only. */
+		public volatile boolean autoParty = true;
+		public volatile int partyLoot = PartyDistributionType.RANDOM.getId();
+		/** Skill IDs explicitly toggled off by the user so periodic sync does not re-add them. */
+		public final Set<Integer> disabledAutoSkills = ConcurrentHashMap.newKeySet();
+	}
+	
+	private static final Map<Integer, CharFarmConfig> CHAR_CONFIGS = new ConcurrentHashMap<>();
+	private static final Set<Integer> MANAGED_CHAR_IDS = ConcurrentHashMap.newKeySet();
+	
+	// Legacy global mirrors kept for backward compatibility
+	public static volatile boolean PAUSED = false;
+	public static volatile int TARGET_PARTY_SIZE_CFG = 7;
+	public static volatile String FARM_MODE = "auto";
+	public static volatile int PREFERRED_INSTANCE_ROOM = 0;
+	public static volatile String PREFERRED_INSTANCE_DIFF = "auto";
+	public static volatile int PREFERRED_OPEN_TIER = -1;
+	
+	private static final long TICK_MS = 15000L;
+	private static final long LOGOUT_GRACE_MS = 15000L;
+	private static final int AUTO_ATTACK_ACTION_ID = 2;
+	private static final Location SAFE_TOWN_FALLBACK = new Location(83400, 148600, -3405);
+	private static final String INSTANCE_DIFFICULTY_PARTY = "hard";
+	private static final String INSTANCE_DIFFICULTY_SMALL_PARTY = "normal";
+	private static final String INSTANCE_DIFFICULTY_SOLO = "easy";
+	private static final int MIN_PARTY_FOR_HARD = 5;
+	private static final int MAX_PARTY_LEVEL_GAP = 9;
+	private static final int MAX_PARTY_HEALERS = 2;
+	
+	public static final String[] HUNTING_ZONE_NAMES =
+	{
+		"Elven Forest (1-14)",
+		"Neutral Zone (15-19)",
+		"Dion Plains (20-27)",
+		"Execution Ground (28-34)",
+		"Hardin's Academy (35-42)",
+		"Alligator Island (43-52)",
+		"Enchanted Valley (53-61)",
+		"Valley of Saints (62-70)",
+		"Ketra Orc Outpost (71-80)"
+	};
+	
+	public static final Location[] HUNTING_ZONES =
+	{
+		new Location(37491, 58731, -3610),    // Tier 0: Lv 1-14  Elven Forest
+		new Location(4753, 81796, -3514),     // Tier 1: Lv 15-19 Neutral Zone
+		new Location(14307, 123866, -3531),   // Tier 2: Lv 20-27 Dion Plains
+		new Location(44298, 142519, -3083),   // Tier 3: Lv 28-34 Execution Ground
+		new Location(93939, 101346, -3236),   // Tier 4: Lv 35-42 Hardin's Academy
+		new Location(113260, 184699, -3509),  // Tier 5: Lv 43-52 Alligator Island
+		new Location(123888, 45857, -3648),   // Tier 6: Lv 53-61 Enchanted Valley
+		new Location(85972, -80126, -3509),   // Tier 7: Lv 62-70 Valley of Saints
+		new Location(137734, -90378, -3610)   // Tier 8: Lv 71-80 Ketra Orc Outpost
+	};
+	
+	public static Set<String> getKeptCharacters()
+	{
+		return KEPT_CHARACTERS;
+	}
+	
+	public static CharFarmConfig getConfig(int charId)
+	{
+		return CHAR_CONFIGS.computeIfAbsent(charId, k -> new CharFarmConfig());
+	}
+	
+	private static String formatDisabledSkills(Set<Integer> ids)
+	{
+		if ((ids == null) || ids.isEmpty())
+		{
+			return "";
+		}
+		final List<Integer> sorted = new ArrayList<>(ids);
+		sorted.sort(Integer::compareTo);
+		final StringBuilder sb = new StringBuilder();
+		for (int i = 0; i < sorted.size(); i++)
+		{
+			if (i > 0)
+			{
+				sb.append(',');
+			}
+			sb.append(sorted.get(i));
+		}
+		return sb.toString();
+	}
+	
+	private static void parseDisabledSkills(String raw, Set<Integer> target)
+	{
+		target.clear();
+		if ((raw == null) || raw.isBlank())
+		{
+			return;
+		}
+		for (String part : raw.split(","))
+		{
+			final String trimmed = part.trim();
+			if (trimmed.isEmpty())
+			{
+				continue;
+			}
+			try
+			{
+				final int id = Integer.parseInt(trimmed);
+				if (id > 0)
+				{
+					target.add(id);
+				}
+			}
+			catch (NumberFormatException ignored)
+			{
+			}
+		}
+	}
+	
+	private static boolean isAutoSkillDisabled(Player player, CharFarmConfig cfg, int skillId)
+	{
+		return ((cfg != null) && cfg.disabledAutoSkills.contains(skillId))
+			|| ((player != null) && player.getVariables().getIntegerList("AUTO_USE_DISABLED_SKILLS").contains(skillId));
+	}
+	
+	public static PartyDistributionType resolveLootType(int id)
+	{
+		final PartyDistributionType t = PartyDistributionType.findById(id);
+		return (t != null) ? t : PartyDistributionType.RANDOM;
+	}
+	
+	public static void applyPartyLoot(Party party, PartyDistributionType type)
+	{
+		if ((party == null) || (type == null) || (party.getDistributionType() == type))
+		{
+			return;
+		}
+		try
+		{
+			final java.lang.reflect.Field f = Party.class.getDeclaredField("_distributionType");
+			f.setAccessible(true);
+			f.set(party, type);
+			party.broadcastToPartyMembersNewLeader();
+		}
+		catch (Exception e)
+		{
+			LOGGER.log(Level.WARNING, "AutoOfflineKeeper: Failed changing party distribution type", e);
+		}
+	}
+	
+	public static void registerManaged(int charId, long tgId, CharFarmConfig cfg)
+	{
+		cfg.tgId = tgId;
+		CHAR_CONFIGS.put(charId, cfg);
+		MANAGED_CHAR_IDS.add(charId);
+		saveConfig(charId, tgId, cfg);
+	}
+	
+	public static void saveConfig(int charId, long tgId, CharFarmConfig cfg)
+	{
+		cfg.tgId = tgId;
+		CHAR_CONFIGS.put(charId, cfg);
+		MANAGED_CHAR_IDS.add(charId);
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement(
+				"INSERT INTO tg_char_prefs (char_id, tg_id, paused, farm_mode, pref_room, pref_diff, pref_tier, target_party_size, auto_party, party_loot, disabled_auto_skills) "
+				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+				+ "ON DUPLICATE KEY UPDATE tg_id=VALUES(tg_id), paused=VALUES(paused), farm_mode=VALUES(farm_mode), "
+				+ "pref_room=VALUES(pref_room), pref_diff=VALUES(pref_diff), pref_tier=VALUES(pref_tier), target_party_size=VALUES(target_party_size), "
+				+ "auto_party=VALUES(auto_party), party_loot=VALUES(party_loot), disabled_auto_skills=VALUES(disabled_auto_skills)"))
+		{
+			ps.setInt(1, charId);
+			ps.setLong(2, tgId);
+			ps.setInt(3, cfg.paused ? 1 : 0);
+			ps.setString(4, cfg.farmMode);
+			ps.setInt(5, cfg.prefRoom);
+			ps.setString(6, cfg.prefDiff);
+			ps.setInt(7, cfg.prefTier);
+			ps.setInt(8, cfg.targetPartySize);
+			ps.setInt(9, cfg.autoParty ? 1 : 0);
+			ps.setInt(10, cfg.partyLoot);
+			ps.setString(11, formatDisabledSkills(cfg.disabledAutoSkills));
+			ps.executeUpdate();
+		}
+		catch (Exception e)
+		{
+			LOGGER.log(Level.WARNING, "AutoOfflineKeeper: Failed saving tg_char_prefs for charId=" + charId, e);
+		}
+	}
+	
+	public static void unregisterManaged(int charId)
+	{
+		MANAGED_CHAR_IDS.remove(charId);
+		CHAR_CONFIGS.remove(charId);
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement("DELETE FROM tg_char_prefs WHERE char_id=?"))
+		{
+			ps.setInt(1, charId);
+			ps.executeUpdate();
+		}
+		catch (Exception e)
+		{
+			LOGGER.log(Level.WARNING, "AutoOfflineKeeper: Failed deleting tg_char_prefs for charId=" + charId, e);
+		}
+	}
+	
+	private final Map<Integer, Long> _lastRealLogout = new ConcurrentHashMap<>();
+	private final Map<Integer, Integer> _lastZoneTier = new ConcurrentHashMap<>();
+	private final Map<Integer, Integer> _lastInstanceRoom = new ConcurrentHashMap<>();
+	private final Map<Integer, String> _lastInstanceDifficulty = new ConcurrentHashMap<>();
+	private final Map<Integer, Set<Integer>> _managedPartyBots = new ConcurrentHashMap<>();
+	private final AtomicInteger _tickCounter = new AtomicInteger();
+	
+	public AutoOfflineKeeper()
+	{
+		initDatabase();
+		Containers.Players().addListener(new ConsumerEventListener(Containers.Players(), EventType.ON_PLAYER_LOGIN, (Consumer<OnPlayerLogin>) this::onPlayerLogin, this));
+		Containers.Players().addListener(new ConsumerEventListener(Containers.Players(), EventType.ON_PLAYER_LOGOUT, (Consumer<OnPlayerLogout>) this::onPlayerLogout, this));
+		ThreadPool.scheduleAtFixedRate(this::tick, TICK_MS, TICK_MS);
+		LOGGER.info("AutoOfflineKeeper: Watching " + KEPT_CHARACTERS + " + " + MANAGED_CHAR_IDS.size() + " Telegram character(s).");
+	}
+	
+	private static void initDatabase()
+	{
+		try (Connection con = DatabaseFactory.getConnection();
+			Statement st = con.createStatement())
+		{
+			st.executeUpdate(
+				"CREATE TABLE IF NOT EXISTS tg_char_prefs ("
+				+ "char_id INT PRIMARY KEY, "
+				+ "tg_id BIGINT NOT NULL DEFAULT 0, "
+				+ "paused TINYINT NOT NULL DEFAULT 0, "
+				+ "farm_mode VARCHAR(16) NOT NULL DEFAULT 'auto', "
+				+ "pref_room INT NOT NULL DEFAULT 0, "
+				+ "pref_diff VARCHAR(16) NOT NULL DEFAULT 'auto', "
+				+ "pref_tier INT NOT NULL DEFAULT -1, "
+				+ "target_party_size INT NOT NULL DEFAULT 7)");
+			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS auto_party TINYINT NOT NULL DEFAULT 1");
+			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS party_loot INT NOT NULL DEFAULT 1");
+			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS disabled_auto_skills VARCHAR(255) NOT NULL DEFAULT ''");
+			
+			try (ResultSet rs = st.executeQuery("SELECT * FROM tg_char_prefs"))
+			{
+				while (rs.next())
+				{
+					final int cid = rs.getInt("char_id");
+					final CharFarmConfig cfg = new CharFarmConfig();
+					cfg.tgId = rs.getLong("tg_id");
+					cfg.paused = rs.getInt("paused") != 0;
+					cfg.farmMode = rs.getString("farm_mode");
+					cfg.prefRoom = rs.getInt("pref_room");
+					cfg.prefDiff = rs.getString("pref_diff");
+					cfg.prefTier = rs.getInt("pref_tier");
+					cfg.targetPartySize = Math.max(1, Math.min(9, rs.getInt("target_party_size")));
+					cfg.autoParty = rs.getInt("auto_party") != 0;
+					cfg.partyLoot = Math.max(0, Math.min(4, rs.getInt("party_loot")));
+					parseDisabledSkills(rs.getString("disabled_auto_skills"), cfg.disabledAutoSkills);
+					CHAR_CONFIGS.put(cid, cfg);
+					MANAGED_CHAR_IDS.add(cid);
+				}
+			}
+			
+			// Ensure any existing tg_* characters in DB are registered even if prefs row was missing
+			try (ResultSet rs = st.executeQuery("SELECT charId, account_name FROM characters WHERE account_name LIKE 'tg_%'"))
+			{
+				while (rs.next())
+				{
+					final int cid = rs.getInt("charId");
+					final String acc = rs.getString("account_name");
+					MANAGED_CHAR_IDS.add(cid);
+					CHAR_CONFIGS.computeIfAbsent(cid, k ->
+					{
+						final CharFarmConfig cfg = new CharFarmConfig();
+						try
+						{
+							cfg.tgId = Long.parseLong(acc.substring(3));
+						}
+						catch (Exception ignored)
+						{
+						}
+						return cfg;
+					});
+				}
+			}
+		}
+		catch (Exception e)
+		{
+			LOGGER.log(Level.WARNING, "AutoOfflineKeeper: DB init failed", e);
+		}
+	}
+	
+	private static boolean isWatched(Player player)
+	{
+		if (player == null)
+		{
+			return false;
+		}
+		if (MANAGED_CHAR_IDS.contains(player.getObjectId()))
+		{
+			return true;
+		}
+		for (String name : KEPT_CHARACTERS)
+		{
+			if (name.equalsIgnoreCase(player.getName()))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	private void onPlayerLogin(OnPlayerLogin event)
+	{
+		final Player player = event.getPlayer();
+		if (!isWatched(player) || player.isOfflinePlay())
+		{
+			return;
+		}
+		
+		final int charId = player.getObjectId();
+		_lastZoneTier.remove(charId);
+		_lastInstanceRoom.remove(charId);
+		_lastInstanceDifficulty.remove(charId);
+		if (isInRiftVoid(player))
+		{
+			player.teleToLocation(SAFE_TOWN_FALLBACK, 0, 40);
+		}
+		
+		final Set<Integer> prevBots = _managedPartyBots.remove(charId);
+		if ((prevBots != null) && !prevBots.isEmpty())
+		{
+			if (player.getInstanceId() > 0)
+			{
+				Party party = player.getParty();
+				for (Integer botId : prevBots)
+				{
+					final Player bot = World.getPlayer(botId);
+					if ((bot == null) || !bot.isOnline() || (bot.getInstanceId() != player.getInstanceId()))
+					{
+						continue;
+					}
+					if (bot.isInParty() && AiBotManager.getInstance().isBot(bot.getParty().getLeader()))
+					{
+						bot.getParty().removePartyMember(bot, PartyMessageType.NONE);
+					}
+					if (!bot.isInParty())
+					{
+						if (party == null)
+						{
+							party = new Party(player, resolveLootType(getConfig(player.getObjectId()).partyLoot));
+							player.setParty(party);
+						}
+						if (party.getMemberCount() < 9)
+						{
+							bot.joinParty(party);
+						}
+					}
+				}
+				if (player.isInParty())
+				{
+					player.sendMessage("Your offline farm party (" + player.getParty().getMemberCount() + " members) is with you in the Farm Instance!");
+				}
+			}
+			else
+			{
+				for (Integer botId : prevBots)
+				{
+					final Player bot = World.getPlayer(botId);
+					if ((bot == null) || !bot.isOnline())
+					{
+						continue;
+					}
+					if (bot.isInParty() && AiBotManager.getInstance().isBot(bot.getParty().getLeader()))
+					{
+						bot.getParty().removePartyMember(bot, PartyMessageType.NONE);
+					}
+					if (bot.getInstanceId() > 0)
+					{
+						bot.setInstanceId(0);
+						bot.teleToLocation(SAFE_TOWN_FALLBACK, 0, 80);
+						bot.onTeleported();
+					}
+				}
+			}
+		}
+	}
+	
+	private void onPlayerLogout(OnPlayerLogout event)
+	{
+		final Player player = event.getPlayer();
+		if (isWatched(player) && !player.isOfflinePlay())
+		{
+			_lastRealLogout.put(player.getObjectId(), System.currentTimeMillis());
+		}
+	}
+	
+	private void tick()
+	{
+		try
+		{
+			final boolean saveTick = (_tickCounter.incrementAndGet() % 4) == 0;
+			final long now = System.currentTimeMillis();
+			
+			final Set<Integer> ids = new LinkedHashSet<>(MANAGED_CHAR_IDS);
+			for (String name : KEPT_CHARACTERS)
+			{
+				final int charId = CharInfoTable.getInstance().getIdByName(name);
+				if (charId > 0)
+				{
+					ids.add(charId);
+				}
+			}
+			
+			for (int charId : ids)
+			{
+				final Player existing = World.getPlayer(charId);
+				if (existing == null)
+				{
+					final long lastLogout = _lastRealLogout.getOrDefault(charId, 0L);
+					if ((now - lastLogout) < LOGOUT_GRACE_MS)
+					{
+						continue;
+					}
+					spawnOfflineKeeper(charId);
+					continue;
+				}
+				
+				// Real client player is logged in -> hands off.
+				if (!existing.isOfflinePlay())
+				{
+					_lastZoneTier.remove(charId);
+					_lastInstanceRoom.remove(charId);
+					_lastInstanceDifficulty.remove(charId);
+					continue;
+				}
+				
+				maintainOfflinePlayer(existing, saveTick);
+			}
+		}
+		catch (Exception e)
+		{
+			LOGGER.log(Level.WARNING, "AutoOfflineKeeper: Error in watchdog tick", e);
+		}
+	}
+	
+	public static Player spawnOfflineKeeper(int charId)
+	{
+		try
+		{
+			final Player player = Player.load(charId);
+			if (player == null)
+			{
+				return null;
+			}
+			
+			player.setOnlineStatus(true, false);
+			player.spawnMe(player.getX(), player.getY(), player.getZ());
+			player.setOfflinePlay(true);
+			player.setOnlineStatus(true, true);
+			player.restoreEffects();
+			player.setRunning();
+			
+			if (OfflinePlayConfig.OFFLINE_PLAY_SET_NAME_COLOR)
+			{
+				player.getAppearance().setNameColor(OfflinePlayConfig.OFFLINE_PLAY_NAME_COLOR);
+			}
+			
+			if (player.isDead())
+			{
+				player.doRevive();
+				player.setCurrentHpMp(player.getMaxHp(), player.getMaxMp());
+				player.setCurrentCp(player.getMaxCp());
+			}
+			
+			if (PlayerConfig.AUTO_LEARN_SKILLS)
+			{
+				player.giveAvailableSkills(PlayerConfig.AUTO_LEARN_FS_SKILLS, true, PlayerConfig.AUTO_LEARN_SKILLS_WITHOUT_ITEMS);
+			}
+			
+			final CharFarmConfig cfg = getConfig(charId);
+			PassiveBuffManager.getInstance().ensurePassiveBuffs(player);
+			if (!cfg.paused && !isGlobalDefaultPaused(player))
+			{
+				ensureFarmingSetupStatic(player, cfg);
+			}
+			LOGGER.info("AutoOfflineKeeper: Spawned offline player " + player.getName() + " (Lv." + player.getLevel() + ", paused=" + cfg.paused + ").");
+			return player;
+		}
+		catch (Exception e)
+		{
+			LOGGER.log(Level.WARNING, "AutoOfflineKeeper: Failed to spawn offline character id " + charId, e);
+			return null;
+		}
+	}
+	
+	private static boolean isGlobalDefaultPaused(Player p)
+	{
+		for (String k : KEPT_CHARACTERS)
+		{
+			if (k.equalsIgnoreCase(p.getName()))
+			{
+				return PAUSED;
+			}
+		}
+		return false;
+	}
+	
+	private void maintainOfflinePlayer(Player player, boolean saveTick)
+	{
+		final CharFarmConfig cfg = getConfig(player.getObjectId());
+		if (player.isDead())
+		{
+			player.doRevive();
+			player.setCurrentHpMp(player.getMaxHp(), player.getMaxMp());
+			player.setCurrentCp(player.getMaxCp());
+			PassiveBuffManager.getInstance().ensurePassiveBuffs(player);
+			if (player.getInstanceId() == 0)
+			{
+				relocateToZone(player, getZoneTier(player.getLevel()));
+			}
+		}
+		
+		if (!cfg.paused && !isGlobalDefaultPaused(player))
+		{
+			ensureFarmingSetup(player, cfg);
+		}
+		
+		if (saveTick)
+		{
+			player.storeMe();
+		}
+	}
+	
+	private static void ensureFarmingSetupStatic(Player player, CharFarmConfig cfg)
+	{
+		PassiveBuffManager.getInstance().ensurePassiveBuffs(player);
+		if (PlayerConfig.AUTO_LEARN_SKILLS)
+		{
+			player.giveAvailableSkills(PlayerConfig.AUTO_LEARN_FS_SKILLS, true, PlayerConfig.AUTO_LEARN_SKILLS_WITHOUT_ITEMS);
+		}
+		
+		player.getAutoPlaySettings().setPickup(true);
+		// Target mode 1 (monsters) skips raid bosses, so inside a raid room use 0 (any NPC).
+		player.getAutoPlaySettings().setNextTargetMode(isInRaidInstance(player) ? 0 : 1);
+		player.getAutoPlaySettings().setShortRange(false);
+		// Spoil (254, dwarven spoiler line only): auto-cast unless manually disabled.
+		if ((player.getKnownSkill(254) != null) && !isAutoSkillDisabled(player, cfg, 254) && !player.getAutoUseSettings().getAutoSkills().contains(254))
+		{
+			player.getAutoUseSettings().getAutoSkills().add(254);
+		}
+		
+		if (player.isMageClass())
+		{
+			final List<Integer> autoSkills = player.getAutoUseSettings().getAutoSkills();
+			for (Skill sk : player.getAllSkills())
+			{
+				if ((sk != null) && sk.isActive() && !sk.isToggle() && !sk.isAOE() && !sk.isSuicideAttack() && sk.isDamage() && !isAutoSkillDisabled(player, cfg, sk.getId()) && !autoSkills.contains(sk.getId()))
+				{
+					autoSkills.add(sk.getId());
+				}
+			}
+			if (autoSkills.isEmpty() && !player.getAutoUseSettings().getAutoActions().contains(AUTO_ATTACK_ACTION_ID))
+			{
+				player.getAutoUseSettings().getAutoActions().add(Integer.valueOf(AUTO_ATTACK_ACTION_ID));
+			}
+			final Item weapon = player.getActiveWeaponInstance();
+			final CrystalType grade = (weapon != null) ? weapon.getTemplate().getCrystalType() : CrystalType.NONE;
+			final int bssId;
+			switch (grade)
+			{
+				case D: bssId = 3948; break;
+				case C: bssId = 3949; break;
+				case B: bssId = 3950; break;
+				case A: bssId = 3951; break;
+				case S: bssId = 3952; break;
+				default: bssId = 3947; break;
+			}
+			if (player.getInventory().getInventoryItemCount(bssId, -1) > 0)
+			{
+				if (!player.getAutoSoulShot().contains(bssId))
+				{
+					player.addAutoSoulShot(bssId);
+				}
+				player.rechargeShots(false, true);
+			}
+		}
+		else
+		{
+			if (!player.getAutoUseSettings().getAutoActions().contains(AUTO_ATTACK_ACTION_ID))
+			{
+				player.getAutoUseSettings().getAutoActions().add(Integer.valueOf(AUTO_ATTACK_ACTION_ID));
+			}
+			final Item weapon = player.getActiveWeaponInstance();
+			final CrystalType grade = (weapon != null) ? weapon.getTemplate().getCrystalType() : CrystalType.NONE;
+			final int shotId;
+			switch (grade)
+			{
+				case D: shotId = 1463; break;
+				case C: shotId = 1464; break;
+				case B: shotId = 1465; break;
+				case A: shotId = 1466; break;
+				case S: shotId = 1467; break;
+				default: shotId = 1835; break;
+			}
+			if (player.getInventory().getInventoryItemCount(shotId, -1) > 0)
+			{
+				if (!player.getAutoSoulShot().contains(shotId))
+				{
+					player.addAutoSoulShot(shotId);
+				}
+				player.rechargeShots(true, false);
+			}
+		}
+		
+		if (!player.isAutoPlaying())
+		{
+			AutoPlayTaskManager.getInstance().startAutoPlay(player);
+			AutoUseTaskManager.getInstance().startAutoUseTask(player);
+		}
+		if (AutoPotionsConfig.AUTO_POTIONS_ENABLED && !AutoPotionTaskManager.getInstance().hasPlayer(player))
+		{
+			AutoPotionTaskManager.getInstance().add(player);
+		}
+	}
+	
+	/**
+	 * True when the player stands in a RaidInstance room (.rb), whose world class is named RaidWorld.
+	 */
+	public static boolean isInRaidInstance(Player player)
+	{
+		final int instId = (player == null) ? 0 : player.getInstanceId();
+		if (instId <= 0)
+		{
+			return false;
+		}
+		final Object world = InstanceManager.getInstance().getWorld(instId);
+		return (world != null) && world.getClass().getSimpleName().contains("Raid");
+	}
+	
+	/**
+	 * Party bots hunt monsters only (mode 1), which ignores raid bosses: switch them to mode 0 inside the raid room and back outside.
+	 */
+	public static void syncRaidTargetMode(Player player)
+	{
+		final boolean inRaid = isInRaidInstance(player);
+		player.getAutoPlaySettings().setNextTargetMode(inRaid ? 0 : 1);
+		final Party party = player.getParty();
+		if (party == null)
+		{
+			return;
+		}
+		for (Player member : party.getMembers())
+		{
+			if ((member == null) || (member == player) || !AiBotManager.getInstance().isBot(member))
+			{
+				continue;
+			}
+			final boolean memberInRaid = inRaid && (member.getInstanceId() == player.getInstanceId());
+			final int want = memberInRaid ? 0 : 1;
+			if (member.getAutoPlaySettings().getNextTargetMode() != want)
+			{
+				member.getAutoPlaySettings().setNextTargetMode(want);
+				member.setTarget(null);
+			}
+		}
+	}
+	
+	private void ensureFarmingSetup(Player player, CharFarmConfig cfg)
+	{
+		if ("open".equalsIgnoreCase(cfg.farmMode))
+		{
+			// The open world has no monsters (WorldSpawnPurge): farm in instances.
+			cfg.farmMode = "auto";
+		}
+		ensureFarmingSetupStatic(player, cfg);
+		syncRaidTargetMode(player);
+		if (isInRaidInstance(player))
+		{
+			// The raid room is managed by RaidInstance: no party refill, no farm-room or hunting-zone moves until it ends.
+			return;
+		}
+		final Party joined = player.getParty();
+		if ("open".equalsIgnoreCase(cfg.farmMode) && (joined != null) && !joined.isLeader(player) && (joined.getLeader() != null) && !AiBotManager.getInstance().isBot(joined.getLeader()) && (joined.getLeader().getInstanceId() > 0))
+		{
+			// Set to farm in the open world while the leader farms a room: leave, or the leader pulls us back in every tick.
+			joined.removePartyMember(player, PartyMessageType.LEFT);
+		}
+		ensureParty(player, cfg);
+		final Party ledBy = player.getParty();
+		if ((ledBy != null) && !ledBy.isLeader(player) && (ledBy.getLeader() != null) && !AiBotManager.getInstance().isBot(ledBy.getLeader()))
+		{
+			// Invited into a real character's party: follow the leader (who pulls members into its farm room) instead of opening our own.
+			return;
+		}
+		
+		final int partySize = (player.getParty() == null) ? 1 : player.getParty().getMemberCount();
+		final String prefDiff = cfg.prefDiff;
+		final String desiredDiff = ("easy".equalsIgnoreCase(prefDiff) || "normal".equalsIgnoreCase(prefDiff) || "hard".equalsIgnoreCase(prefDiff))
+			? prefDiff.toLowerCase()
+			: ((partySize >= MIN_PARTY_FOR_HARD) ? INSTANCE_DIFFICULTY_PARTY : ((partySize > 1) ? INSTANCE_DIFFICULTY_SMALL_PARTY : INSTANCE_DIFFICULTY_SOLO));
+		final int desiredRoom;
+		if ("open".equalsIgnoreCase(cfg.farmMode))
+		{
+			desiredRoom = 0;
+		}
+		else if (cfg.prefRoom > 0)
+		{
+			desiredRoom = cfg.prefRoom;
+		}
+		else
+		{
+			final int autoRoom = getFarmInstanceRoomLevel(player.getLevel());
+			desiredRoom = ("instance".equalsIgnoreCase(cfg.farmMode) && (autoRoom == 0)) ? 80 : autoRoom;
+		}
+		
+		final int instId = player.getInstanceId();
+		final boolean inLiveInstance = (instId > 0) && (InstanceManager.getInstance().getInstance(instId) != null);
+		
+		if (desiredRoom > 0)
+		{
+			if (inLiveInstance)
+			{
+				final Integer openedRoom = _lastInstanceRoom.get(player.getObjectId());
+				final String openedDiff = _lastInstanceDifficulty.get(player.getObjectId());
+				final boolean needRoomChange = ((openedRoom != null) && (openedRoom.intValue() != desiredRoom)) || ((openedDiff != null) && !openedDiff.equals(desiredDiff));
+				if (needRoomChange)
+				{
+					final IVoicedCommandHandler instHandler = VoicedCommandHandler.getInstance().getHandler("instance");
+					if (instHandler != null)
+					{
+						instHandler.onCommand("instance", player, "close");
+					}
+					_lastInstanceRoom.remove(player.getObjectId());
+					_lastInstanceDifficulty.remove(player.getObjectId());
+					enterFarmInstance(player, desiredRoom, desiredDiff);
+				}
+				else
+				{
+					pullMissingPartyMembers(player);
+				}
+			}
+			else
+			{
+				if (isInRiftVoid(player))
+				{
+					relocateToZone(player, getZoneTier(player.getLevel()));
+				}
+				enterFarmInstance(player, desiredRoom, desiredDiff);
+				if (player.getInstanceId() == 0)
+				{
+					ensureOpenWorldZone(player, cfg);
+				}
+			}
+		}
+		else
+		{
+			if (inLiveInstance && (_lastInstanceRoom.remove(player.getObjectId()) != null))
+			{
+				_lastInstanceDifficulty.remove(player.getObjectId());
+				final IVoicedCommandHandler instHandler = VoicedCommandHandler.getInstance().getHandler("instance");
+				if (instHandler != null)
+				{
+					instHandler.onCommand("instance", player, "close");
+				}
+			}
+			ensureOpenWorldZone(player, cfg);
+		}
+	}
+	
+	private void ensureParty(Player player, CharFarmConfig cfg)
+	{
+		if (!cfg.autoParty)
+		{
+			return;
+		}
+		Party party = player.getParty();
+		if ((party != null) && !party.isLeader(player))
+		{
+			return;
+		}
+		if (party != null)
+		{
+			applyPartyLoot(party, resolveLootType(cfg.partyLoot));
+		}
+		
+		if (party != null)
+		{
+			for (Player member : new ArrayList<>(party.getMembers()))
+			{
+				if ((member == null) || (member == player) || !AiBotManager.getInstance().isBot(member))
+				{
+					continue;
+				}
+				if (!member.isOnline() || (Math.abs(member.getLevel() - player.getLevel()) > MAX_PARTY_LEVEL_GAP))
+				{
+					if (member.getInstanceId() > 0)
+					{
+						member.setInstanceId(0);
+						member.teleToLocation(SAFE_TOWN_FALLBACK, 0, 80);
+						member.onTeleported();
+					}
+					party.removePartyMember(member, PartyMessageType.NONE);
+				}
+			}
+			party = player.getParty();
+		}
+		
+		final int targetSize = Math.max(1, Math.min(9, cfg.targetPartySize));
+		int currentSize = (party == null) ? 1 : party.getMemberCount();
+		int healerCount = countPartyHealers(party);
+		
+		if (currentSize < targetSize)
+		{
+			final Party currentParty = party;
+			final List<Player> candidates = new ArrayList<>();
+			for (Player bot : AiBotManager.getInstance().getBots())
+			{
+				if ((bot == null) || !bot.isOnline() || bot.isDead() || bot.isInStoreMode())
+				{
+					continue;
+				}
+				if (Math.abs(bot.getLevel() - player.getLevel()) > MAX_PARTY_LEVEL_GAP)
+				{
+					continue;
+				}
+				if ((bot.getInstanceId() != 0) && (bot.getInstanceId() != player.getInstanceId()))
+				{
+					continue;
+				}
+				if (bot.isInParty())
+				{
+					final Party botParty = bot.getParty();
+					if ((botParty == currentParty) || !AiBotManager.getInstance().isBot(botParty.getLeader()))
+					{
+						continue;
+					}
+				}
+				candidates.add(bot);
+			}
+			
+			candidates.sort(Comparator.comparingInt(b -> Math.abs(b.getLevel() - player.getLevel())));
+			
+			final List<Player> recruited = new ArrayList<>();
+			for (Player bot : candidates)
+			{
+				if ((currentSize >= targetSize) || (healerCount >= MAX_PARTY_HEALERS))
+				{
+					break;
+				}
+				if (hasHealSkill(bot))
+				{
+					recruited.add(bot);
+					healerCount++;
+					currentSize++;
+				}
+			}
+			for (Player bot : candidates)
+			{
+				if (currentSize >= targetSize)
+				{
+					break;
+				}
+				if (!recruited.contains(bot))
+				{
+					recruited.add(bot);
+					currentSize++;
+				}
+			}
+			
+			for (Player bot : recruited)
+			{
+				if (bot.isInParty() && AiBotManager.getInstance().isBot(bot.getParty().getLeader()))
+				{
+					bot.getParty().removePartyMember(bot, PartyMessageType.NONE);
+				}
+				if (party == null)
+				{
+					party = new Party(player, resolveLootType(cfg.partyLoot));
+					player.setParty(party);
+				}
+				bot.joinParty(party);
+				if (bot.getParty() == party)
+				{
+					PassiveBuffManager.getInstance().ensurePassiveBuffs(bot);
+				}
+			}
+		}
+		
+		party = player.getParty();
+		if (party != null)
+		{
+			final Set<Integer> botIds = ConcurrentHashMap.newKeySet();
+			for (Player member : party.getMembers())
+			{
+				if ((member != null) && AiBotManager.getInstance().isBot(member))
+				{
+					botIds.add(Integer.valueOf(member.getObjectId()));
+				}
+			}
+			if (botIds.isEmpty())
+			{
+				_managedPartyBots.remove(player.getObjectId());
+			}
+			else
+			{
+				_managedPartyBots.put(player.getObjectId(), botIds);
+			}
+		}
+		else
+		{
+			_managedPartyBots.remove(player.getObjectId());
+		}
+	}
+	
+	private void enterFarmInstance(Player player, int desiredRoom, String desiredDiff)
+	{
+		final IVoicedCommandHandler instHandler = VoicedCommandHandler.getInstance().getHandler("instance");
+		if (instHandler == null)
+		{
+			return;
+		}
+		
+		instHandler.onCommand("instance", player, "rejoin");
+		if (player.getInstanceId() == 0)
+		{
+			instHandler.onCommand("instance", player, "enter " + desiredRoom + " " + desiredDiff);
+		}
+		
+		if (player.getInstanceId() > 0)
+		{
+			_lastInstanceRoom.put(player.getObjectId(), Integer.valueOf(desiredRoom));
+			_lastInstanceDifficulty.put(player.getObjectId(), desiredDiff);
+			_lastZoneTier.remove(player.getObjectId());
+			pullMissingPartyMembers(player);
+		}
+	}
+	
+	private static void pullMissingPartyMembers(Player player)
+	{
+		final Party party = player.getParty();
+		final int instId = player.getInstanceId();
+		if ((party == null) || (instId <= 0))
+		{
+			return;
+		}
+		
+		for (Player member : party.getMembers())
+		{
+			if ((member != null) && member.isOnline() && (member.getInstanceId() != instId) && !wantsOpenWorld(member))
+			{
+				final IVoicedCommandHandler instHandler = VoicedCommandHandler.getInstance().getHandler("instance");
+				if (instHandler != null)
+				{
+					instHandler.onCommand("instance", player, "pull");
+				}
+				break;
+			}
+		}
+	}
+	
+	private static boolean wantsOpenWorld(Player member)
+	{
+		final CharFarmConfig cfg = CHAR_CONFIGS.get(member.getObjectId());
+		return (cfg != null) && MANAGED_CHAR_IDS.contains(member.getObjectId()) && "open".equalsIgnoreCase(cfg.farmMode);
+	}
+	
+	private static boolean hasHealSkill(Player p)
+	{
+		if (p == null)
+		{
+			return false;
+		}
+		for (Skill skill : p.getAllSkills())
+		{
+			if ((skill != null) && skill.isActive() && !skill.isToggle() && skill.hasEffectType(EffectType.HEAL))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	private static int countPartyHealers(Party party)
+	{
+		if (party == null)
+		{
+			return 0;
+		}
+		int count = 0;
+		for (Player member : party.getMembers())
+		{
+			if (hasHealSkill(member))
+			{
+				count++;
+			}
+		}
+		return count;
+	}
+	
+	private void ensureOpenWorldZone(Player player, CharFarmConfig cfg)
+	{
+		final int prefTier = cfg.prefTier;
+		final int desiredTier = ((prefTier >= 0) && (prefTier < HUNTING_ZONES.length)) ? prefTier : getZoneTier(player.getLevel());
+		final Integer currentTier = _lastZoneTier.get(player.getObjectId());
+		final boolean needTierChange = (currentTier == null) || (currentTier.intValue() != desiredTier);
+		
+		if (player.isInsideZone(ZoneId.PEACE) || isInRiftVoid(player) || needTierChange || !hasLiveMonsterNearby(player))
+		{
+			relocateToZone(player, desiredTier);
+		}
+	}
+	
+	private static boolean isInRiftVoid(Player player)
+	{
+		return (player.getInstanceId() == 0) && (player.getX() < -105000) && (player.getY() < -175000);
+	}
+	
+	public static int getFarmInstanceRoomLevel(int level)
+	{
+		final int room = ((level + 2) / 5) * 5;
+		return Math.max(5, Math.min(80, room));
+	}
+	
+	private void relocateToZone(Player player, int tier)
+	{
+		final Location loc = HUNTING_ZONES[Math.max(0, Math.min(HUNTING_ZONES.length - 1, tier))];
+		player.abortAttack();
+		player.abortCast();
+		player.setTarget(null);
+		player.setInstanceId(0);
+		player.teleToLocation(loc, 0, 80);
+		player.onTeleported();
+		_lastZoneTier.put(player.getObjectId(), Integer.valueOf(tier));
+	}
+	
+	private static boolean hasLiveMonsterNearby(Player player)
+	{
+		final boolean[] found = { false };
+		World.forEachVisibleObjectInRange(player, Monster.class, 2500, m ->
+		{
+			if ((m != null) && !m.isDead() && !m.isRaid())
+			{
+				found[0] = true;
+			}
+		});
+		return found[0];
+	}
+	
+	public static int getZoneTier(int level)
+	{
+		if (level < 15) return 0;
+		if (level < 20) return 1;
+		if (level < 28) return 2;
+		if (level < 35) return 3;
+		if (level < 43) return 4;
+		if (level < 53) return 5;
+		if (level < 62) return 6;
+		if (level < 71) return 7;
+		return 8;
+	}
+	
+	public static void main(String[] args)
+	{
+		new AutoOfflineKeeper();
+	}
+}

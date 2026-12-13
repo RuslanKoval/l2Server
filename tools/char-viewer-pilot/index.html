@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пілот: мій персонаж</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0a0b0f; color: #e8eaf0; font: 14px/1.4 system-ui, sans-serif; }
+  #cv { display: block; width: 100%; height: 72vh; touch-action: none; }
+  .bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; }
+  .bar button { background: #1a1d25; color: #e8eaf0; border: 1px solid #2a2f3b; border-radius: 10px; padding: 8px 10px; font: inherit; }
+  .bar button.on { border-color: #f0c46c; color: #f0c46c; }
+  #stat { padding: 0 12px 12px; color: #9aa2b4; font-size: 12px; white-space: pre-line; }
+  #load { position: absolute; top: 30vh; width: 100%; text-align: center; color: #9aa2b4; }
+</style>
+<script type="importmap">{ "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }</script>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="load">Завантаження…</div>
+<div class="bar" id="anims"></div>
+<div id="stat"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const t0 = performance.now();
+const cv = document.getElementById('cv');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b1020);
+const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 100);
+camera.position.set(0, 1.25, 4.2);
+const controls = new OrbitControls(camera, cv);
+controls.target.set(0, 0.95, 0); controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 1.6; controls.maxDistance = 7;
+scene.add(new THREE.HemisphereLight(0xdde6ff, 0x2a2018, 1.6));
+const key = new THREE.DirectionalLight(0xfff1dc, 2.4); key.position.set(2.5, 4, 3); scene.add(key);
+const rim = new THREE.DirectionalLight(0x8cb4ff, 1.4); rim.position.set(-3, 2, -3); scene.add(rim);
+const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.85, 0.08, 48), new THREE.MeshStandardMaterial({ color: 0x1a1d25, roughness: 0.6, metalness: 0.3 }));
+ped.position.y = -0.04; scene.add(ped);
+
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const texLoader = new THREE.TextureLoader();
+const load = (u) => new Promise((res) => loader.load(u, res, undefined, (e) => { console.error(u, e); res(null); }));
+const tex = (u) => { const t = texLoader.load(u); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; return t; };
+
+const M = await (await fetch('/l2_v2/pilot.json')).json();
+const { char: ch, set, weapon: wpn } = M;
+const order = ['u', 'l', 'b', 'g'];
+const [armor, face, hair, hairA, wg, ag] = await Promise.all([
+  Promise.all(order.map((k) => set.parts[k] ? load(set.parts[k].mesh).then((g) => g && { g, tex: set.parts[k].tex }) : null)),
+  load(ch.faceMesh), load(ch.hairMesh), load(ch.hairMeshA), load(wpn.mesh), load(ch.animMesh),
+]);
+const parts = armor.filter(Boolean);
+const mat = (map, { cut = false, metal = 0.12, rough = 0.72 } = {}) => new THREE.MeshStandardMaterial({ map, roughness: rough, metalness: metal, alphaTest: cut ? 0.35 : 0, side: THREE.DoubleSide });
+const combined = new THREE.Group();
+for (const p of parts) {
+  const m = mat(tex(p.tex), { cut: p.tex.includes('_ori.') });
+  p.g.scene.traverse((o) => { if (o.isMesh) { o.material = m; o.frustumCulled = false; } });
+  combined.add(p.g.scene);
+}
+const heads = [[face, ch.faceTex, false], [hair, ch.hairTex, true], [hairA, ch.hairTexA || ch.hairTex, true]].filter(([g]) => g);
+for (const [g, t, isHair] of heads) {
+  const m = mat(tex(t), { cut: isHair });
+  g.scene.traverse((o) => { if (o.isMesh) { o.material = m; o.frustumCulled = false; } });
+  combined.add(g.scene);
+}
+const box = new THREE.Box3().setFromObject(combined);
+combined.scale.setScalar(1.9 / Math.max(box.getSize(new THREE.Vector3()).y, 0.01));
+combined.updateMatrixWorld(true);
+const upper = parts[0].g.scene;
+const headBone = upper.getObjectByName('Bip01_head');
+if (headBone) for (const [g] of heads) { g.scene.traverse((o) => { if (o !== g.scene && o.name) o.name = '__head_' + o.name; }); headBone.attach(g.scene); }
+const b2 = new THREE.Box3().setFromObject(combined); const c2 = b2.getCenter(new THREE.Vector3());
+combined.position.set(-c2.x, -b2.min.y, -c2.z);
+scene.add(combined);
+if (wg) {
+  const wm = mat(tex(wpn.tex), { cut: true, metal: 0.6, rough: 0.4 });
+  wg.scene.traverse((o) => { if (o.isMesh) o.material = wm; });
+  const bone = upper.getObjectByName(wpn.bone);
+  if (bone) bone.add(wg.scene);
+}
+
+const clips = (ag && ag.animations) || [];
+const mixers = parts.map((p) => new THREE.AnimationMixer(p.g.scene));
+const cur = new Map();
+function play(name) {
+  const low = name.toLowerCase();
+  const once = low.startsWith('atk0') || low.startsWith('spatk') || low.startsWith('magic') || low.startsWith('social');
+  mixers.forEach((mx) => {
+    const clip = clips.find((c) => c.name.toLowerCase() === low); if (!clip) return;
+    const a = mx.clipAction(clip); a.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, once ? 1 : Infinity); a.clampWhenFinished = once;
+    const prev = cur.get(mx); if (prev && prev !== a) prev.fadeOut(0.15);
+    a.reset().fadeIn(0.15).play(); cur.set(mx, a);
+    if (once) { const back = (e) => { if (e.action === a) { mx.removeEventListener('finished', back); play(idle); } }; mx.addEventListener('finished', back); }
+  });
+  document.querySelectorAll('#anims button').forEach((b) => b.classList.toggle('on', b.dataset.n === name));
+}
+const pick = (re) => (clips.find((c) => re.test(c.name)) || {}).name;
+const grip = wpn.grip || '1hs';
+const idle = pick(new RegExp(`^wait_${grip}_`, 'i')) || pick(/^wait_1hs_/i) || (clips[0] && clips[0].name);
+const menu = [['🧍 Стійка', idle], ['⚔️ Бойова', pick(new RegExp(`^atkwait_${grip}_`, 'i'))], ['🏃 Біг', pick(new RegExp(`^run_${grip}_`, 'i'))],
+  ['🗡 Удар', pick(new RegExp(`^atk01_${grip}_`, 'i'))], ['💥 Скіл', pick(/^spatk01_1hs_/i)], ['✨ Каст', pick(/^magicshot_/i)], ['🏆 Перемога', pick(/^social_victory_/i)], ['🙇 Уклін', pick(/^social_bow_/i)]];
+const bar = document.getElementById('anims');
+for (const [lbl, n] of menu) if (n) { const b = document.createElement('button'); b.textContent = lbl; b.dataset.n = n; b.onclick = () => play(n); bar.appendChild(b); }
+if (idle) play(idle);
+
+document.getElementById('load').remove();
+const res = performance.getEntriesByType('resource').filter((r) => r.name.includes('/l2_v2/'));
+const bytes = res.reduce((m, r) => m + (r.transferSize || r.encodedBodySize || 0), 0);
+document.getElementById('stat').textContent = `${ch.label} · ${set.label} · ${wpn.label}\nРесурси: ${res.length} файлів, ${(bytes / 1e6).toFixed(2)} МБ · готово за ${((performance.now() - t0) / 1000).toFixed(2)} с · анімацій ${clips.length}`;
+
+const clock = new THREE.Clock();
+function frame() {
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.floor(w * renderer.getPixelRatio())) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  const dt = clock.getDelta(); mixers.forEach((m) => m.update(dt)); controls.update();
+  renderer.render(scene, camera); requestAnimationFrame(frame);
+}
+frame();
+window.__pilot = { clips: clips.map((c) => c.name), parts: parts.length, bytes };
+</script>
+</body>
+</html>

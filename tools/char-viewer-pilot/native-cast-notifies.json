@@ -1,0 +1,177 @@
+{
+  "castlong_fdarkelf": {
+    "channel": 2.66667
+  },
+  "castlong_fdwarf": {
+    "channel": 2.66667
+  },
+  "castlong_felf": {
+    "channel": 2.66667
+  },
+  "castlong_ffighter": {
+    "channel": 2.66667,
+    "shot": 3.54
+  },
+  "castlong_fmagic": {
+    "channel": 2.66667
+  },
+  "castlong_forc": {
+    "channel": 2.66667
+  },
+  "castlong_fshaman": {
+    "channel": 2.66667
+  },
+  "castlong_mdarkelf": {
+    "channel": 2.66667
+  },
+  "castlong_mdwarf": {
+    "channel": 2.66667
+  },
+  "castlong_melf": {
+    "channel": 2.66667
+  },
+  "castlong_mfighter": {
+    "channel": 2.66667
+  },
+  "castlong_mmagic": {
+    "channel": 2.66667
+  },
+  "castlong_morc": {
+    "channel": 2.66667
+  },
+  "castlong_mshaman": {
+    "channel": 2.66667
+  },
+  "castmid_ffighter": {
+    "shot": 1.53333
+  },
+  "castshort_ffighter": {
+    "shot": 0.77667
+  },
+  "magicnotarget_fdarkelf": {
+    "shot": 0.71333
+  },
+  "magicnotarget_fdwarf": {
+    "shot": 0.57333
+  },
+  "magicnotarget_felf": {
+    "shot": 0.5
+  },
+  "magicnotarget_ffighter": {
+    "shot": 0.29333
+  },
+  "magicnotarget_fmagic": {
+    "shot": 0.5
+  },
+  "magicnotarget_forc": {
+    "shot": 0.5
+  },
+  "magicnotarget_fshaman": {
+    "shot": 0.5
+  },
+  "magicnotarget_mdarkelf": {
+    "shot": 0.5
+  },
+  "magicnotarget_mdwarf": {
+    "shot": 0.5
+  },
+  "magicnotarget_melf": {
+    "shot": 0.5
+  },
+  "magicnotarget_mfighter": {
+    "shot": 0.42333
+  },
+  "magicnotarget_mmagic": {
+    "shot": 0.5
+  },
+  "magicnotarget_morc": {
+    "shot": 0.77333
+  },
+  "magicnotarget_mshaman": {
+    "shot": 0.5
+  },
+  "magicshot_fdarkelf": {
+    "shot": 0.5
+  },
+  "magicshot_fdwarf": {
+    "shot": 0.5
+  },
+  "magicshot_felf": {
+    "shot": 0.5
+  },
+  "magicshot_ffighter": {
+    "shot": 0.5
+  },
+  "magicshot_fmagic": {
+    "shot": 0.49
+  },
+  "magicshot_forc": {
+    "shot": 0.5
+  },
+  "magicshot_fshaman": {
+    "shot": 0.5
+  },
+  "magicshot_mdarkelf": {
+    "shot": 0.5
+  },
+  "magicshot_mdwarf": {
+    "shot": 0.5
+  },
+  "magicshot_melf": {
+    "shot": 0.5
+  },
+  "magicshot_mfighter": {
+    "shot": 0.5
+  },
+  "magicshot_mmagic": {
+    "shot": 0.5
+  },
+  "magicshot_morc": {
+    "shot": 0.48
+  },
+  "magicshot_mshaman": {
+    "shot": 0.68667
+  },
+  "magicthrow_fdarkelf": {
+    "shot": 0.5
+  },
+  "magicthrow_fdwarf": {
+    "shot": 0.5
+  },
+  "magicthrow_felf": {
+    "shot": 0.5
+  },
+  "magicthrow_ffighter": {
+    "shot": 0.51
+  },
+  "magicthrow_fmagic": {
+    "shot": 0.5
+  },
+  "magicthrow_forc": {
+    "shot": 0.32333
+  },
+  "magicthrow_fshaman": {
+    "shot": 0.5
+  },
+  "magicthrow_mdarkelf": {
+    "shot": 0.5
+  },
+  "magicthrow_mdwarf": {
+    "shot": 0.5
+  },
+  "magicthrow_melf": {
+    "shot": 0.5
+  },
+  "magicthrow_mfighter": {
+    "shot": 0.5
+  },
+  "magicthrow_mmagic": {
+    "shot": 0.5
+  },
+  "magicthrow_morc": {
+    "shot": 0.53
+  },
+  "magicthrow_mshaman": {
+    "shot": 0.59
+  }
+}

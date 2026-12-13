@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/skills.xsd">
+	<!-- No-Grade Custom Armor Set Skills (50101 - 50109) -->
+	<skill id="50101" levels="1" name="Piece Bone Set">
+		<!-- Increases P. Def. and Max HP. CON+1 -->
+		<icon>icon.armor_t06_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3500</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pDef">1.04</mul>
+				<add stat="maxHp">65</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50102" levels="1" name="Bronze Set">
+		<!-- Increases P. Def., Max HP, and P. Atk. STR+1 -->
+		<icon>icon.armor_t43_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3506</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pDef">1.05</mul>
+				<add stat="maxHp">95</add>
+				<mul stat="pAtk">1.03</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50103" levels="1" name="Leather Set">
+		<!-- Increases Evasion, Speed, and P. Atk. -->
+		<icon>icon.armor_t47_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3508</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="rEvas">2</add>
+				<add stat="runSpd">4</add>
+				<mul stat="pAtk">1.02</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50104" levels="1" name="Bone Set">
+		<!-- Increases P. Atk., Atk. Spd., and Max HP. -->
+		<icon>icon.armor_t06_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3500</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pAtk">1.04</mul>
+				<mul stat="pAtkSpd">1.03</mul>
+				<add stat="maxHp">50</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50105" levels="1" name="Hard Leather Set">
+		<!-- Increases P. Atk., Atk. Spd., and Evasion. DEX+1 -->
+		<icon>icon.armor_t47_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3508</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pAtk">1.05</mul>
+				<mul stat="pAtkSpd">1.04</mul>
+				<add stat="rEvas">2</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50106" levels="1" name="Cotton Tunic Set">
+		<!-- Increases M. Atk., Max MP, and MP Regeneration. -->
+		<icon>icon.armor_t55_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3501</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mAtk">1.05</mul>
+				<add stat="maxMp">50</add>
+				<mul stat="regMp">1.05</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50107" levels="1" name="Leather Tunic Set">
+		<!-- Increases M. Atk., Casting Spd., and Max MP. -->
+		<icon>icon.armor_t55_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3501</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mAtk">1.07</mul>
+				<mul stat="mAtkSpd">1.07</mul>
+				<add stat="maxMp">75</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50108" levels="1" name="Magic Tunic Set">
+		<!-- Increases M. Atk., Casting Spd., and Max MP. INT+1 -->
+		<icon>icon.armor_t41_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3504</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mAtk">1.10</mul>
+				<mul stat="mAtkSpd">1.10</mul>
+				<add stat="maxMp">110</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50109" levels="1" name="Robe of Magic Set">
+		<!-- Increases M. Atk., Casting Spd., and MP Regeneration. WIT+1 -->
+		<icon>icon.armor_t55_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3501</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mAtk">1.08</mul>
+				<mul stat="mAtkSpd">1.12</mul>
+				<mul stat="regMp">1.08</mul>
+			</effect>
+		</effects>
+	</skill>
+
+	<!-- D-Grade Custom Armor Set Skills (50110 - 50123) -->
+	<skill id="50110" levels="1" name="Ring Mail Set">
+		<!-- Increases P. Def. and Max HP. -->
+		<icon>icon.armor_t43_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3506</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pDef">1.05</mul>
+				<add stat="maxHp">110</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50111" levels="1" name="Scale Mail Set">
+		<!-- Increases P. Def., Max HP, and P. Atk. -->
+		<icon>icon.armor_t43_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3506</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pDef">1.05</mul>
+				<add stat="maxHp">130</add>
+				<mul stat="pAtk">1.03</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50112" levels="1" name="Compound Scale Set">
+		<!-- Increases P. Def., Max HP, and Atk. Spd. -->
+		<icon>icon.armor_t43_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3506</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pDef">1.055</mul>
+				<add stat="maxHp">145</add>
+				<mul stat="pAtkSpd">1.03</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50113" levels="1" name="Dwarven Scale Set">
+		<!-- Increases P. Def., Max HP, and Weight Limit. -->
+		<icon>icon.armor_t43_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3506</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pDef">1.06</mul>
+				<add stat="maxHp">160</add>
+				<add stat="weightPenalty">5000</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50114" levels="1" name="Blast Plate Set">
+		<!-- Increases P. Def., P. Atk., and Max HP. -->
+		<icon>icon.armor_t43_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3506</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pDef">1.05</mul>
+				<mul stat="pAtk">1.05</mul>
+				<add stat="maxHp">150</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50115" levels="1" name="Half Plate Set">
+		<!-- Increases P. Def., Max HP, and P. Atk. CON+1 -->
+		<icon>icon.armor_t43_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3506</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pDef">1.06</mul>
+				<add stat="maxHp">210</add>
+				<mul stat="pAtk">1.04</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50116" levels="1" name="Puma Skin Set">
+		<!-- Increases Speed, Evasion, and Atk. Spd. -->
+		<icon>icon.armor_t13_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3503</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="runSpd">5</add>
+				<add stat="rEvas">2</add>
+				<mul stat="pAtkSpd">1.03</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50117" levels="1" name="Lion Skin Set">
+		<!-- Increases P. Atk., Atk. Spd., and Evasion. -->
+		<icon>icon.armor_t42_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3505</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pAtk">1.04</mul>
+				<mul stat="pAtkSpd">1.04</mul>
+				<add stat="rEvas">2</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50118" levels="1" name="Mithril Banded Set">
+		<!-- Increases P. Def., P. Atk., and Max MP. -->
+		<icon>icon.armor_t13_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3503</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pDef">1.05</mul>
+				<mul stat="pAtk">1.04</mul>
+				<add stat="maxMp">90</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50119" levels="1" name="Salamander Skin Set">
+		<!-- Increases P. Atk., Atk. Spd., and Evasion. DEX+1 -->
+		<icon>icon.armor_t42_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3505</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pAtk">1.05</mul>
+				<mul stat="pAtkSpd">1.05</mul>
+				<add stat="rEvas">3</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50120" levels="1" name="Cursed Tunic Set">
+		<!-- Increases M. Atk., Casting Spd., and Max MP. -->
+		<icon>icon.armor_t41_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3504</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mAtk">1.08</mul>
+				<mul stat="mAtkSpd">1.08</mul>
+				<add stat="maxMp">100</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50121" levels="1" name="Elven Tunic Set">
+		<!-- Increases Casting Spd., Speed, and MP Regeneration. -->
+		<icon>icon.armor_elven_tunic_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3507</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mAtkSpd">1.12</mul>
+				<add stat="runSpd">5</add>
+				<mul stat="regMp">1.06</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50122" levels="1" name="Mystic's Tunic Set">
+		<!-- Increases M. Atk., Max MP, and MP Regeneration. -->
+		<icon>icon.armor_t41_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3504</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mAtk">1.09</mul>
+				<add stat="maxMp">120</add>
+				<mul stat="regMp">1.08</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50123" levels="1" name="Sage's Rag Set">
+		<!-- Increases M. Atk., Casting Spd., and Max MP. WIT+1 -->
+		<icon>icon.armor_elven_tunic_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3507</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mAtk">1.10</mul>
+				<mul stat="mAtkSpd">1.12</mul>
+				<add stat="maxMp">150</add>
+			</effect>
+		</effects>
+	</skill>
+
+	<!-- C-Grade Custom Armor Set Skills (50124 - 50126) -->
+	<skill id="50124" levels="1" name="Dwarven Chain Mail Set">
+		<!-- Increases P. Def., Max HP, and Weight Limit. CON+1 -->
+		<icon>icon.armor_t48_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3509</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pDef">1.06</mul>
+				<add stat="maxHp">240</add>
+				<add stat="weightPenalty">7500</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50125" levels="1" name="Rind Leather Set">
+		<!-- Increases P. Atk., Atk. Spd., and Evasion. DEX+1 -->
+		<icon>icon.armor_t54_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3514</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pAtk">1.05</mul>
+				<mul stat="pAtkSpd">1.05</mul>
+				<add stat="rEvas">3</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50126" levels="1" name="Robe of Seal Set">
+		<!-- Increases M. Atk., Casting Spd., and MP Regeneration. WIT+1 -->
+		<icon>icon.armor_t53_u_i00</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3510</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mAtk">1.10</mul>
+				<mul stat="mAtkSpd">1.12</mul>
+				<mul stat="regMp">1.08</mul>
+			</effect>
+		</effects>
+	</skill>
+
+	<!-- Custom Shield Skill for NG Heavy Sets (50151) -->
+	<skill id="50151" levels="1" name="Equipped with Shield">
+		<!-- Increases Shield Defense. -->
+		<icon>icon.skill0091</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>3543</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="sDef">1.08</mul>
+			</effect>
+		</effects>
+	</skill>
+
+	<!-- Custom Flat Level Bonus HP/MP (+100 HP / +100 MP per level, flat after CON/MEN and % buffs) -->
+	<skill id="50199" levels="80" name="Level Vitality Bonus">
+		<!-- Grants +100 flat Max HP and +100 flat Max MP per character level. -->
+		<table name="#bonus">100 200 300 400 500 600 700 800 900 1000 1100 1200 1300 1400 1500 1600 1700 1800 1900 2000 2100 2200 2300 2400 2500 2600 2700 2800 2900 3000 3100 3200 3300 3400 3500 3600 3700 3800 3900 4000 4100 4200 4300 4400 4500 4600 4700 4800 4900 5000 5100 5200 5300 5400 5500 5600 5700 5800 5900 6000 6100 6200 6300 6400 6500 6600 6700 6800 6900 7000 7100 7200 7300 7400 7500 7600 7700 7800 7900 8000</table>
+		<icon>icon.skill0211</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>211</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="maxHp">#bonus</add>
+				<add stat="maxMp">#bonus</add>
+			</effect>
+		</effects>
+	</skill>
+</list>

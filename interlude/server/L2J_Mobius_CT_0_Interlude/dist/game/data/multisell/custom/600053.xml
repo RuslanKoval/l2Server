@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- B-Grade Weapons -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/multisell.xsd">
+	<npcs>
+		<npc>-1</npc> <!-- CB -->
+	</npcs>
+	<!-- SWORD - Ghoulbane (pAtk:140 mAtk:122) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="146" /> <!-- Ghoulbane -->
+	</item>
+	<!-- SWORD - Sword of Valhalla (pAtk:140 mAtk:122) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="148" /> <!-- Sword of Valhalla -->
+	</item>
+	<!-- SWORD - Wizard's Tear (pAtk:155 mAtk:132) -->
+	<item>
+		<ingredient count="13118820" id="57" /> <!-- Adena -->
+		<production count="1" id="7889" /> <!-- Wizard's Tear -->
+	</item>
+	<!-- SWORD - Blade of Serenity (pAtk:175 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="136" /> <!-- Blade of Serenity -->
+	</item>
+	<!-- SWORD - Mist Sword (pAtk:175 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="137" /> <!-- Mist Sword -->
+	</item>
+	<!-- SWORD - Sword of Desert (pAtk:175 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="138" /> <!-- Sword of Desert -->
+	</item>
+	<!-- SWORD - Dusk Sword (pAtk:175 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="139" /> <!-- Dusk Sword -->
+	</item>
+	<!-- SWORD - Eminence Sword (pAtk:175 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="140" /> <!-- Eminence Sword -->
+	</item>
+	<!-- SWORD - Hazard Sword (pAtk:175 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="141" /> <!-- Hazard Sword -->
+	</item>
+	<!-- SWORD - Keshanberk (pAtk:175 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="142" /> <!-- Keshanberk -->
+	</item>
+	<!-- SWORD - Sword of Damascus (pAtk:194 mAtk:99) -->
+	<item>
+		<ingredient count="13100000" id="57" /> <!-- Adena -->
+		<production count="1" id="79" /> <!-- Sword of Damascus -->
+	</item>
+	<!-- SWORD - Great Sword (pAtk:213 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="78" /> <!-- Great Sword -->
+	</item>
+	<!-- SWORD - Guardian Sword (pAtk:236 mAtk:99) -->
+	<item>
+		<ingredient count="13118820" id="57" /> <!-- Adena -->
+		<production count="1" id="7883" /> <!-- Guardian Sword -->
+	</item>
+	<!-- BLUNT - Spell Breaker (pAtk:140 mAtk:122) -->
+	<item>
+		<ingredient count="8684650" id="57" /> <!-- Adena -->
+		<production count="1" id="7892" /> <!-- Spell Breaker -->
+	</item>
+	<!-- BLUNT - Kaim Vanul's Bones (pAtk:155 mAtk:132) -->
+	<item>
+		<ingredient count="13118820" id="57" /> <!-- Adena -->
+		<production count="1" id="7893" /> <!-- Kaim Vanul's Bones -->
+	</item>
+	<!-- BLUNT - Staff of Phantom (pAtk:170 mAtk:122) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="207" /> <!-- Staff of Phantom -->
+	</item>
+	<!-- BLUNT - Staff of Seal (pAtk:170 mAtk:122) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="208" /> <!-- Staff of Seal -->
+	</item>
+	<!-- BLUNT - Sprite's Staff (pAtk:170 mAtk:134) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="92" /> <!-- Sprite's Staff -->
+	</item>
+	<!-- BLUNT - Heavy War Axe (pAtk:175 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="91" /> <!-- Heavy War Axe -->
+	</item>
+	<!-- BLUNT - Divine Staff (pAtk:189 mAtk:132) -->
+	<item>
+		<ingredient count="13100000" id="57" /> <!-- Adena -->
+		<production count="1" id="209" /> <!-- Divine Staff -->
+	</item>
+	<!-- BLUNT - Staff of Nobility (pAtk:189 mAtk:132) -->
+	<item>
+		<ingredient count="13100000" id="57" /> <!-- Adena -->
+		<production count="1" id="211" /> <!-- Staff of Nobility -->
+	</item>
+	<!-- BLUNT - Staff of Evil Spirits (pAtk:189 mAtk:145) -->
+	<item>
+		<ingredient count="13100000" id="57" /> <!-- Adena -->
+		<production count="1" id="210" /> <!-- Staff of Evil Spirits -->
+	</item>
+	<!-- BLUNT - Deadman's Glory (pAtk:194 mAtk:99) -->
+	<item>
+		<ingredient count="13100000" id="57" /> <!-- Adena -->
+		<production count="1" id="171" /> <!-- Deadman's Glory -->
+	</item>
+	<!-- BLUNT - Art of Battle Axe (pAtk:194 mAtk:99) -->
+	<item>
+		<ingredient count="13100000" id="57" /> <!-- Adena -->
+		<production count="1" id="175" /> <!-- Art of Battle Axe -->
+	</item>
+	<!-- BLUNT - Ice Storm Hammer (pAtk:213 mAtk:91) -->
+	<item>
+		<ingredient count="8684650" id="57" /> <!-- Adena -->
+		<production count="1" id="7900" /> <!-- Ice Storm Hammer -->
+	</item>
+	<!-- BLUNT - Star Buster (pAtk:236 mAtk:99) -->
+	<item>
+		<ingredient count="13118820" id="57" /> <!-- Adena -->
+		<production count="1" id="7901" /> <!-- Star Buster -->
+	</item>
+	<!-- DAGGER - Hell Knife (pAtk:122 mAtk:122) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="243" /> <!-- Hell Knife -->
+	</item>
+	<!-- DAGGER - Kris (pAtk:153 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="229" /> <!-- Kris -->
+	</item>
+	<!-- DAGGER - Demon's Dagger (pAtk:170 mAtk:99) -->
+	<item>
+		<ingredient count="13100000" id="57" /> <!-- Adena -->
+		<production count="1" id="234" /> <!-- Demon's Dagger -->
+	</item>
+	<!-- BOW - Dark Elven Long Bow (pAtk:397 mAtk:100) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="284" /> <!-- Dark Elven Long Bow -->
+	</item>
+	<!-- BOW - Bow of Peril (pAtk:400 mAtk:99) -->
+	<item>
+		<ingredient count="13100000" id="57" /> <!-- Adena -->
+		<production count="1" id="287" /> <!-- Bow of Peril -->
+	</item>
+	<!-- DUALFIST - Pata (pAtk:204 mAtk:89) -->
+	<item>
+		<ingredient count="7830000" id="57" /> <!-- Adena -->
+		<production count="1" id="264" /> <!-- Pata -->
+	</item>
+	<!-- DUALFIST - Arthro Nail (pAtk:213 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="267" /> <!-- Arthro Nail -->
+	</item>
+	<!-- DUALFIST - Bellion Cestus (pAtk:236 mAtk:99) -->
+	<item>
+		<ingredient count="13100000" id="57" /> <!-- Adena -->
+		<production count="1" id="268" /> <!-- Bellion Cestus -->
+	</item>
+	<!-- POLE - Great Axe (pAtk:175 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="300" /> <!-- Great Axe -->
+	</item>
+	<!-- POLE - Lance (pAtk:194 mAtk:99) -->
+	<item>
+		<ingredient count="13100000" id="57" /> <!-- Adena -->
+		<production count="1" id="97" /> <!-- Lance -->
+	</item>
+	<!-- DUAL - Stormbringer*Samurai Long sword (pAtk:213 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="2571" /> <!-- Stormbringer*Samurai Long sword -->
+	</item>
+	<!-- DUAL - Caliburs*Caliburs (pAtk:213 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="2606" /> <!-- Caliburs*Caliburs -->
+	</item>
+	<!-- DUAL - Sword of Limit*Sword of Limit (pAtk:213 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="2612" /> <!-- Sword of Limit*Sword of Limit -->
+	</item>
+	<!-- DUAL - Sword of Delusion*Sword of Delusion (pAtk:213 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="2617" /> <!-- Sword of Delusion*Sword of Delusion -->
+	</item>
+	<!-- DUAL - Sword of Nightmare*Sword of Nightmare (pAtk:213 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="2621" /> <!-- Sword of Nightmare*Sword of Nightmare -->
+	</item>
+	<!-- DUAL - Tsurugi*Tsurugi (pAtk:213 mAtk:91) -->
+	<item>
+		<ingredient count="8680000" id="57" /> <!-- Adena -->
+		<production count="1" id="2624" /> <!-- Tsurugi*Tsurugi -->
+	</item>
+	<!-- DUAL - Shamshir*Samurai Long Sword (pAtk:220 mAtk:94) -->
+	<item>
+		<ingredient count="9550000" id="57" /> <!-- Adena -->
+		<production count="1" id="2581" /> <!-- Shamshir*Samurai Long Sword -->
+	</item>
+	<!-- DUAL - Katana*Samurai Long Sword (pAtk:220 mAtk:94) -->
+	<item>
+		<ingredient count="9550000" id="57" /> <!-- Adena -->
+		<production count="1" id="2590" /> <!-- Katana*Samurai Long Sword -->
+	</item>
+	<!-- DUAL - Spirit Sword*Samurai Long Sword (pAtk:220 mAtk:94) -->
+	<item>
+		<ingredient count="9550000" id="57" /> <!-- Adena -->
+		<production count="1" id="2598" /> <!-- Spirit Sword*Samurai Long Sword -->
+	</item>
+	<!-- DUAL - Raid Sword*Samurai Long Sword (pAtk:220 mAtk:94) -->
+	<item>
+		<ingredient count="9550000" id="57" /> <!-- Adena -->
+		<production count="1" id="2605" /> <!-- Raid Sword*Samurai Long Sword -->
+	</item>
+	<!-- DUAL - Caliburs*Samurai Long Sword (pAtk:228 mAtk:97) -->
+	<item>
+		<ingredient count="11300000" id="57" /> <!-- Adena -->
+		<production count="1" id="2611" /> <!-- Caliburs*Samurai Long Sword -->
+	</item>
+	<!-- DUAL - Sword of Limit*Samurai Long Sword (pAtk:228 mAtk:97) -->
+	<item>
+		<ingredient count="11300000" id="57" /> <!-- Adena -->
+		<production count="1" id="2616" /> <!-- Sword of Limit*Samurai Long Sword -->
+	</item>
+	<!-- DUAL - Sword of Delusion*Samurai Long Sword (pAtk:228 mAtk:97) -->
+	<item>
+		<ingredient count="11300000" id="57" /> <!-- Adena -->
+		<production count="1" id="2620" /> <!-- Sword of Delusion*Samurai Long Sword -->
+	</item>
+	<!-- DUAL - Sword of Nightmare*Samurai Long Sword (pAtk:228 mAtk:97) -->
+	<item>
+		<ingredient count="11300000" id="57" /> <!-- Adena -->
+		<production count="1" id="2623" /> <!-- Sword of Nightmare*Samurai Long Sword -->
+	</item>
+	<!-- DUAL - Tsurugi*Samurai Long Sword (pAtk:228 mAtk:97) -->
+	<item>
+		<ingredient count="11300000" id="57" /> <!-- Adena -->
+		<production count="1" id="2625" /> <!-- Tsurugi*Samurai Long Sword -->
+	</item>
+	<!-- DUAL - Samurai Long Sword*Samurai Long Sword (pAtk:236 mAtk:99) -->
+	<item>
+		<ingredient count="13100000" id="57" /> <!-- Adena -->
+		<production count="1" id="2626" /> <!-- Samurai Long Sword*Samurai Long Sword -->
+	</item>
+</list>

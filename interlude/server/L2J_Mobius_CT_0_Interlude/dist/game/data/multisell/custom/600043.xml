@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- B-Grade All Armor Sets -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/multisell.xsd">
+	<npcs>
+		<npc>-1</npc> <!-- CB -->
+	</npcs>
+	<!-- HEAVY - Zubei's Breastplate (Set #25) -->
+	<item>
+		<ingredient count="5196000" id="57" /> <!-- Adena -->
+		<production count="1" id="357" /> <!-- Zubei's Breastplate -->
+		<production count="1" id="383" /> <!-- Zubei's Gaiters -->
+		<production count="1" id="503" /> <!-- Zubei's Helmet -->
+		<production count="1" id="5710" /> <!-- Zubei's Gauntlets - Heavy Armor -->
+		<production count="1" id="5726" /> <!-- Zubei's Boots - Heavy Armor -->
+	</item>
+	<!-- HEAVY - Avadon Breastplate (Set #26) -->
+	<item>
+		<ingredient count="5741000" id="57" /> <!-- Adena -->
+		<production count="1" id="2376" /> <!-- Avadon Breastplate -->
+		<production count="1" id="2379" /> <!-- Avadon Gaiters -->
+		<production count="1" id="2415" /> <!-- Avadon Circlet -->
+		<production count="1" id="5714" /> <!-- Avadon Gloves - Heavy Armor -->
+		<production count="1" id="5730" /> <!-- Avadon Boots - Heavy Armor -->
+		<production count="1" id="673" /> <!-- Avadon Shield -->
+	</item>
+	<!-- HEAVY - Blue Wolf Breastplate (Set #32) -->
+	<item>
+		<ingredient count="8048000" id="57" /> <!-- Adena -->
+		<production count="1" id="358" /> <!-- Blue Wolf Breastplate -->
+		<production count="1" id="2380" /> <!-- Blue Wolf Gaiters -->
+		<production count="1" id="2416" /> <!-- Blue Wolf Helmet -->
+		<production count="1" id="5718" /> <!-- Blue Wolf Gloves - Heavy Armor -->
+		<production count="1" id="5734" /> <!-- Blue Wolf Boots - Heavy Armor -->
+	</item>
+	<!-- HEAVY - Doom Plate Armor (Set #33) -->
+	<item>
+		<ingredient count="8373000" id="57" /> <!-- Adena -->
+		<production count="1" id="2381" /> <!-- Doom Plate Armor -->
+		<production count="1" id="2417" /> <!-- Doom Helmet -->
+		<production count="1" id="5722" /> <!-- Doom Gloves - Heavy Armor -->
+		<production count="1" id="5738" /> <!-- Doom Boots - Heavy Armor -->
+		<production count="1" id="110" /> <!-- Doom Shield -->
+	</item>
+	<!-- LIGHT - Zubei's Leather Shirt (Set #27) -->
+	<item>
+		<ingredient count="4349000" id="57" /> <!-- Adena -->
+		<production count="1" id="2384" /> <!-- Zubei's Leather Shirt -->
+		<production count="1" id="2388" /> <!-- Zubei's Leather Gaiters -->
+		<production count="1" id="503" /> <!-- Zubei's Helmet -->
+		<production count="1" id="5711" /> <!-- Zubei's Gauntlets - Light Armor -->
+		<production count="1" id="5727" /> <!-- Zubei's Boots - Light Armor -->
+	</item>
+	<!-- LIGHT - Avadon Leather Armor (Set #28) -->
+	<item>
+		<ingredient count="4096000" id="57" /> <!-- Adena -->
+		<production count="1" id="2390" /> <!-- Avadon Leather Armor -->
+		<production count="1" id="2415" /> <!-- Avadon Circlet -->
+		<production count="1" id="5715" /> <!-- Avadon Gloves - Light Armor -->
+		<production count="1" id="5731" /> <!-- Avadon Boots - Light Armor -->
+	</item>
+	<!-- LIGHT - Blue Wolf Leather Armor (Set #34) -->
+	<item>
+		<ingredient count="6348000" id="57" /> <!-- Adena -->
+		<production count="1" id="2391" /> <!-- Blue Wolf Leather Armor -->
+		<production count="1" id="2416" /> <!-- Blue Wolf Helmet -->
+		<production count="1" id="5719" /> <!-- Blue Wolf Gloves - Light Armor -->
+		<production count="1" id="5735" /> <!-- Blue Wolf Boots - Light Armor -->
+	</item>
+	<!-- LIGHT - Leather Armor of Doom (Set #35) -->
+	<item>
+		<ingredient count="6348000" id="57" /> <!-- Adena -->
+		<production count="1" id="2392" /> <!-- Leather Armor of Doom -->
+		<production count="1" id="2417" /> <!-- Doom Helmet -->
+		<production count="1" id="5723" /> <!-- Doom Gloves - Light Armor -->
+		<production count="1" id="5739" /> <!-- Doom Boots - Light Armor -->
+	</item>
+	<!-- MAGIC - Tunic of Zubei (Set #29) -->
+	<item>
+		<ingredient count="4349000" id="57" /> <!-- Adena -->
+		<production count="1" id="2397" /> <!-- Tunic of Zubei -->
+		<production count="1" id="2402" /> <!-- Stockings of Zubei -->
+		<production count="1" id="503" /> <!-- Zubei's Helmet -->
+		<production count="1" id="5712" /> <!-- Zubei's Gauntlets - Robe -->
+		<production count="1" id="5728" /> <!-- Zubei's Boots - Robe -->
+	</item>
+	<!-- MAGIC - Blue Wolf Tunic (Set #36) -->
+	<item>
+		<ingredient count="6738000" id="57" /> <!-- Adena -->
+		<production count="1" id="2398" /> <!-- Blue Wolf Tunic -->
+		<production count="1" id="2403" /> <!-- Blue Wolf Stockings -->
+		<production count="1" id="2416" /> <!-- Blue Wolf Helmet -->
+		<production count="1" id="5720" /> <!-- Blue Wolf Gloves - Robe -->
+		<production count="1" id="5736" /> <!-- Blue Wolf Boots - Robe -->
+	</item>
+	<!-- MAGIC - Tunic of Doom (Set #37) -->
+	<item>
+		<ingredient count="6738000" id="57" /> <!-- Adena -->
+		<production count="1" id="2399" /> <!-- Tunic of Doom -->
+		<production count="1" id="2404" /> <!-- Stockings of Doom -->
+		<production count="1" id="2417" /> <!-- Doom Helmet -->
+		<production count="1" id="5724" /> <!-- Doom Gloves - Robe -->
+		<production count="1" id="5740" /> <!-- Doom Boots - Robe -->
+	</item>
+	<!-- MAGIC - Avadon Robe (Set #30) -->
+	<item>
+		<ingredient count="4096000" id="57" /> <!-- Adena -->
+		<production count="1" id="2406" /> <!-- Avadon Robe -->
+		<production count="1" id="2415" /> <!-- Avadon Circlet -->
+		<production count="1" id="5716" /> <!-- Avadon Gloves - Robe -->
+		<production count="1" id="5732" /> <!-- Avadon Boots - Robe -->
+	</item>
+</list>

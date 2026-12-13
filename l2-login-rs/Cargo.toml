@@ -1,0 +1,15 @@
+[package]
+name = "l2-login-rs"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+blowfish = "0.9"
+cipher = "0.4"
+rsa = "0.9"
+rand = "0.8"
+sha1 = "0.10"
+base64 = "0.22"
+sqlx = { version = "0.8", features = ["mysql", "runtime-tokio", "tls-rustls"] }
+byteorder = "1.5"

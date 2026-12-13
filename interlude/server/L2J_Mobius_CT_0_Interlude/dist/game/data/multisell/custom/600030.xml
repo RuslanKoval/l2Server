@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/multisell.xsd">
+	<npcs>
+		<npc>-1</npc> <!-- CB -->
+	</npcs>
+	<item>
+		<ingredient count="2000" id="57" />
+		<production count="1" id="728" /> <!-- Mana Potion -->
+	</item>
+	<item>
+		<ingredient count="5000" id="57" />
+		<production count="1" id="1539" /> <!-- Greater Healing Potion -->
+	</item>
+	<item>
+		<ingredient count="5000" id="57" />
+		<production count="1" id="5592" /> <!-- Greater CP Potion -->
+	</item>
+	<item>
+		<ingredient count="10000" id="57" />
+		<production count="1000" id="1463" /> <!-- Soulshot: D-grade -->
+	</item>
+	<item>
+		<ingredient count="20000" id="57" />
+		<production count="1000" id="1464" /> <!-- Soulshot: C-grade -->
+	</item>
+	<item>
+		<ingredient count="50000" id="57" />
+		<production count="1000" id="1465" /> <!-- Soulshot: B-grade -->
+	</item>
+	<item>
+		<ingredient count="100000" id="57" />
+		<production count="1000" id="1466" /> <!-- Soulshot: A-grade -->
+	</item>
+	<item>
+		<ingredient count="150000" id="57" />
+		<production count="1000" id="1467" /> <!-- Soulshot: S-grade -->
+	</item>
+	<item>
+		<ingredient count="15000" id="57" />
+		<production count="1000" id="3948" /> <!-- Blessed Spiritshot: D-Grade -->
+	</item>
+	<item>
+		<ingredient count="30000" id="57" />
+		<production count="1000" id="3949" /> <!-- Blessed Spiritshot: C-Grade -->
+	</item>
+	<item>
+		<ingredient count="60000" id="57" />
+		<production count="1000" id="3950" /> <!-- Blessed Spiritshot: B-Grade -->
+	</item>
+	<item>
+		<ingredient count="120000" id="57" />
+		<production count="1000" id="3951" /> <!-- Blessed Spiritshot: A-Grade -->
+	</item>
+	<item>
+		<ingredient count="200000" id="57" />
+		<production count="1000" id="3952" /> <!-- Blessed Spiritshot: S Grade -->
+	</item>
+	<item>
+		<ingredient count="5000" id="57" />
+		<production count="1000" id="1341" /> <!-- Bone Arrow -->
+	</item>
+	<item>
+		<ingredient count="10000" id="57" />
+		<production count="1000" id="1342" /> <!-- Fine Steel Arrow -->
+	</item>
+	<item>
+		<ingredient count="20000" id="57" />
+		<production count="1000" id="1343" /> <!-- Silver Arrow -->
+	</item>
+	<item>
+		<ingredient count="30000" id="57" />
+		<production count="1000" id="1344" /> <!-- Mithril Arrow -->
+	</item>
+	<item>
+		<ingredient count="50000" id="57" />
+		<production count="1000" id="1345" /> <!-- Shining Arrow -->
+	</item>
+	<item>
+		<ingredient count="1000" id="57" />
+		<production count="1" id="736" /> <!-- Scroll of Escape -->
+	</item>
+	<item>
+		<ingredient count="200000" id="57" />
+		<production count="1" id="1538" /> <!-- Blessed Scroll of Escape -->
+	</item>
+	<item>
+		<ingredient count="500000" id="57" />
+		<production count="1" id="3936" /> <!-- Blessed Scroll of Resurrection -->
+	</item>
+	<item>
+		<ingredient count="5000" id="57" />
+		<production count="10" id="3031" /> <!-- Spirit Ore -->
+	</item>
+	<item>
+		<ingredient count="5000" id="57" />
+		<production count="10" id="1785" /> <!-- Soul Ore -->
+	</item>
+	<item>
+		<ingredient count="5000" id="57" />
+		<production count="10" id="5589" /> <!-- Energy Stone -->
+	</item>
+</list>

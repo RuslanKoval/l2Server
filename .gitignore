@@ -1,0 +1,17 @@
+.DS_Store
+.idea/
+.codex/
+__pycache__/
+*.pyc
+node_modules/
+target/
+target-*/
+backups/
+*.bak
+*.log
+.env
+.env.*
+!.env.example
+hexid.txt
+geodata-src/
+tools/char-viewer-pilot/town_glb/

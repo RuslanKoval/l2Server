@@ -1,0 +1,24 @@
+<html><body>
+<table width=600 border=0 cellspacing=0 cellpadding=0>
+	<tr><td fixwidth=120 valign=top>%navigation%</td><td fixwidth=8><img src="L2UI.SquareBlank" width=8 height=1></td><td fixwidth=472 valign=top>
+		<table width=468 border=0 cellspacing=0 cellpadding=2 bgcolor="171A21">
+			<tr><td fixwidth=464 align=center><img src="L2UI.SquareBlank" width=1 height=4></td></tr>
+			<tr><td fixwidth=464 align=center><font color="E2C285">DROP &amp; SPOIL SEARCH</font></td></tr>
+			<tr><td fixwidth=464 align=center><font color="8E95A5">Search item -> Pick icon -> Click NPC name to mark on Radar</font></td></tr>
+			<tr><td fixwidth=464 align=center><img src="L2UI.SquareGray" width=464 height=1></td></tr>
+		</table>
+		<img src="L2UI.SquareBlank" width=1 height=6>
+		<table width=468 border=0 cellspacing=0 cellpadding=4 bgcolor="1D212B">
+			<tr>
+				<td fixwidth=80><font color="B89B67">Item Name:</font></td>
+				<td fixwidth=280><edit width=264 var="itemname"></td>
+				<td fixwidth=100 align=right><button value="Search" action="bypass _bbs_search_item $itemname" width=88 height=24 back="L2UI_CH3.Btn1_normalOn" fore="L2UI_CH3.Btn1_normal"></td>
+			</tr>
+		</table>
+		<img src="L2UI.SquareBlank" width=1 height=6>
+		<table width=468 border=0 cellspacing=0 cellpadding=1 bgcolor="1F242E">%header%</table>
+		%searchResult%
+		<table width=468 border=0 cellspacing=0 cellpadding=2 bgcolor="12151B">%pages%</table>
+	</td></tr>
+</table>
+</body></html>

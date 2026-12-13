@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/multisell.xsd">
+	<npcs>
+		<npc>-1</npc> <!-- CB -->
+	</npcs>
+	<item>
+		<ingredient count="10" id="57" />
+		<production count="1" id="8973" /> <!-- Shadow Item: Falchion -->
+	</item>
+	<item>
+		<ingredient count="10" id="57" />
+		<production count="1" id="8978" /> <!-- Shadow Item: Sword Breaker -->
+	</item>
+	<item>
+		<ingredient count="10" id="57" />
+		<production count="1" id="8974" /> <!-- Shadow Item: Iron Hammer -->
+	</item>
+	<item>
+		<ingredient count="10" id="57" />
+		<production count="1" id="8976" /> <!-- Shadow Item: Flanged Mace -->
+	</item>
+	<item>
+		<ingredient count="10" id="57" />
+		<production count="1" id="8979" /> <!-- Shadow Item: Viper Fang -->
+	</item>
+	<item>
+		<ingredient count="10" id="57" />
+		<production count="1" id="8972" /> <!-- Shadow Item: Great Spear -->
+	</item>
+	<item>
+		<ingredient count="10" id="57" />
+		<production count="1" id="8980" /> <!-- Shadow Item: Composite Bow -->
+	</item>
+	<item>
+		<ingredient count="10" id="57" />
+		<production count="1" id="8977" /> <!-- Shadow Item: Mage Staff -->
+	</item>
+	<item>
+		<ingredient count="10" id="57" />
+		<production count="1" id="8975" /> <!-- Shadow Item: Voodoo Doll -->
+	</item>
+	<item>
+		<ingredient count="10" id="57" />
+		<production count="1" id="8981" /> <!-- Shadow Item: Crucifix of Blessing -->
+	</item>
+	<item>
+		<ingredient count="10" id="57" />
+		<production count="1000" id="17" /> <!-- Wooden Arrow -->
+	</item>
+</list>

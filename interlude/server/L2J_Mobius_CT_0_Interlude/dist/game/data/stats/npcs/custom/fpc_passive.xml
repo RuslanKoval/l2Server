@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
+	<!-- Spectral Dancer -->
+	<npc id="80000" level="78" type="Folk" name="Evi">
+		<race>DARK_ELF</race>
+		<sex>FEMALE</sex>
+		<stats str="82" int="40" dex="53" wit="37" con="84" men="39">
+			<vitals hp="18857" hpRegen="10.8" mp="3863" mpRegen="3.0" />
+			<attack physical="10198" magical="1305" random="30" critical="132" accuracy="177" attackSpeed="588" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="3388" magical="2450" />
+			<speed>
+				<walk ground="85" />
+				<run ground="139" />
+			</speed>
+		</stats>
+		<status talkable="false" undying="true" attackable="false" />
+		<fakePlayer classId="107" hair="1" hairColor="0" face="0" equipRHand="5706" equipHead="2419" equipGloves="5774" equipChest="2383" equipFeet="5786" />
+		<collision>
+			<radius normal="7.5" />
+			<height normal="24" />
+		</collision>
+	</npc>
+	<!-- Sagittarius -->
+	<npc id="80001" level="80" type="Folk" name="Aurelius" title="EuroPvP">
+		<race>HUMAN</race>
+		<sex>MALE</sex>
+		<stats str="80" int="40" dex="60" wit="35" con="80" men="35">
+			<vitals hp="16500" hpRegen="10.8" mp="3200" mpRegen="3.0" />
+			<attack physical="7800" magical="1100" random="30" critical="180" accuracy="210" attackSpeed="520" type="BOW" range="500" distance="80" width="120" />
+			<defence physical="2900" magical="2300" />
+			<speed>
+				<walk ground="85" />
+				<run ground="145" />
+			</speed>
+		</stats>
+		<status talkable="false" undying="true" attackable="false" />
+		<fakePlayer classId="92" hair="2" hairColor="1" face="1" equipRHand="7575" equipHead="6382" equipChest="6379" equipGloves="6380" equipFeet="6381" weaponEnchantLevel="7" armorEnchantLevel="6" />
+		<collision>
+			<radius normal="9" />
+			<height normal="23" />
+		</collision>
+	</npc>
+	<!-- Archmage -->
+	<npc id="80002" level="80" type="Folk" name="Selena">
+		<race>HUMAN</race>
+		<sex>FEMALE</sex>
+		<stats str="50" int="70" dex="40" wit="55" con="65" men="55">
+			<vitals hp="13500" hpRegen="10.8" mp="6200" mpRegen="4.5" />
+			<attack physical="1500" magical="6500" random="30" critical="80" accuracy="150" attackSpeed="380" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="2400" magical="3100" />
+			<speed>
+				<walk ground="85" />
+				<run ground="135" />
+			</speed>
+		</stats>
+		<status talkable="false" undying="true" attackable="false" />
+		<fakePlayer classId="94" hair="3" hairColor="2" face="0" equipRHand="6579" equipHead="6386" equipChest="6383" equipGloves="6384" equipFeet="6385" weaponEnchantLevel="6" />
+		<collision>
+			<radius normal="7.5" />
+			<height normal="22.5" />
+		</collision>
+	</npc>
+	<!-- Duelist -->
+	<npc id="80003" level="80" type="Folk" name="Valkor" title="Gladiator">
+		<race>HUMAN</race>
+		<sex>MALE</sex>
+		<stats str="88" int="39" dex="55" wit="39" con="82" men="38">
+			<vitals hp="20000" hpRegen="10.8" mp="3500" mpRegen="3.0" />
+			<attack physical="5200" magical="1200" random="30" critical="100" accuracy="200" attackSpeed="530" type="DUAL" range="40" distance="80" width="120" />
+			<defence physical="3500" magical="2400" />
+			<speed>
+				<walk ground="85" />
+				<run ground="135" />
+			</speed>
+		</stats>
+		<status talkable="false" undying="true" attackable="false" />
+		<fakePlayer classId="88" hair="0" hairColor="3" face="2" equipRHand="6580" equipHead="6378" equipChest="6373" equipLegs="6374" equipGloves="6375" equipFeet="6376" weaponEnchantLevel="8" />
+		<collision>
+			<radius normal="9" />
+			<height normal="23" />
+		</collision>
+	</npc>
+	<!-- Mystic Muse -->
+	<npc id="80004" level="80" type="Folk" name="Lyra">
+		<race>ELF</race>
+		<sex>FEMALE</sex>
+		<stats str="48" int="65" dex="42" wit="60" con="62" men="55">
+			<vitals hp="13000" hpRegen="10.8" mp="6400" mpRegen="4.5" />
+			<attack physical="1400" magical="6200" random="30" critical="90" accuracy="150" attackSpeed="390" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="2350" magical="3200" />
+			<speed>
+				<walk ground="88" />
+				<run ground="140" />
+			</speed>
+		</stats>
+		<status talkable="false" undying="true" attackable="false" />
+		<fakePlayer classId="103" hair="4" hairColor="0" face="1" equipRHand="6579" equipHead="512" equipChest="2407" equipGloves="5767" equipFeet="5779" weaponEnchantLevel="5" />
+		<collision>
+			<radius normal="7.5" />
+			<height normal="23" />
+		</collision>
+	</npc>
+	<!-- Adventurer -->
+	<npc id="80005" level="80" type="Folk" name="Kaelen">
+		<race>HUMAN</race>
+		<sex>MALE</sex>
+		<stats str="82" int="39" dex="64" wit="35" con="78" men="35">
+			<vitals hp="17000" hpRegen="10.8" mp="3300" mpRegen="3.0" />
+			<attack physical="4900" magical="1100" random="30" critical="160" accuracy="215" attackSpeed="580" type="DAGGER" range="40" distance="80" width="120" />
+			<defence physical="2950" magical="2350" />
+			<speed>
+				<walk ground="88" />
+				<run ground="148" />
+			</speed>
+		</stats>
+		<status talkable="false" undying="true" attackable="false" />
+		<fakePlayer classId="93" hair="1" hairColor="1" face="0" equipRHand="6367" equipHead="6382" equipChest="6379" equipGloves="6380" equipFeet="6381" weaponEnchantLevel="6" />
+		<collision>
+			<radius normal="9" />
+			<height normal="23" />
+		</collision>
+	</npc>
+	<!-- Dominator -->
+	<npc id="80006" level="80" type="Folk" name="Korgath" title="Overlord">
+		<race>ORC</race>
+		<sex>MALE</sex>
+		<stats str="76" int="50" dex="42" wit="44" con="86" men="48">
+			<vitals hp="19500" hpRegen="10.8" mp="4800" mpRegen="4.0" />
+			<attack physical="3800" magical="4500" random="30" critical="80" accuracy="180" attackSpeed="440" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="3300" magical="2800" />
+			<speed>
+				<walk ground="80" />
+				<run ground="130" />
+			</speed>
+		</stats>
+		<status talkable="false" undying="true" attackable="false" />
+		<fakePlayer classId="115" hair="0" hairColor="0" face="0" equipRHand="6579" equipHead="547" equipChest="2382" equipGloves="5768" equipFeet="5780" />
+		<collision>
+			<radius normal="11" />
+			<height normal="28" />
+		</collision>
+	</npc>
+	<!-- Fortune Seeker -->
+	<npc id="80007" level="80" type="Folk" name="Bram">
+		<race>DWARF</race>
+		<sex>MALE</sex>
+		<stats str="84" int="35" dex="45" wit="35" con="88" men="35">
+			<vitals hp="21000" hpRegen="10.8" mp="3000" mpRegen="3.0" />
+			<attack physical="4600" magical="1000" random="30" critical="90" accuracy="190" attackSpeed="480" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="3400" magical="2300" />
+			<speed>
+				<walk ground="80" />
+				<run ground="128" />
+			</speed>
+		</stats>
+		<status talkable="false" undying="true" attackable="false" />
+		<fakePlayer classId="117" hair="0" hairColor="2" face="1" equipRHand="6364" equipLHand="6377" equipHead="6378" equipChest="6373" equipLegs="6374" equipGloves="6375" equipFeet="6376" />
+		<collision>
+			<radius normal="9" />
+			<height normal="18" />
+		</collision>
+	</npc>
+</list>

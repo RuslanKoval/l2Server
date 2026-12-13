@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="EuroPvpGiranNpcs">
+		<npc id="50008" x="83180" y="147960" z="-3469" heading="32768" respawnDelay="60" /> <!-- Thiago (Scheme Buffer) -->
+		<npc id="1003000" x="83180" y="147800" z="-3469" heading="32768" respawnDelay="60" /> <!-- Kadmos (Noblesse Master) -->
+	</spawn>
+</list>

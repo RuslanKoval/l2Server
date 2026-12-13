@@ -1,0 +1,979 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/skills.xsd">
+	<skill id="50001" levels="1" name="Passive: Might">
+		<icon>icon.skill1068</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1068</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pAtk">1.15</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50002" levels="1" name="Passive: Shield">
+		<icon>icon.skill1040</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1040</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pDef">1.15</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50003" levels="1" name="Passive: Magic Barrier">
+		<icon>icon.skill1036</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1036</displayId>
+		<displayLevel>2</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mDef">1.3</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50004" levels="1" name="Passive: Haste">
+		<icon>icon.skill1086</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1086</displayId>
+		<displayLevel>2</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pAtkSpd">1.33</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50005" levels="1" name="Passive: Acumen">
+		<icon>icon.skill1085</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1085</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mAtkSpd">1.3</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50006" levels="1" name="Passive: Empower">
+		<icon>icon.skill1059</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1059</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mAtk">1.75</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50007" levels="1" name="Passive: Wind Walk">
+		<icon>icon.skill1204</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1204</displayId>
+		<displayLevel>2</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="runSpd">33</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50008" levels="1" name="Passive: Focus">
+		<icon>icon.skill1077</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1077</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="critRate">1.3</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50009" levels="1" name="Passive: Death Whisper">
+		<icon>icon.skill1242</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1242</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="critDmg">1.35</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50010" levels="1" name="Passive: Guidance">
+		<icon>icon.skill1240</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1240</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="accCombat">4</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50011" levels="1" name="Passive: Agility">
+		<icon>icon.skill1087</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1087</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="rEvas">4</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50012" levels="1" name="Passive: Vampiric Rage">
+		<icon>icon.skill1268</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1268</displayId>
+		<displayLevel>4</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="absorbDam">9</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50013" levels="1" name="Passive: Blessed Body">
+		<icon>icon.skill1045</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1045</displayId>
+		<displayLevel>6</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="maxHp">1.35</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50014" levels="1" name="Passive: Blessed Soul">
+		<icon>icon.skill1048</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1048</displayId>
+		<displayLevel>6</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="maxMp">1.35</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50015" levels="1" name="Passive: Concentration">
+		<icon>icon.skill1078</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1078</displayId>
+		<displayLevel>6</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<sub stat="cancel">53</sub>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50016" levels="1" name="Passive: Wild Magic">
+		<icon>icon.skill1303</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1303</displayId>
+		<displayLevel>2</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mCritRate">4</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50017" levels="1" name="Passive: Clarity">
+		<icon>icon.skill1397</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1397</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="magicalMpConsumeRate">0.9</mul>
+				<mul stat="physicalMpConsumeRate">0.8</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50018" levels="1" name="Passive: Regeneration">
+		<icon>icon.skill1044</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1044</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="regHp">1.2</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50019" levels="1" name="Passive: Holy Weapon">
+		<icon>icon.skill1043</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1043</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="holyPower">20</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50020" levels="1" name="Passive: Bless Shield">
+		<icon>icon.skill1243</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1243</displayId>
+		<displayLevel>6</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="rShld">1.8</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50021" levels="1" name="Passive: Advanced Block">
+		<icon>icon.skill1304</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1304</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="sDef">2</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50022" levels="1" name="Passive: Chant of Revenge">
+		<icon>icon.skill1284</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1284</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="reflectDam">20</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50023" levels="1" name="Passive: Mental Shield">
+		<icon>icon.skill1035</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1035</displayId>
+		<displayLevel>4</displayLevel>
+		<effects>
+			<effect name="DefenceTrait">
+				<HOLD>50</HOLD>
+				<SLEEP>50</SLEEP>
+				<DERANGEMENT>50</DERANGEMENT>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50024" levels="1" name="Passive: Resist Shock">
+		<icon>icon.skill1259</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1259</displayId>
+		<displayLevel>4</displayLevel>
+		<effects>
+			<effect name="DefenceTrait">
+				<SHOCK>40</SHOCK>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50025" levels="1" name="Passive: Resist Poison">
+		<icon>icon.skill1033</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1033</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="DefenceTrait">
+				<POISON>50</POISON>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50026" levels="1" name="Passive: Invigor">
+		<icon>icon.skill1032</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1032</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="DefenceTrait">
+				<BLEED>50</BLEED>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50027" levels="1" name="Passive: Resist Aqua">
+		<icon>icon.skill1182</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1182</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="waterRes">30</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50028" levels="1" name="Passive: Resist Wind">
+		<icon>icon.skill1189</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1189</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="windRes">30</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50029" levels="1" name="Passive: Resist Fire">
+		<icon>icon.skill1191</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1191</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="fireRes">30</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50030" levels="1" name="Passive: Holy Resistance">
+		<icon>icon.skill1392</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1392</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="holyRes">30</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50031" levels="1" name="Passive: Unholy Resistance">
+		<icon>icon.skill1393</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1393</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="darkRes">30</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50032" levels="1" name="Passive: Elemental Protection">
+		<icon>icon.skill1352</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1352</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="waterRes">20</add>
+				<add stat="fireRes">30</add>
+				<add stat="windRes">20</add>
+				<add stat="earthRes">20</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50033" levels="1" name="Passive: Divine Protection">
+		<icon>icon.skill1353</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1353</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="darkRes">30</add>
+				<add stat="holyRes">30</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50034" levels="1" name="Passive: Dance of the Warrior">
+		<icon>icon.skill0271</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>271</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pAtk">1.12</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50035" levels="1" name="Passive: Dance of Inspiration">
+		<icon>icon.skill0272</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>272</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="accCombat">4</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50036" levels="1" name="Passive: Dance of the Mystic">
+		<icon>icon.skill0273</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>273</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mAtk">1.2</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50037" levels="1" name="Passive: Dance of Fire">
+		<icon>icon.skill0274</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>274</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="critDmg">1.35</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50038" levels="1" name="Passive: Dance of Fury">
+		<icon>icon.skill0275</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>275</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pAtkSpd">1.15</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50039" levels="1" name="Passive: Dance of Concentration">
+		<icon>icon.skill0276</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>276</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mAtkSpd">1.3</mul>
+				<sub stat="cancel">30</sub>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50040" levels="1" name="Passive: Dance of Light">
+		<icon>icon.skill0277</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>277</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="holyPower">20</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50041" levels="1" name="Passive: Dance of Aqua Guard">
+		<icon>icon.skill0307</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>307</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="waterRes">30</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50042" levels="1" name="Passive: Dance of Earth Guard">
+		<icon>icon.skill0309</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>309</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="earthRes">30</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50043" levels="1" name="Passive: Dance of the Vampire">
+		<icon>icon.skill0310</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>310</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="absorbDam">8</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50044" levels="1" name="Passive: Dance of Protection">
+		<icon>icon.skill0311</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>311</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<sub stat="damageZoneVuln">30</sub>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50045" levels="1" name="Passive: Siren's Dance">
+		<icon>icon.skill0365</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>365</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mCritRate">2</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50046" levels="1" name="Passive: Song of Earth">
+		<icon>icon.skill0264</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>264</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pDef">1.25</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50047" levels="1" name="Passive: Song of Life">
+		<icon>icon.skill0265</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>265</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="regHp">1.2</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50048" levels="1" name="Passive: Song of Water">
+		<icon>icon.skill0266</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>266</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="rEvas">3</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50049" levels="1" name="Passive: Song of Warding">
+		<icon>icon.skill0267</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>267</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mDef">1.3</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50050" levels="1" name="Passive: Song of Wind">
+		<icon>icon.skill0268</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>268</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="runSpd">20</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50051" levels="1" name="Passive: Song of Hunter">
+		<icon>icon.skill0269</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>269</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="critRate">2</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50052" levels="1" name="Passive: Song of Invocation">
+		<icon>icon.skill0270</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>270</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="darkRes">20</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50053" levels="1" name="Passive: Song of Vitality">
+		<icon>icon.skill0304</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>304</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="maxHp">1.3</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50054" levels="1" name="Passive: Song of Vengeance">
+		<icon>icon.skill0305</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>305</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="reflectDam">20</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50055" levels="1" name="Passive: Song of Flame Guard">
+		<icon>icon.skill0306</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>306</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="fireRes">30</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50056" levels="1" name="Passive: Song of Storm Guard">
+		<icon>icon.skill0308</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>308</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="windRes">30</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50057" levels="1" name="Passive: Song of Renewal">
+		<icon>icon.skill0349</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>349</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mReuse">0.7</mul>
+				<mul stat="pReuse">0.7</mul>
+				<mul stat="magicalMpConsumeRate">0.95</mul>
+				<mul stat="physicalMpConsumeRate">0.95</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50058" levels="1" name="Passive: Song of Meditation">
+		<icon>icon.skill0363</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>363</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="regMp">1.2</mul>
+				<mul stat="magicalMpConsumeRate">0.9</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50059" levels="1" name="Passive: Song of Champion">
+		<icon>icon.skill0364</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>364</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pReuse">0.7</mul>
+				<mul stat="physicalMpConsumeRate">0.8</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50060" levels="1" name="Passive: Chant of Victory">
+		<icon>icon.skill1363</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1363</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="MaxHp">
+				<power>20</power>
+				<type>PER</type>
+				<heal>false</heal>
+			</effect>
+			<effect name="Buff">
+				<mul stat="pAtk">1.1</mul>
+				<mul stat="pDef">1.2</mul>
+				<mul stat="critRate">1.2</mul>
+				<add stat="accCombat">4</add>
+				<mul stat="pAtkSpd">1.2</mul>
+				<mul stat="mAtkSpd">1.2</mul>
+				<mul stat="critDmg">1.2</mul>
+				<mul stat="mAtk">1.2</mul>
+				<mul stat="mDef">1.2</mul>
+				<mul stat="runSpd">0.8</mul>
+				<mul stat="debuffVuln">0.8</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50061" levels="1" name="Passive: Prophecy of Water">
+		<icon>icon.skill1355</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1355</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mAtk">1.2</mul>
+				<mul stat="mDef">1.2</mul>
+				<mul stat="mAtkSpd">1.2</mul>
+				<mul stat="mCritRate">2.0</mul>
+				<mul stat="regMp">1.2</mul>
+				<mul stat="runSpd">0.8</mul>
+				<mul stat="debuffVuln">0.9</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50062" levels="1" name="Passive: Prophecy of Fire">
+		<icon>icon.skill1356</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1356</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pAtk">1.1</mul>
+				<mul stat="pDef">1.2</mul>
+				<add stat="accCombat">4</add>
+				<mul stat="pAtkSpd">1.2</mul>
+				<mul stat="runSpd">0.9</mul>
+				<mul stat="maxHp">1.2</mul>
+				<mul stat="regHp">1.2</mul>
+				<mul stat="debuffVuln">0.9</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50063" levels="1" name="Passive: Prophecy of Wind">
+		<icon>icon.skill1357</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1357</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="accCombat">4</add>
+				<add stat="rEvas">4</add>
+				<mul stat="pAtkSpd">1.2</mul>
+				<add stat="absorbDam">5</add>
+				<mul stat="critRate">
+					<value>1.2</value>
+					<and>
+						<player behind="true" />
+					</and>
+				</mul>
+				<mul stat="critDmg">
+					<value>1.2</value>
+					<and>
+						<player behind="true" />
+					</and>
+				</mul>
+				<mul stat="debuffVuln">0.9</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50064" levels="1" name="Passive: Magnus' Chant">
+		<icon>icon.skill1413</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1413</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<add stat="regMp">20</add>
+				<mul stat="mAtkSpd">1.2</mul>
+				<mul stat="mDef">1.3</mul>
+				<mul stat="mAtk">1.3</mul>
+				<mul stat="maxMp">1.15</mul>
+				<mul stat="magicalMpConsumeRate">0.8</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50065" levels="1" name="Passive: Victories of Pa'agrio">
+		<icon>icon.skill1414</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1414</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="MaxHp">
+				<power>20</power>
+				<type>PER</type>
+				<heal>false</heal>
+			</effect>
+			<effect name="Buff">
+				<mul stat="pAtk">1.1</mul>
+				<mul stat="pDef">1.2</mul>
+				<mul stat="critRate">1.2</mul>
+				<add stat="accCombat">4</add>
+				<mul stat="pAtkSpd">1.2</mul>
+				<mul stat="mAtkSpd">1.2</mul>
+				<mul stat="critDmg">1.2</mul>
+				<mul stat="mAtk">1.2</mul>
+				<mul stat="mDef">1.2</mul>
+				<mul stat="runSpd">0.8</mul>
+				<mul stat="debuffVuln">0.8</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50066" levels="1" name="Passive: Greater Might">
+		<icon>icon.skill1388</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1388</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pAtk">1.1</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50067" levels="1" name="Passive: Greater Shield">
+		<icon>icon.skill1389</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1389</displayId>
+		<displayLevel>3</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pDef">1.15</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50068" levels="1" name="Passive: Blessing of Queen">
+		<icon>icon.skill1331</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>4699</displayId>
+		<displayLevel>13</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="critRate">1.3</mul>
+				<mul stat="critDmg">1.25</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50069" levels="1" name="Passive: Gift of Queen">
+		<icon>icon.skill1331</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>4700</displayId>
+		<displayLevel>13</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="pAtk">1.1</mul>
+				<add stat="accCombat">3</add>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50070" levels="1" name="Passive: Blessing of Seraphim">
+		<icon>icon.skill1332</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>4702</displayId>
+		<displayLevel>13</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="regMp">1.35</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50071" levels="1" name="Passive: Gift of Seraphim">
+		<icon>icon.skill1332</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>4703</displayId>
+		<displayLevel>13</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mReuse">0.65</mul>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50072" levels="1" name="Passive: Arcane Protection">
+		<icon>icon.skill1354</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1354</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<sub stat="cancelVuln">30</sub>
+				<sub stat="debuffVuln">20</sub>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50073" levels="1" name="Passive: Chant of Spirit">
+		<icon>icon.skill1362</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1362</displayId>
+		<displayLevel>1</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<sub stat="cancelVuln">30</sub>
+				<sub stat="debuffVuln">20</sub>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="50074" levels="1" name="Passive: Berserker Spirit">
+		<icon>icon.skill1062</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1062</displayId>
+		<displayLevel>2</displayLevel>
+		<effects>
+			<effect name="Buff">
+				<mul stat="mAtk">1.16</mul>
+				<mul stat="pAtk">1.08</mul>
+				<mul stat="mDef">0.84</mul>
+				<mul stat="pDef">0.92</mul>
+				<mul stat="mAtkSpd">1.08</mul>
+				<mul stat="pAtkSpd">1.08</mul>
+				<add stat="runSpd">8</add>
+				<sub stat="rEvas">4</sub>
+			</effect>
+		</effects>
+	</skill>
+</list>
