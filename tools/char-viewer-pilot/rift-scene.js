@@ -1,6 +1,10 @@
 import * as THREE from 'three';
 import { createTownFloor } from './town-floor.js';
 
+// FarmInstance uses this server height for the Rift halls. The BSP also
+// contains a lower layer under the visible stone floor at the same X/Y.
+const HALL_REFERENCE_Z = -6752;
+
 // The compiled BSP retains the actual wall openings and floor heights even
 // when the camera fades a wall or its geometry's draw range changes.
 export function createRiftScene(meshes, rooms, origin, scale, limitRendering = false) {
@@ -64,7 +68,7 @@ export function createRiftScene(meshes, rooms, origin, scale, limitRendering = f
     const previous = floorCache.get(position);
     if (previous && previous.x === x && previous.y === y && previous.z === z) return previous.floor;
     const room = roomAt(x, y);
-    const hit = sampleFloor(x, y, z);
+    const hit = sampleFloor(x, y, room ? Math.max(z, HALL_REFERENCE_Z) : z);
     // Reuse a confirmed floor only across small gaps in the same room.
     const confirmed = hit === null ? previous?.confirmed : { x, y, z, room, floor: hit };
     const nearbyFloor = confirmed && room && confirmed.room === room
