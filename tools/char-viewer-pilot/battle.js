@@ -25,12 +25,30 @@ const ov = document.getElementById('ov');
 const octx = ov.getContext('2d');
 const mobile = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 const overlayDpr = Math.min(1.5, window.devicePixelRatio || 1);
-const sceneDpr = mobile ? Math.min(1, overlayDpr) : overlayDpr;
+const quality = document.getElementById('quality');
+const modes = { eco: [30, .75], balanced: [30, 1], high: [60, 1.5] };
+quality.value = 'balanced';
+try {
+  const saved = localStorage.getItem('battle.quality');
+  if (Object.hasOwn(modes, saved)) quality.value = saved;
+} catch {}
+let activeUntil = performance.now() + 2500;
+function wakeBattle() { activeUntil = performance.now() + 2000; }
+quality.onchange = () => {
+  try { localStorage.setItem('battle.quality', quality.value); } catch {}
+  wakeBattle();
+};
+for (const type of ['pointerdown', 'wheel']) cv.addEventListener(type, wakeBattle, {passive:true});
+function renderScale() {
+  const ceiling = mobile ? (TM.rift ? .75 : 1) : overlayDpr;
+  return Math.min(overlayDpr, ceiling, modes[quality.value][1]);
+}
+const sceneDpr = Math.min(overlayDpr, mobile ? 1 : 1.5, modes[quality.value][1]);
 const renderer = new THREE.WebGLRenderer({
   canvas: cv,
-  antialias: !mobile && sceneDpr < 1.4,
+  antialias: false,
   alpha: false,
-  powerPreference: mobile ? 'low-power' : 'high-performance',
+  powerPreference: 'default',
 });
 renderer.setPixelRatio(sceneDpr);
 // a phone can drop the WebGL context under memory pressure (all surfaces go blank): start over instead of staying blank
@@ -132,7 +150,7 @@ async function prepareTownTextures(meshes, rift) {
         tex.minFilter = THREE.LinearFilter;
       }
       tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = rift && !effect ? renderer.capabilities.getMaxAnisotropy() : 4;
+      tex.anisotropy = rift && !effect ? Math.min(4, renderer.capabilities.getMaxAnisotropy()) : 4;
       realTex.set(name, tex);
     }
   }));
@@ -406,7 +424,7 @@ async function loadRiftScene(t) {
         map.generateMipmaps = false;
         map.minFilter = THREE.LinearFilter;
       }
-      map.anisotropy = !m.effect ? renderer.capabilities.getMaxAnisotropy() : 4;
+      map.anisotropy = !m.effect ? Math.min(4, renderer.capabilities.getMaxAnisotropy()) : 4;
       map.needsUpdate = true;
       owned.add(map);
     }
@@ -446,10 +464,10 @@ async function realTownUpdate(self) {
     const r = await loadRealTown(t);
     if (r && r.g.children.length) {
       const walls = r.g.children.filter((mesh) => !mesh.userData.terrain);
-      if (n === 'rift' && r.rooms) TM.rift = createRiftScene(r.g.children, r.rooms, r.o, K, mobile);
+      if (n === 'rift' && r.rooms) TM.rift = createRiftScene(r.g.children, r.rooms, r.o, K, true);
       TM.lighting = r.lighting;
       TM.walls = createLocalWallFader(walls, { includeOverhead: true, indoor: n === 'rift',
-        minInterval: mobile && n === 'rift' ? 55 : 0, indexRays: mobile && n === 'rift', scope: TM.rift?.visibleRoomMeshes });
+        minInterval: n === 'rift' ? (mobile ? 55 : 40) : 25, indexRays: n === 'rift', scope: TM.rift?.visibleRoomMeshes });
       if (n === 'giran') {
         TM.plaza = giranPlazaCollider(r.o, K);
         r.g.add(TM.plaza);
@@ -741,7 +759,7 @@ async function buildGeo(wx, wy, wz, navOnly) {
 function geoUpdate(self) {
   if (self.x == null || self.z == null) return;
   const gx = Math.floor((self.x + 655360) / 16), gy = Math.floor((self.y + 589824) / 16);
-  const navOnly = Boolean(mobile && TM.rift && TM.entry && realAt([TM.entry], self.x, self.y, 0, self.z));
+  const navOnly = Boolean(TM.rift && TM.entry && realAt([TM.entry], self.x, self.y, 0, self.z));
   if (GEO.busy || (GEO.built && GEO.navOnly === navOnly && GEO.sceneTerrain === TM.terrain
     && Math.max(Math.abs(gx - GEO.gx), Math.abs(gy - GEO.gy)) < 40 && Math.abs(self.z - GEO.bz) < 300)) return;
   GEO.busy = true;
@@ -1768,6 +1786,7 @@ window.addEventListener('message', (e) => { if (e.data && e.data.r) ingest(e.dat
 // ---------- camera ----------
 const cam = { yaw: Math.PI / 2, pitch: 0.72, dist: 23, auto: false };
 function camCmd(c) {
+  wakeBattle();
   if (c === 'in') cam.dist = Math.max(6, cam.dist * 0.8);
   else if (c === 'out') cam.dist = Math.min(80, cam.dist * 1.25);
   else if (c === 'reset') Object.assign(cam, { yaw: Math.PI / 2, pitch: 0.72, dist: 23 });
@@ -1883,7 +1902,11 @@ function drawMoveMark(now) {
 }
 
 // ---------- frame ----------
-const frameInterval = mobile ? 1000 / 30 : 0;
+let previousInterval = 0;
+const mobView = new THREE.Frustum(), mobVP = new THREE.Matrix4(), mobBounds = new THREE.Sphere();
+function battleInterval(timestamp) {
+  return 1000 / (timestamp < activeUntil || ptrs.size ? modes[quality.value][0] : 15);
+}
 let frameId = 0, nextFrameAt = 0, lastFrameAt = null;
 const camTarget = new THREE.Vector3(0, 1, 0);
 const tmp = new THREE.Vector3();
@@ -1904,12 +1927,17 @@ function frame(timestamp) {
   if (document.hidden) return;
   frameId = requestAnimationFrame(frame);
   // Keep the cadence aligned with vsync, including on 90/120 Hz displays.
+  const frameInterval = battleInterval(timestamp);
+  if (previousInterval !== frameInterval) {
+    previousInterval = frameInterval;
+    nextFrameAt = 0;
+  }
   if (timestamp + 1 < nextFrameAt) return;
   nextFrameAt = nextFrameAt && timestamp - nextFrameAt < frameInterval
     ? nextFrameAt + frameInterval
     : timestamp + frameInterval;
   const w = cv.clientWidth, h = cv.clientHeight;
-  const pr = mobile && TM.rift ? Math.min(sceneDpr, 0.75) : sceneDpr;
+  const pr = renderScale();
   if (renderer.getPixelRatio() !== pr) renderer.setPixelRatio(pr);
   if (!w || !h) { lastFrameAt = null; return; }
   if (cv.width !== Math.floor(w * pr) || cv.height !== Math.floor(h * pr)) { renderer.setSize(w, h, false); camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix(); }
@@ -1917,7 +1945,8 @@ function frame(timestamp) {
   const now = performance.now();
   const elapsed = lastFrameAt === null ? 0 : (now - lastFrameAt) / 1000;
   lastFrameAt = now;
-  const dt = Math.min(0.05, elapsed);
+  const dt = Math.min(.08, elapsed);
+  if (FX.count() || fx.length || waves.length || projs.length || parts.length) wakeBattle();
   for (const en of ents.values()) {
     const progress = Math.min(1, (now - en.t0) / (en.moveMs || POLL));
     const u = en.braking ? progress + 0.55 * progress * (1 - progress) : progress;
@@ -1952,6 +1981,7 @@ function frame(timestamp) {
     const travelling = en.visMove ? spd > 0.35 : spd > 0.9;
     if (travelling) en.lastTravelAt = now;
     const vm = travelling || (en.act === 'move' && now - en.lastTravelAt < 140);
+    if ((!en.offscreen || en.id === selfId) && (vm || en.act === 'atk' || en.act === 'cast' || en.attackMotion || en.castMotion || en.deathAt != null)) wakeBattle();
     const attackEnded = en.attackMotion && (now >= en.attackMotion.until || en.act !== 'atk');
     if (attackEnded) en.attackMotion = null;
     const cast = en.castMotion;
@@ -1992,7 +2022,17 @@ function frame(timestamp) {
           if (runProfile) action.time = (action.time + stepTime) % anims.move.duration;
         });
       }
-      mixers.forEach((m) => m.update(animationDt));
+      // Throttle idle mixers only. Position, selection and death still update every frame.
+      let step = animationDt;
+      if (en.offscreen && en.deathAt == null && !en.animTiming && !vm && en.act === 'idle' && !en.attackMotion && !en.castMotion) {
+        en.skippedTime = (en.skippedTime || 0) + animationDt;
+        step = en.skippedTime;
+        if (step < .2) step = 0;
+      }
+      if (step || !en.offscreen) {
+        en.skippedTime = 0;
+        mixers.forEach((m) => m.update(step));
+      }
       if (stanceGround?.size) {
         // Follow the animation crossfade so settling onto the floor stays smooth.
         let y = 0, idleWeight = 0;
@@ -2086,6 +2126,16 @@ function frame(timestamp) {
     }
   }
   ground.visible = !TM.useBakedFloor && !pavePlane.visible; ground.position.set(mp.x, GEO.on ? Math.min(0, GEO.groundY) : 0, mp.z); terrU.fogColor.value.copy(scene.fog.color); terrU.fogNear.value = scene.fog.near; terrU.fogFar.value = scene.fog.far;
+  mobView.setFromProjectionMatrix(mobVP.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+  for (const en of ents.values()) {
+    if (en.kind !== 'mob' || !en.obj) continue;
+    const h = en.height || 2;
+    mobBounds.center.copy(en.obj.position);
+    mobBounds.center.y += h / 2;
+    mobBounds.radius = Math.max(3, h * 1.6);
+    en.offscreen = !en.raid && en.id !== targetId && en.id !== selId && !mobView.intersectsSphere(mobBounds);
+    en.obj.visible = !en.offscreen;
+  }
   townCull();
   renderer.render(scene, camera);
   drawOverlay(now, w, h);
@@ -2096,7 +2146,7 @@ const COLS = { self: '#f0c46c', party: '#6aa6ff', player: '#4fd18b', mob: '#ff7b
 function drawOverlay(now, w, h) {
   const c = octx; c.setTransform(overlayDpr, 0, 0, overlayDpr, 0, 0); c.clearRect(0, 0, w, h);
   c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-  const list = [...ents.values()].filter((e) => e.obj && e.deathAt == null).map((e) => { const p = e.obj.position.clone(); p.y += (e.height || 1.9) + 0.15; const s = screenOf(p); return [e, s]; }).filter(([, [x, y, z]]) => z < 1 && x > -120 && x < w + 120 && y > -60 && y < h + 60).sort((a, b) => b[1][2] - a[1][2]);
+  const list = [...ents.values()].filter((e) => e.obj && !e.offscreen && e.deathAt == null).map((e) => { const p = e.obj.position.clone(); p.y += (e.height || 1.9) + 0.15; const s = screenOf(p); return [e, s]; }).filter(([, [x, y, z]]) => z < 1 && x > -120 && x < w + 120 && y > -60 && y < h + 60).sort((a, b) => b[1][2] - a[1][2]);
   for (const [en, [x, y, z]] of list) {
     const near = Math.max(0.55, Math.min(1.1, 1.5 - z * 0.9));
     const sel = en.id === selId || en.id === targetId;
