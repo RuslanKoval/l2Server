@@ -1984,9 +1984,8 @@ function drawMoveMark(now) {
 // ---------- frame ----------
 let previousInterval = 0;
 const mobView = new THREE.Frustum(), mobVP = new THREE.Matrix4(), mobBounds = new THREE.Sphere();
-function battleInterval(timestamp) {
-  if (!document.hasFocus() && !ptrs.size) return 1000 / 10;
-  if (ptrs.size || timestamp < interactUntil || timestamp < activeUntil) return 1000 / 30;
+function battleInterval(now) {
+  if (ptrs.size || now < interactUntil || now < activeUntil) return 1000 / 30;
   return 1000 / 15;
 }
 let frameId = 0, frameTimer = 0, nextFrameAt = 0, lastFrameAt = null;
@@ -2028,22 +2027,23 @@ function actorRiftFloor(en) {
   return value;
 }
 
-function frame(timestamp) {
+function frame() {
   frameId = 0;
   if (document.hidden) return;
+  const now = performance.now();
   // Keep the cadence aligned with vsync, including on 90/120 Hz displays.
-  const frameInterval = battleInterval(timestamp);
+  const frameInterval = battleInterval(now);
   if (previousInterval !== frameInterval) {
     previousInterval = frameInterval;
     nextFrameAt = 0;
   }
-  if (timestamp + 1 < nextFrameAt) {
-    scheduleNextFrame(nextFrameAt - timestamp);
+  if (now + 1 < nextFrameAt) {
+    scheduleNextFrame(nextFrameAt - now);
     return;
   }
-  nextFrameAt = nextFrameAt && timestamp - nextFrameAt < frameInterval
+  nextFrameAt = nextFrameAt && now - nextFrameAt < frameInterval
     ? nextFrameAt + frameInterval
-    : timestamp + frameInterval;
+    : now + frameInterval;
   const w = cv.clientWidth, h = cv.clientHeight;
   const pr = renderScale();
   const overlayDpr = displayDpr;
@@ -2051,7 +2051,6 @@ function frame(timestamp) {
   if (!w || !h) { lastFrameAt = null; scheduleNextFrame(frameInterval); return; }
   if (cv.width !== Math.floor(w * pr) || cv.height !== Math.floor(h * pr)) { renderer.setSize(w, h, false); camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix(); }
   if (ov.width !== Math.floor(w * overlayDpr) || ov.height !== Math.floor(h * overlayDpr)) { ov.width = Math.floor(w * overlayDpr); ov.height = Math.floor(h * overlayDpr); }
-  const now = performance.now();
   const elapsed = lastFrameAt === null ? 0 : (now - lastFrameAt) / 1000;
   lastFrameAt = now;
   const dt = Math.min(.11, elapsed);
