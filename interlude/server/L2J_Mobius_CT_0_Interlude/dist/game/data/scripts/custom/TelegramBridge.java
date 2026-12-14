@@ -5524,6 +5524,11 @@ public class TelegramBridge
 	{
 		// The open world has no monsters: every start goes to a farm instance.
 		final String kind = "instance";
+		final Party party = p.getParty();
+		if ((party != null) && !party.isLeader(p))
+		{
+			return err("Ти в паті — відкрити інсту може лише лідер паті (" + (party.getLeader() != null ? party.getLeader().getName() : "лідер") + ")");
+		}
 		final AutoOfflineKeeper.CharFarmConfig cfg = AutoOfflineKeeper.getConfig(p.getObjectId());
 		cfg.paused = false;
 		PassiveBuffManager.getInstance().ensurePassiveBuffs(p);
@@ -5542,8 +5547,12 @@ public class TelegramBridge
 			final IVoicedCommandHandler h = VoicedCommandHandler.getInstance().getHandler("instance");
 			if (h != null)
 			{
-				if (p.getInstanceId() > 0) h.onCommand("instance", p, "close");
+				h.onCommand("instance", p, "close");
 				h.onCommand("instance", p, "enter " + room + " " + diff);
+			}
+			if (p.getInstanceId() == 0)
+			{
+				return err("Не вдалося зайти в Farm Instance Lv." + room + " [" + diff.toUpperCase() + "]");
 			}
 			msg = p.getName() + " зайшов у Farm Instance Lv." + room + " [" + diff.toUpperCase() + "] і почав кач!";
 		}
@@ -6078,10 +6087,24 @@ public class TelegramBridge
 		{
 			case "enter":
 			{
+				final Party party = p.getParty();
+				if ((party != null) && !party.isLeader(p))
+				{
+					return err("Ти в паті — відкрити інсту може лише лідер паті (" + (party.getLeader() != null ? party.getLeader().getName() : "лідер") + ")");
+				}
 				final int room = intOf(q.get("room"), 10);
 				final String diff = diffKey(q.get("diff"));
-				if (p.getInstanceId() > 0) h.onCommand("instance", p, "close");
+				final AutoOfflineKeeper.CharFarmConfig cfg = AutoOfflineKeeper.getConfig(p.getObjectId());
+				cfg.farmMode = "instance";
+				cfg.prefRoom = room;
+				cfg.prefDiff = diff;
+				AutoOfflineKeeper.saveConfig(p.getObjectId(), ownerTgId(p), cfg);
+				h.onCommand("instance", p, "close");
 				h.onCommand("instance", p, "enter " + room + " " + diff);
+				if (p.getInstanceId() == 0)
+				{
+					return err("Не вдалося зайти в інстанс Lv." + room + " (" + diff + ")");
+				}
 				return ok("entered instance Lv." + room + " (" + diff + ")");
 			}
 			case "rejoin":
@@ -6423,6 +6446,11 @@ public class TelegramBridge
 				{
 					if (bot && t.isInParty() && !AiBotManager.getInstance().isBot(t.getParty().getLeader())) return err(t.getName() + " вже в паті іншого гравця");
 					if (t.isInParty()) t.getParty().removePartyMember(t, PartyMessageType.LEFT);
+					if (mine && (t.getInstanceId() > 0) && (t.getInstanceId() != p.getInstanceId()) && !AutoOfflineKeeper.isInRaidInstance(t))
+					{
+						final IVoicedCommandHandler ih = VoicedCommandHandler.getInstance().getHandler("instance");
+						if (ih != null) ih.onCommand("instance", t, "close");
+					}
 					if (party == null)
 					{
 						party = new Party(p, AutoOfflineKeeper.resolveLootType(AutoOfflineKeeper.getConfig(p.getObjectId()).partyLoot));

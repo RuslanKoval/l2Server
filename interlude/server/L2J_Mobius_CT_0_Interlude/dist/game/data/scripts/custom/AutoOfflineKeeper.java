@@ -20,6 +20,7 @@
  */
 package custom;
 
+import java.lang.reflect.Field;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -28,6 +29,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -734,6 +736,50 @@ public class AutoOfflineKeeper
 		}
 	}
 	
+	private static Object readWorldField(int instId, String fieldName)
+	{
+		if (instId <= 0)
+		{
+			return null;
+		}
+		final Object world = InstanceManager.getInstance().getWorld(instId);
+		if ((world == null) || !world.getClass().getSimpleName().contains("Farm"))
+		{
+			return null;
+		}
+		Class<?> c = world.getClass();
+		while (c != null)
+		{
+			try
+			{
+				final Field f = c.getDeclaredField(fieldName);
+				f.setAccessible(true);
+				return f.get(world);
+			}
+			catch (NoSuchFieldException e)
+			{
+				c = c.getSuperclass();
+			}
+			catch (Exception e)
+			{
+				return null;
+			}
+		}
+		return null;
+	}
+	
+	private static int getActualFarmRoom(int instId)
+	{
+		final Object v = readWorldField(instId, "level");
+		return (v instanceof Integer) ? ((Integer) v).intValue() : 0;
+	}
+	
+	private static String getActualFarmDiff(int instId)
+	{
+		final Object v = readWorldField(instId, "difficulty");
+		return (v instanceof Enum<?>) ? ((Enum<?>) v).name().toLowerCase(Locale.ROOT) : null;
+	}
+	
 	/**
 	 * True when the player stands in a RaidInstance room (.rb), whose world class is named RaidWorld.
 	 */
@@ -841,9 +887,11 @@ public class AutoOfflineKeeper
 		{
 			if (inLiveInstance)
 			{
-				final Integer openedRoom = _lastInstanceRoom.get(player.getObjectId());
-				final String openedDiff = _lastInstanceDifficulty.get(player.getObjectId());
-				final boolean needRoomChange = ((openedRoom != null) && (openedRoom.intValue() != desiredRoom)) || ((openedDiff != null) && !openedDiff.equals(desiredDiff));
+				final int actualRoom = getActualFarmRoom(instId);
+				final String actualDiff = getActualFarmDiff(instId);
+				final Integer openedRoom = (actualRoom > 0) ? Integer.valueOf(actualRoom) : _lastInstanceRoom.get(player.getObjectId());
+				final String openedDiff = (actualDiff != null) ? actualDiff : _lastInstanceDifficulty.get(player.getObjectId());
+				final boolean needRoomChange = ((openedRoom != null) && (openedRoom.intValue() != desiredRoom)) || ((openedDiff != null) && !openedDiff.equalsIgnoreCase(desiredDiff));
 				if (needRoomChange)
 				{
 					final IVoicedCommandHandler instHandler = VoicedCommandHandler.getInstance().getHandler("instance");
@@ -857,6 +905,14 @@ public class AutoOfflineKeeper
 				}
 				else
 				{
+					if (actualRoom > 0)
+					{
+						_lastInstanceRoom.put(player.getObjectId(), Integer.valueOf(actualRoom));
+					}
+					if (actualDiff != null)
+					{
+						_lastInstanceDifficulty.put(player.getObjectId(), actualDiff);
+					}
 					pullMissingPartyMembers(player);
 				}
 			}
@@ -1047,15 +1103,27 @@ public class AutoOfflineKeeper
 		}
 		
 		instHandler.onCommand("instance", player, "rejoin");
+		if (player.getInstanceId() > 0)
+		{
+			final int actualRoom = getActualFarmRoom(player.getInstanceId());
+			final String actualDiff = getActualFarmDiff(player.getInstanceId());
+			if (((actualRoom > 0) && (actualRoom != desiredRoom)) || ((actualDiff != null) && !actualDiff.equalsIgnoreCase(desiredDiff)))
+			{
+				instHandler.onCommand("instance", player, "close");
+			}
+		}
 		if (player.getInstanceId() == 0)
 		{
+			instHandler.onCommand("instance", player, "close");
 			instHandler.onCommand("instance", player, "enter " + desiredRoom + " " + desiredDiff);
 		}
 		
 		if (player.getInstanceId() > 0)
 		{
-			_lastInstanceRoom.put(player.getObjectId(), Integer.valueOf(desiredRoom));
-			_lastInstanceDifficulty.put(player.getObjectId(), desiredDiff);
+			final int actualRoom = getActualFarmRoom(player.getInstanceId());
+			final String actualDiff = getActualFarmDiff(player.getInstanceId());
+			_lastInstanceRoom.put(player.getObjectId(), Integer.valueOf((actualRoom > 0) ? actualRoom : desiredRoom));
+			_lastInstanceDifficulty.put(player.getObjectId(), (actualDiff != null) ? actualDiff : desiredDiff);
 			_lastZoneTier.remove(player.getObjectId());
 			pullMissingPartyMembers(player);
 		}
@@ -1357,6 +1425,14 @@ public class AutoOfflineKeeper
 			if (cand.isInParty())
 			{
 				cand.getParty().removePartyMember(cand, PartyMessageType.NONE);
+			}
+			if ((cand.getInstanceId() > 0) && (cand.getInstanceId() != leader.getInstanceId()) && !isInRaidInstance(cand))
+			{
+				final IVoicedCommandHandler instHandler = VoicedCommandHandler.getInstance().getHandler("instance");
+				if (instHandler != null)
+				{
+					instHandler.onCommand("instance", cand, "close");
+				}
 			}
 			if (party == null)
 			{

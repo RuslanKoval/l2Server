@@ -24,6 +24,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -931,8 +932,8 @@ public class FarmInstance implements IVoicedCommandHandler
 	
 	private void handleClose(Player player)
 	{
-		final FarmWorld world = findWorldForPlayer(player);
-		if (world == null)
+		final List<FarmWorld> worlds = findAllWorldsForPlayer(player);
+		if (worlds.isEmpty())
 		{
 			player.sendMessage("No active Farm Instance found.");
 			showHtml(player, false);
@@ -940,16 +941,23 @@ public class FarmInstance implements IVoicedCommandHandler
 		}
 		
 		final Party party = player.getParty();
-		final boolean isOwner = world.ownerId == player.getObjectId();
 		final boolean isLeader = (party != null) && party.isLeader(player);
-		if (!isOwner && !isLeader)
+		int closed = 0;
+		for (FarmWorld world : worlds)
+		{
+			if (isLeader || (world.ownerId == player.getObjectId()))
+			{
+				destroyWorld(world);
+				closed++;
+			}
+		}
+		if (closed == 0)
 		{
 			player.sendMessage("Only the room owner or Party Leader can close the Farm Instance.");
 			showHtml(player, false);
 			return;
 		}
 		
-		destroyWorld(world);
 		player.sendMessage("Farm Instance closed.");
 	}
 	
@@ -980,6 +988,12 @@ public class FarmInstance implements IVoicedCommandHandler
 	
 	private static FarmWorld findWorldForPlayer(Player player)
 	{
+		final List<FarmWorld> worlds = findAllWorldsForPlayer(player);
+		return worlds.isEmpty() ? null : worlds.get(0);
+	}
+	
+	private static List<FarmWorld> findAllWorldsForPlayer(Player player)
+	{
 		// Clean stale entries first if emptyDestroyTime already removed the Instance.
 		for (FarmWorld world : ACTIVE_WORLDS.values())
 		{
@@ -990,17 +1004,18 @@ public class FarmInstance implements IVoicedCommandHandler
 			}
 		}
 		
+		final Set<FarmWorld> found = new LinkedHashSet<>();
 		final int currentInstId = player.getInstanceId();
 		if ((currentInstId > 0) && ACTIVE_WORLDS.containsKey(currentInstId) && (ACTIVE_WORLDS.get(currentInstId).ownerId != BOT_ROOM_OWNER))
 		{
-			return ACTIVE_WORLDS.get(currentInstId);
+			found.add(ACTIVE_WORLDS.get(currentInstId));
 		}
 		
 		for (FarmWorld world : ACTIVE_WORLDS.values())
 		{
 			if ((world.ownerId != BOT_ROOM_OWNER) && ((world.ownerId == player.getObjectId()) || world.isAllowed(player)))
 			{
-				return world;
+				found.add(world);
 			}
 		}
 		
@@ -1017,13 +1032,13 @@ public class FarmInstance implements IVoicedCommandHandler
 				{
 					if ((world.ownerId != BOT_ROOM_OWNER) && ((world.ownerId == member.getObjectId()) || world.isAllowed(member)))
 					{
-						return world;
+						found.add(world);
 					}
 				}
 			}
 		}
 		
-		return null;
+		return new ArrayList<>(found);
 	}
 	
 	private static void spawnRoomMobs(Instance instance, FarmWorld world, RoomConfig cfg, Difficulty diff)
