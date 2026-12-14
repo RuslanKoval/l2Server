@@ -26,7 +26,7 @@ const octx = ov.getContext('2d');
 const mobile = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 const displayDpr = Math.min(1.5, window.devicePixelRatio || 1);
 const quality = document.getElementById('quality');
-const modes = { eco: [20, .6], balanced: [30, 1], high: [60, 1.5] };
+const modes = { eco: [20, .6], balanced: [30, 1], high: [30, 1.5] };
 quality.value = 'balanced';
 try {
   const saved = localStorage.getItem('battle.quality');
@@ -42,6 +42,8 @@ for (const type of ['pointerdown', 'wheel']) cv.addEventListener(type, wakeBattl
 function renderScale(w, h) {
   // Bound fullscreen costs independently of Retina density and window size.
   if (quality.value === 'eco') return Math.min(.6, displayDpr, Math.sqrt(480000 / Math.max(1, w * h)));
+  // Keep the Retina HUD independent from the fullscreen 3D pixel budget.
+  if (!mobile && quality.value === 'high') return Math.min(displayDpr, Math.max(1, Math.sqrt(1440000 / Math.max(1, w * h))));
   const ceiling = mobile ? (TM.rift ? .75 : 1) : displayDpr;
   return Math.min(displayDpr, ceiling, modes[quality.value][1]);
 }
@@ -1292,6 +1294,17 @@ const auraMap = (() => {
 })();
 const RING_COL = { self: 0xf0c46c, party: 0x3e83f8, player: 0x4fd18b, mob: 0x9ca3af, champ: 0xff243b, raid: 0xa78bfa, drop: 0xf0c46c };
 
+// A single draw for ordinary mob markers. Selected targets, champions
+// and raids keep their own animated rings and materials.
+const mobRings = new THREE.InstancedMesh(ringGeo, new THREE.MeshBasicMaterial({
+  color: RING_COL.mob, transparent: true, depthWrite: false, opacity: .55,
+}), 256);
+mobRings.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+mobRings.frustumCulled = false;
+mobRings.count = 0;
+scene.add(mobRings);
+const ringMatrix = new THREE.Matrix4();
+
 function updateRing(en) {
   const style = en.kind !== 'mob' ? en.kind : en.champ ? 'champ' : en.raid ? 'raid' : 'mob';
   if (!en.ring || en.ringStyle === style) return;
@@ -2162,6 +2175,7 @@ function frame(timestamp) {
   TM.walls?.update(camera.position, me?.obj ? mp : null, me?.height || 1.9, now, camera);
   GEO.walls?.update(camera.position, GEO.group.visible && me?.obj ? mp : null, me?.height || 1.9, now, camera);
   drawMoveMark(now);
+  moveMark.visible = moveMark.material.opacity > 0;
   pavePlane.visible = !!(!TM.useBakedFloor && !TM.terrain && GEO.on && GEO.real && GEO.paveTex);
   if (pavePlane.visible) {
     pavePlane.position.set(mp.x, GEO.groundY + 0.35, mp.z);
@@ -2173,6 +2187,7 @@ function frame(timestamp) {
     }
   }
   ground.visible = !TM.useBakedFloor && !pavePlane.visible; ground.position.set(mp.x, GEO.on ? Math.min(0, GEO.groundY) : 0, mp.z); terrU.fogColor.value.copy(scene.fog.color); terrU.fogNear.value = scene.fog.near; terrU.fogFar.value = scene.fog.far;
+  mobRings.count = 0;
   mobView.setFromProjectionMatrix(mobVP.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
   for (const en of ents.values()) {
     if (en.kind !== 'mob' || !en.obj) continue;
@@ -2184,8 +2199,23 @@ function frame(timestamp) {
     // Three updates invisible descendants too. Detach hidden rigs until
     // their bounding sphere returns, keeping entity and event state live.
     en.obj.visible = !en.offscreen;
+    if (en.ring) {
+      const batch = en.ringStyle === 'mob' && en.ring.material.opacity === .55
+        && mobRings.count < mobRings.instanceMatrix.count;
+      en.ring.visible = !batch && en.deathAt == null;
+      if (batch && !en.offscreen) {
+        const p = en.obj.position;
+        mobRings.setMatrixAt(mobRings.count++, ringMatrix.makeTranslation(p.x, p.y + en.ring.position.y, p.z));
+      }
+    }
     if (en.offscreen && en.obj.parent === scene) scene.remove(en.obj);
     else if (!en.offscreen && !en.obj.parent) scene.add(en.obj);
+  }
+  mobRings.visible = mobRings.count > 0;
+  if (mobRings.visible) {
+    mobRings.instanceMatrix.clearUpdateRanges();
+    mobRings.instanceMatrix.addUpdateRange(0, mobRings.count * 16);
+    mobRings.instanceMatrix.needsUpdate = true;
   }
   townCull();
   renderer.render(scene, camera);
