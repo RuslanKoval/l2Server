@@ -1,3 +1,4 @@
+import { packRiftRoom } from './rift-batches.js';
 import * as THREE from 'three';
 import { createTownFloor } from './town-floor.js';
 
@@ -23,12 +24,14 @@ export function createRiftScene(meshes, rooms, origin, scale, limitRendering = f
     origin, scale, { maxBelow: 112, maxAbove: 16, preferHighest: true, referenceZ: HALL_REFERENCE_Z });
   const floorCache = new WeakMap();
   const roomAt = (x, y) => rooms.find(([left, bottom, right, top]) => x >= left && x < right && y >= bottom && y < top);
-  const roomDrawLists = new Map();
+
   const renderMeshes = limitRendering ? meshes.filter((mesh) => mesh.visible) : [];
   const renderGroup = renderMeshes[0]?.parent;
   for (const mesh of renderMeshes) {
     if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
   }
+  // Keep source indices before the camera installs dynamic visibility masks.
+  const sources = renderMeshes.map(mesh => ({ mesh, index: mesh.geometry.index.array }));
   let nearby = surfaces, room, frame = -1, visibleRoomMeshes = null;
   const flame = meshes.find((mesh) => mesh.userData.riftEffect === 'de_fire_0000')?.material.map;
 
@@ -46,15 +49,18 @@ export function createRiftScene(meshes, rooms, origin, scale, limitRendering = f
       room = next;
       nearby = room ? meshesNearRoom(surfaces, room, 0) : surfaces;
       if (renderGroup) {
-        if (room && !roomDrawLists.has(room)) roomDrawLists.set(room, meshesNearRoom(renderMeshes, room, 5));
-        const nextDrawList = roomDrawLists.get(room) ?? null;
-        const visible = new Set(nextDrawList ?? renderMeshes);
+        // Keep just one packed room resident. Floor and movement queries
+        // continue to use the complete original geometry.
         for (const mesh of visibleRoomMeshes ?? renderMeshes) {
-          if (!visible.has(mesh)) renderGroup.remove(mesh);
+          renderGroup.remove(mesh);
+          if (visibleRoomMeshes) mesh.geometry.dispose();
         }
-        for (const mesh of visible) {
-          if (mesh.parent !== renderGroup) renderGroup.add(mesh);
-        }
+        const pad = 2.5;
+        const nextDrawList = room ? packRiftRoom(sources, [
+          (room[0] - origin[0]) * scale - pad, (room[1] - origin[1]) * scale - pad,
+          (room[2] - origin[0]) * scale + pad, (room[3] - origin[1]) * scale + pad,
+        ]) : null;
+        for (const mesh of nextDrawList ?? renderMeshes) renderGroup.add(mesh);
         visibleRoomMeshes = nextDrawList;
       }
     }
@@ -94,6 +100,10 @@ export function createRiftScene(meshes, rooms, origin, scale, limitRendering = f
 
   function dispose() {
     if (visibleRoomMeshes) {
+      for (const mesh of visibleRoomMeshes) {
+        renderGroup.remove(mesh);
+        mesh.geometry.dispose();
+      }
       // The town owns these meshes and disposes them when the map unloads.
       for (const mesh of renderMeshes) {
         if (mesh.parent !== renderGroup) renderGroup.add(mesh);

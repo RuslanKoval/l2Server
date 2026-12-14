@@ -367,7 +367,7 @@ async function loadRealTown(t) {
 }
 
 // One mesh of a baked town (bin.gz or the Rift's exported scene): its material as the battle view draws it.
-function bakedTownMesh(t, m, geo, map, lighting) {
+function bakedTownMesh(t, m, geo, map, lighting, materials) {
   const rift = t.n === 'rift';
   {
     const params = { map, alphaTest: m.mask ? 0.5 : 0, side: m.two ? THREE.DoubleSide : THREE.FrontSide };
@@ -375,7 +375,10 @@ function bakedTownMesh(t, m, geo, map, lighting) {
     // underlying brush a depth bias while keeping the door in its opening.
     const riftBacking = rift && m.bsp && !/main_door/i.test(m.tex);
     // Rift architecture gets its baked map lighting. Fire and glow stay emissive.
-    const mat = rift
+    const key = materials && [map?.id, params.alphaTest, params.side, !!m.bsp, riftBacking, m.effect].join(':');
+    let mat = materials?.get(key);
+    if (!mat) {
+      mat = rift
       ? new THREE.MeshBasicMaterial({ ...params, toneMapped: false, fog: false,
         ...(riftBacking ? { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 } : {}),
         ...(m.effect ? { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending } : {}),
@@ -384,11 +387,14 @@ function bakedTownMesh(t, m, geo, map, lighting) {
         ...params, emissiveMap: map, emissive: t.glow ?? 0x3c3c3c,
         color: /door|fire|flame|chain|steel/i.test(m.tex) ? 0xffffff : (t.tint ?? 0xffffff),
       });
+      if (rift && !m.effect) lighting?.shade(mat);
+      materials?.set(key, mat);
+    }
     const mesh = new THREE.Mesh(geo, mat);
     if (m.effect && !map) mesh.visible = false;
     mesh.frustumCulled = rift;
     if (rift) {
-      if (!m.effect) lighting?.shade(mat);
+      mesh.userData.riftDoor = /main_door/i.test(m.tex);
       mesh.userData.riftBsp = Boolean(m.bsp);
       mesh.userData.riftEffect = m.effect;
     }
@@ -408,7 +414,7 @@ async function loadRiftScene(t) {
   });
   const g = new THREE.Group();
   const scale = new THREE.Matrix4().makeScale(K, K, K);
-  const owned = new Set();
+  const owned = new Set(), materials = new Map();
   gltf.scene.updateMatrixWorld(true);
   gltf.scene.traverse((object) => {
     if (!object.isMesh) return;
@@ -418,7 +424,7 @@ async function loadRiftScene(t) {
     object.geometry.dispose();
     const map = object.material.map ?? null;
     object.material.dispose();
-    if (map) {
+    if (map && !owned.has(map)) {
       map.wrapS = map.wrapT = THREE.RepeatWrapping;
       if (m.effect === 'de_fire_0000') {
         map.wrapS = map.wrapT = THREE.ClampToEdgeWrapping;
@@ -430,7 +436,7 @@ async function loadRiftScene(t) {
       map.needsUpdate = true;
       owned.add(map);
     }
-    g.add(bakedTownMesh(t, m, geo, map, lighting));
+    g.add(bakedTownMesh(t, m, geo, map, lighting, materials));
   });
   g.userData.ownedTextures = owned;
   return { g, o: origin, rooms, lighting };
@@ -881,7 +887,24 @@ function loadGltf(url) {
   return gltfCache.get(url);
 }
 const tex = (u) => { if (!u) return null; if (!texCache.has(u)) { const t = texLoader.load(u); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; texCache.set(u, t); } return texCache.get(u); };
-const mat = (map, { cut = false, metal = 0.15, rough = 0.7 } = {}) => new THREE.MeshStandardMaterial({ map, roughness: rough, metalness: metal, alphaTest: cut ? 0.35 : 0, side: THREE.DoubleSide });
+// Model instances share texture assets. Keep the render state immutable so
+// one actor's glow or alpha threshold never leaks to another.
+const actorMaterials = new Map();
+function mat(map, { cut = false, metal = 0.15, rough = 0.7, alpha = cut ? 0.35 : 0, raid = false, glow = 0 } = {}) {
+  const key = [map?.id, metal, rough, alpha, raid, glow].join(':');
+  if (!actorMaterials.has(key)) {
+    const material = new THREE.MeshStandardMaterial({
+      map, roughness: rough, metalness: metal, alphaTest: alpha, side: THREE.DoubleSide,
+    });
+    if (glow || raid) {
+      material.emissive.set(glow || 0x3b1d6e);
+      material.emissiveIntensity = glow ? 0.9 : 0.6;
+      if (glow) material.emissiveMap = map;
+    }
+    actorMaterials.set(key, material);
+  }
+  return actorMaterials.get(key);
+}
 const jsonCache = new Map();
 const getJson = (u) => { if (!jsonCache.has(u)) jsonCache.set(u, fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null)); return jsonCache.get(u); };
 
@@ -1011,8 +1034,7 @@ async function buildChar(lk) {
   const ec = enchantColor((lk.w && lk.w.e) || 0);
   const attach = (g, item, boneName, metal) => {
     if (!g || !item) return null;
-    const sc = SkeletonUtils.clone(g.scene); const m = mat(tex(item.t), { cut: true, metal, rough: 0.38 });
-    if (ec && metal > 0.55) { m.emissive = new THREE.Color(ec); m.emissiveMap = m.map; m.emissiveIntensity = 0.9; }
+    const sc = SkeletonUtils.clone(g.scene); const m = mat(tex(item.t), { cut: true, metal, rough: 0.38, glow: metal > 0.55 ? ec : 0 });
     sc.traverse((o) => { if (o.isMesh) { o.material = m; o.frustumCulled = false; } });
     const bone = upper.getObjectByName(boneName) || upper.getObjectByName('Weapon_R_Bone'); if (bone) bone.add(sc); return sc;
   };
@@ -1185,8 +1207,7 @@ async function attachMobEquipment(scene, npcId) {
       const url = def.tex[slot];
       const map = url ? tex(MOB_EQUIPMENT + url) : null;
       if (map) map.wrapS = map.wrapT = THREE.RepeatWrapping;
-      node.material = mat(map, { metal: 0.55, rough: 0.42 });
-      node.material.alphaTest = def.alphaTest[slot] ?? 0.35;
+      node.material = mat(map, { metal: 0.55, rough: 0.42, alpha: def.alphaTest[slot] ?? 0.35 });
       node.frustumCulled = false;
     });
     mount.add(part);
@@ -1224,9 +1245,7 @@ async function buildMobModel(en) {
     const t = def.tex[slot];
     const map = t ? tex(base + t) : null;
     if (map && !name) map.wrapS = map.wrapT = THREE.RepeatWrapping;
-    o.material = mat(map);
-    o.material.alphaTest = def.alphaTest?.[slot] ?? 0.35;
-    if (name && en.raid && !en.champ) { o.material.emissive = new THREE.Color(0x3b1d6e); o.material.emissiveIntensity = 0.6; }
+    o.material = mat(map, { alpha: def.alphaTest?.[slot] ?? 0.35, raid: Boolean(name && en.raid && !en.champ) });
   });
   const body = new THREE.Group(); body.add(sc);
   const box = new THREE.Box3().setFromObject(sc);
