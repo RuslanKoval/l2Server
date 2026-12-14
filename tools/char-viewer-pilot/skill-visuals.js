@@ -141,11 +141,99 @@ const skills = {
   mass_recharge: { prep: ['heal.ca'], impact: ['recharge.ta'] },
 };
 
+const nativeOverrides = {
+  hydro_blast: {
+    prep: [
+      { skill: 'aqua_swirl', phase: 'ca', category: 'el', attach: 5, sizeScale: true, offset: [0, 0, -1], relative: true },
+      { skill: 'hydro_blast', phase: 'ca', category: 'el', attach: 5, offset: [0, 0, -0.7], relative: true },
+      { skill: 'aqua_swirl', phase: 'pr', category: 'el', attach: 5, offset: [1, 0, 0], relative: true },
+    ],
+    release: [{ skill: 'aqua_swirl', phase: 'pt', category: 'el', attach: 5, offset: [1, 0, 0], relative: true }],
+    flight: { skill: 'aqua_swirl', phase: 'fl', category: 'el' },
+    flightMs: 380,
+    impact: [
+      { skill: 'hydro_blast', phase: 'ta', category: 'el', target: true, attach: 5 },
+      { skill: 'aqua_swirl', phase: 'ta', category: 'el', target: true, attach: 5 },
+    ],
+  },
+  aqua_splash: {
+    prep: [
+      { skill: 'aqua_swirl', phase: 'ca', category: 'el', attach: 5, sizeScale: true, offset: [0, 0, -1], relative: true },
+      { skill: 'hydro_blast', phase: 'ca', category: 'el', attach: 5, offset: [0, 0, -0.7], relative: true },
+    ],
+    release: [{ skill: 'aqua_swirl', phase: 'pt', category: 'el', attach: 5, offset: [1, 0, 0], relative: true }],
+    impact: [
+      { skill: 'hydro_blast', phase: 'ta', category: 'el', target: true, attach: 5 },
+      { skill: 'aqua_swirl', phase: 'ta', category: 'el', target: true, attach: 5 },
+    ],
+  },
+  frost_bolt: {
+    prep: [{ skill: 'ice_bolt', phase: 'ca', category: 'el', attach: 5, sizeScale: true, offset: [0, 0, -1], relative: true }],
+    release: [],
+    flight: { skill: 'aqua_swirl', phase: 'fl', category: 'el' },
+    flightMs: 360,
+    impact: [
+      { skill: 'hydro_blast', phase: 'ta', category: 'el', target: true, attach: 5 },
+      { skill: 'aqua_swirl', phase: 'ta', category: 'el', target: true, attach: 5 },
+    ],
+  },
+  frost_wall: {
+    prep: [{ skill: 'ice_bolt', phase: 'ca', category: 'el', attach: 5, sizeScale: true, offset: [0, 0, -1], relative: true }],
+    release: [],
+    impact: [
+      { skill: 'hydro_blast', phase: 'ta', category: 'el', target: true, attach: 5 },
+      { skill: 'aqua_swirl', phase: 'ta', category: 'el', target: true, attach: 5 },
+    ],
+  },
+  freezing_shackle: {
+    prep: [
+      { skill: 'ice_bolt', phase: 'ca', category: 'el', attach: 5, sizeScale: true, offset: [0, 0, -1], relative: true },
+      { skill: 'hydro_blast', phase: 'ca', category: 'el', attach: 5, offset: [0, 0, -0.7], relative: true },
+    ],
+    release: [],
+    impact: [
+      { skill: 'hydro_blast', phase: 'ta', category: 'el', target: true, attach: 5 },
+      { skill: 'aqua_swirl', phase: 'ta', category: 'el', target: true, attach: 5 },
+    ],
+  },
+  solar_flare: {
+    prep: [{ skill: 'aura_burn', phase: 'ca', category: 'el', attach: 5, offset: [0, 0, -1], relative: true }],
+    release: [],
+    impact: [
+      { skill: 'lightening_strike', phase: 'ta', category: 'pm', target: true, attach: 5 },
+      { skill: 'aura_flare', phase: 'ta', category: 'el', target: true, attach: 5 },
+    ],
+  },
+  hurricane: client.visuals['el.1239'],
+  death_spike: {
+    prep: [
+      { skill: 'berserker_spirit', phase: 'ca', category: 'bl', attach: 5, sizeScale: true, offset: [0, 0, -1], relative: true },
+      { skill: 'decay', phase: 'ca', category: 'sp', attach: 5, offset: [0, 0, -1], relative: true },
+    ],
+    release: [],
+    flight: { skill: 'force_rage', phase: 'fl', category: 'oa', offset: [1, 0, 0], relative: true },
+    flightMs: 360,
+    impact: [{ skill: 'curse_poison', phase: 'ta', category: 'bl', target: true, attach: 5 }],
+  },
+  curse_death_link: {
+    prep: [
+      { skill: 'berserker_spirit', phase: 'ca', category: 'bl', attach: 5, sizeScale: true, offset: [0, 0, -1], relative: true },
+      { skill: 'decay', phase: 'ca', category: 'sp', attach: 5, offset: [0, 0, -1], relative: true },
+    ],
+    release: [],
+    flight: { skill: 'force_rage', phase: 'fl', category: 'oa', offset: [1, 0, 0], relative: true },
+    flightMs: 360,
+    impact: [{ skill: 'curse_poison', phase: 'ta', category: 'bl', target: true, attach: 5 }],
+  },
+};
+
 export function skillVisual(name, id, level) {
   const key = skillKey(name);
   const rows = client.skills[id] || client.skills[client.names[key]];
   const row = rows?.findLast(([from]) => from <= (level || 1)) ?? rows?.[0];
-  const original = (row && client.visuals[row[2]]) || (Object.hasOwn(borrow, key) && client.visuals[borrow[key]]);
+  const original = (Object.hasOwn(nativeOverrides, key) && nativeOverrides[key])
+    || (row && client.visuals[row[2]])
+    || (Object.hasOwn(borrow, key) && client.visuals[borrow[key]]);
   const fallback = Object.hasOwn(skills, key) ? skills[key] : {};
   const anim = row?.[1] || (Object.hasOwn(skillCastAnimations, key) ? skillCastAnimations[key] : fallback.anim);
   if (original) return { ...original, anim, windup: row?.[3], magic: row?.[4], native: true };

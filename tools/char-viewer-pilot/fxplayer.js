@@ -208,6 +208,7 @@ export function createFx(scene, camera, renderer, base = '') {
     const O = { e, t: -rnd(e.delay), spawned: 0, acc: 0, list: [], total, fx };
     O.resp = !!e.resp; O.pps = Math.max(0.5, (e.pps || 10) * scale);
     const sprite = e.k === 's';
+    if (!sprite && !e.tex) return null;
     if (sprite) O.N = Math.min(O.total + 4, 140);
     else O.geo = getMesh(e.mesh);
     O.texture = e.tex ? getTex(e.tex, !sprite) : null;
@@ -233,7 +234,17 @@ export function createFx(scene, camera, renderer, base = '') {
     const sz = e.size ? rv(e.size) : [1, 1, 1];
     const loc = rv(e.loc), off = e.off || [0, 0, 0], vel = rv(e.vel), acc = e.acc || [0, 0, 0];
     let px = off[0] + loc[0], py = off[1] + loc[1], pz = off[2] + loc[2];
-    if (e.sph) { const r = rnd(e.sph); const a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1); px += r * Math.sin(b) * Math.cos(a); py += r * Math.sin(b) * Math.sin(a); pz += r * Math.cos(b); }
+    if (e.shape === 2 && e.polar) {
+      const phi = rnd(e.polar[0]) * Math.PI / 180;
+      const theta = rnd(e.polar[1]) * Math.PI / 180;
+      const r = rnd(e.polar[2]);
+      px += r * Math.sin(theta) * Math.cos(phi);
+      py += r * Math.sin(theta) * Math.sin(phi);
+      pz += r * Math.cos(theta);
+    } else if (e.sph && e.shape !== 0) {
+      const r = rnd(e.sph); const a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1);
+      px += r * Math.sin(b) * Math.cos(a); py += r * Math.sin(b) * Math.sin(a); pz += r * Math.cos(b);
+    }
     const cm = e.cm ? rv(e.cm) : [1, 1, 1];
     const frames = (e.su || 1) * (e.sv || 1);
     const firstFrame = Math.max(0, Math.min(frames - 1, e.ss0 || 0));
@@ -277,7 +288,7 @@ export function createFx(scene, camera, renderer, base = '') {
       let sc = 1; if (e.uss !== false && e.ss) { const c = curve(e.ss, repeatCurve(t, e.ssr)); sc = c ? c[1] : 1; }
       let r = 1, g = 1, b = 1, al = 1;
       if (e.ucs !== false && e.cs) { const c = curve(e.cs, repeatCurve(t, e.csr)); if (c) { r = c[1] / 255; g = c[2] / 255; b = c[3] / 255; al = c[4] / 255; } }
-      al *= e.op == null ? 1 : e.op;
+      al *= e.op > 0 ? e.op : 1;
       if (O.fx.flight) {
         al *= 1 - THREE.MathUtils.smoothstep(O.fx.t, O.fx.dur, O.fx.dur + 0.12);
         if (e.ds === 5) al *= 0.15;
@@ -336,7 +347,7 @@ export function createFx(scene, camera, renderer, base = '') {
       if (!def) return;
       const fx = { group: new THREE.Group(), emitters: [], t: 0, dur, anchor, flight: phase === 'fl' }; fx.group.name = 'fxgroup';
       scene.add(fx.group);
-      for (const e of def.em) { try { fx.emitters.push(makeEmitter(e, fx)); } catch (err) { /* skip a broken emitter */ } }
+      for (const e of def.em) { try { const em = makeEmitter(e, fx); if (em) fx.emitters.push(em); } catch (err) { /* skip a broken emitter */ } }
       running.push(fx);
     };
     if (DB) { const d = effect(skill, phase, category); run(d); return Boolean(d); }
