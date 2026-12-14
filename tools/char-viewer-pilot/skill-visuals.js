@@ -184,6 +184,42 @@ const nativeOverrides = {
     ],
   },
   hurricane: client.visuals['el.1239'],
+  prominence: {
+    prep: [
+      { skill: 'flame_strike', phase: 'ca', category: 'el', attach: 5, sizeScale: true, offset: [0, 0, -1], relative: true },
+      { skill: 'prominence', phase: 'ca', category: 'el', attach: 5, offset: [1, 0, 0.15], relative: true },
+    ],
+    release: [{ skill: 'prominence', phase: 'cs', category: 'el', attach: 5, offset: [1, 0, 0.15], relative: true }],
+    flight: { skill: 'prominence', phase: 'fl', category: 'el', offset: [1, 0, 0.15], relative: true },
+    flightMs: 380,
+    impact: [{ skill: 'prominence', phase: 'ta', category: 'el', target: true, attach: 5 }],
+  },
+  inferno: {
+    prep: [
+      { skill: 'flame_strike', phase: 'ca', category: 'el', attach: 5, sizeScale: true, offset: [0, 0, -1], relative: true },
+      { skill: 'prominence', phase: 'ca', category: 'el', attach: 5, offset: [1, 0, 0.15], relative: true },
+    ],
+    release: [{ skill: 'prominence', phase: 'cs', category: 'el', attach: 5, offset: [1, 0, 0.15], relative: true }],
+    flight: { skill: 'prominence', phase: 'fl', category: 'el', offset: [1, 0, 0.15], relative: true },
+    flightMs: 380,
+    impact: [
+      { skill: 'prominence', phase: 'ta', category: 'el', target: true, attach: 5 },
+      { skill: 'eruption', phase: 'ra', category: 'el', target: true, attach: 5 },
+    ],
+  },
+  fire_vortex: {
+    prep: [
+      { skill: 'flame_strike', phase: 'ca', category: 'el', attach: 5, sizeScale: true, offset: [0, 0, -1], relative: true },
+      { skill: 'prominence', phase: 'ca', category: 'el', attach: 5, offset: [1, 0, 0.15], relative: true },
+    ],
+    release: [{ skill: 'prominence', phase: 'cs', category: 'el', attach: 5, offset: [1, 0, 0.15], relative: true }],
+    flight: { skill: 'prominence', phase: 'fl', category: 'el', offset: [1, 0, 0.15], relative: true },
+    flightMs: 380,
+    impact: [
+      { skill: 'prominence', phase: 'ta', category: 'el', target: true, attach: 5 },
+      { skill: 'eruption', phase: 'ra', category: 'el', target: true, attach: 5 },
+    ],
+  },
   death_spike: {
     prep: [
       { skill: 'berserker_spirit', phase: 'ca', category: 'bl', attach: 5, sizeScale: true, offset: [0, 0, -1], relative: true },

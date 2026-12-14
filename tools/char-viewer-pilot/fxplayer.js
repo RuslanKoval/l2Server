@@ -52,7 +52,7 @@ export function createFx(scene, camera, renderer, base = '') {
   const tl = new THREE.TextureLoader();
   const setQuality = (mode) => { qualityMode = mode === 'eco' || mode === 'high' ? mode : 'balanced'; };
   const maxPointSize = () => Math.max(96, Math.min(320, (qualityMode === 'eco' ? 140 : qualityMode === 'high' ? 300 : 200) * (renderer.domElement.height / 720)));
-  const load = () => (loading = loading || fetch(base + 'fx/skills.json?v=3').then((r) => r.json()).then((j) => { DB = j; }).catch(() => { DB = {}; }));
+  const load = () => (loading = loading || fetch(base + 'fx/skills.json?v=4').then((r) => r.json()).then((j) => { DB = j; }).catch(() => { DB = {}; }));
   const getTex = (n, mesh = false) => {
     const key = mesh ? `mesh:${n}` : n;
     if (!texCache.has(key)) {
