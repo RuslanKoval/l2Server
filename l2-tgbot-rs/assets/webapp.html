@@ -1823,6 +1823,7 @@ PAGES.party = async () => {
   const [p, bots] = await Promise.all([api('/party'), api('/party/bots').catch(() => ({ bots: [] }))]);
   const ms = p.members || [];
   const autoOn = p.autoParty !== false;
+  const ownFirst = !!p.ownCharsFirst;
   const curLoot = p.loot != null ? p.loot : 1;
   const lootModes = [
     [0, 'Хто підняв', 'Дроп і спойл отримує той, хто вбив / свіпнув'],
@@ -1832,7 +1833,10 @@ PAGES.party = async () => {
     [4, 'По черзі + Спойл', 'І дроп, і спойл по черзі по всій паті'],
   ];
   return `<div class="panel">${toggleRow('🤖 Автоматично збирати паті з AI-ботів', autoOn, () => act('/party/manage', { action: 'auto', on: autoOn ? 0 : 1 }, { after: render }))}
-    <div class="faint" style="margin-top:6px">${autoOn ? 'Сервер сам добирає ботів до цільового розміру і прибирає тих, хто відстав за рівнем.' : 'Вимкнено: склад паті не змінюється без тебе. Запрошуй і кікай ботів вручну нижче.'}</div></div>
+    <div class="faint" style="margin-top:6px">${autoOn ? 'Сервер сам добирає ботів до цільового розміру і прибирає тих, хто відстав за рівнем.' : 'Вимкнено: склад паті не змінюється без тебе. Запрошуй і кікай ботів вручну нижче.'}</div>
+    <hr style="margin:10px 0">
+    ${toggleRow('👥 Додавати своїх персонажів у першу чергу', ownFirst, () => act('/party/manage', { action: 'own_first', on: ownFirst ? 0 : 1 }, { after: render }))}
+    <div class="faint" style="margin-top:6px">${ownFirst ? 'Спочатку збираються твої персонажі (і відновлюються після рестарту), решту слотів добирають AI-боти.' : 'Вимкнено: твої персонажі не додаються в паті автоматично.'}</div></div>
   <div class="panel" data-c="ploot"><div class="h2">🎲 Розподіл дропу в паті${p.isLeader === false ? ' <span class="sub">лише лідер</span>' : ''}</div>
     <div class="list">${lootModes.map(([id, lbl, desc]) => `<div class="li ${p.isLeader === false ? '' : 'tap'} ${curLoot === id ? 'sel' : ''}" ${p.isLeader === false ? '' : on(() => act('/party/manage', { action: 'loot', loot: id }, { after: render }))}>
       <div class="grow"><div class="t">${lbl}</div><div class="faint">${desc}</div></div>

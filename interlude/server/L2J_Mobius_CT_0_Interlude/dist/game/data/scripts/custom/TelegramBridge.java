@@ -725,7 +725,7 @@ public class TelegramBridge
 		return names;
 	}
 	
-	private static long ownerTgId(Player p)
+	public static long ownerTgId(Player p)
 	{
 		if (p == null)
 		{
@@ -2759,6 +2759,8 @@ public class TelegramBridge
 		final StringBuilder sb = new StringBuilder(768);
 		sb.append("{\"ok\":true,\"targetSize\":").append(cfg.targetPartySize)
 			.append(",\"autoParty\":").append(cfg.autoParty)
+			.append(",\"ownCharsFirst\":").append(cfg.ownCharsFirst)
+			.append(",\"savedPartyCount\":").append(cfg.savedPartyMembers.size())
 			.append(",\"loot\":").append(dist.getId())
 			.append(",\"lootName\":").append(str(dist.name()))
 			.append(",\"isLeader\":").append((party == null) || party.isLeader(p))
@@ -3337,6 +3339,7 @@ public class TelegramBridge
 		sb.append(",\"prefTier\":").append(cfg.prefTier);
 		sb.append(",\"targetPartySize\":").append(cfg.targetPartySize);
 		sb.append(",\"autoParty\":").append(cfg.autoParty);
+		sb.append(",\"ownCharsFirst\":").append(cfg.ownCharsFirst);
 		sb.append(",\"instanceId\":").append(p.getInstanceId());
 		sb.append(",\"instance\":").append(instanceJson(p));
 		sb.append(",\"town\":").append(str(MapRegionData.getInstance().getClosestTownName(p)));
@@ -6296,6 +6299,33 @@ public class TelegramBridge
 				AutoOfflineKeeper.saveConfig(p.getObjectId(), ownerTgId(p), cfg);
 				return ok(cfg.autoParty ? "Автозбір паті увімкнено" : "Автозбір паті вимкнено: паті збираєш сам");
 			}
+			case "own_first":
+			{
+				final AutoOfflineKeeper.CharFarmConfig cfg = AutoOfflineKeeper.getConfig(p.getObjectId());
+				final String on = q.get("on");
+				cfg.ownCharsFirst = (on == null) ? !cfg.ownCharsFirst : "1".equals(on);
+				if (cfg.ownCharsFirst)
+				{
+					cfg.excludedOwnIds.clear();
+					if (party != null)
+					{
+						for (Player m : party.getMembers())
+						{
+							if ((m != null) && (m != p) && AutoOfflineKeeper.isSameOwner(p, m))
+							{
+								cfg.savedPartyMembers.add(m.getObjectId());
+							}
+						}
+					}
+				}
+				AutoOfflineKeeper.saveConfig(p.getObjectId(), ownerTgId(p), cfg);
+				if (cfg.ownCharsFirst)
+				{
+					final int ownCount = AutoOfflineKeeper.assembleOwnParty(p, cfg);
+					return ok("Свої персонажі в першу чергу: увімкнено" + (ownCount > 0 ? " (в паті своїх: " + ownCount + ")" : ""));
+				}
+				return ok("Свої персонажі в першу чергу: вимкнено");
+			}
 			case "loot":
 			{
 				final int lootId = intOf(q.get("loot"), -1);
@@ -6361,6 +6391,13 @@ public class TelegramBridge
 							m.teleToLocation(TOWN, 0, 80);
 							m.onTeleported();
 						}
+						if (AutoOfflineKeeper.isSameOwner(p, m))
+						{
+							final AutoOfflineKeeper.CharFarmConfig leaderCfg = AutoOfflineKeeper.getConfig(p.getObjectId());
+							leaderCfg.savedPartyMembers.remove(m.getObjectId());
+							leaderCfg.excludedOwnIds.add(m.getObjectId());
+							AutoOfflineKeeper.saveConfig(p.getObjectId(), ownerTgId(p), leaderCfg);
+						}
 						party.removePartyMember(m, PartyMessageType.EXPELLED);
 						return ok("kicked " + m.getName());
 					}
@@ -6394,6 +6431,14 @@ public class TelegramBridge
 					t.joinParty(party);
 					if (t.getParty() != party) return err("Не вдалося додати " + t.getName());
 					PassiveBuffManager.getInstance().ensurePassiveBuffs(t);
+					if (mine)
+					{
+						final AutoOfflineKeeper.CharFarmConfig leaderCfg = AutoOfflineKeeper.getConfig(p.getObjectId());
+						leaderCfg.excludedOwnIds.remove(t.getObjectId());
+						leaderCfg.savedPartyMembers.add(t.getObjectId());
+						AutoOfflineKeeper.saveConfig(p.getObjectId(), ownerTgId(p), leaderCfg);
+						AutoOfflineKeeper.saveConfig(t.getObjectId(), ownerTgId(t), AutoOfflineKeeper.getConfig(t.getObjectId()));
+					}
 					if (p.getInstanceId() > 0)
 					{
 						final IVoicedCommandHandler h = VoicedCommandHandler.getInstance().getHandler("instance");

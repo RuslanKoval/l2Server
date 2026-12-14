@@ -31,6 +31,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.logging.Level;
@@ -89,9 +90,15 @@ public class AutoOfflineKeeper
 		public volatile int targetPartySize = 7;
 		/** When false the keeper never recruits/prunes AI bots: the party is managed by the player only. */
 		public volatile boolean autoParty = true;
+		/** When true the keeper prioritizes the owner's own characters and restores saved own party members after restarts. */
+		public volatile boolean ownCharsFirst = false;
 		public volatile int partyLoot = PartyDistributionType.RANDOM.getId();
 		/** Skill IDs explicitly toggled off by the user so periodic sync does not re-add them. */
 		public final Set<Integer> disabledAutoSkills = ConcurrentHashMap.newKeySet();
+		/** Persisted character IDs of the owner's own characters belonging to this leader's party. */
+		public final Set<Integer> savedPartyMembers = new CopyOnWriteArraySet<>();
+		/** Session-only exclusions for own characters explicitly kicked from the party. */
+		public final Set<Integer> excludedOwnIds = ConcurrentHashMap.newKeySet();
 	}
 	
 	private static final Map<Integer, CharFarmConfig> CHAR_CONFIGS = new ConcurrentHashMap<>();
@@ -246,11 +253,11 @@ public class AutoOfflineKeeper
 		MANAGED_CHAR_IDS.add(charId);
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement(
-				"INSERT INTO tg_char_prefs (char_id, tg_id, paused, farm_mode, pref_room, pref_diff, pref_tier, target_party_size, auto_party, party_loot, disabled_auto_skills) "
-				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+				"INSERT INTO tg_char_prefs (char_id, tg_id, paused, farm_mode, pref_room, pref_diff, pref_tier, target_party_size, auto_party, own_chars_first, party_loot, disabled_auto_skills, saved_party) "
+				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
 				+ "ON DUPLICATE KEY UPDATE tg_id=VALUES(tg_id), paused=VALUES(paused), farm_mode=VALUES(farm_mode), "
 				+ "pref_room=VALUES(pref_room), pref_diff=VALUES(pref_diff), pref_tier=VALUES(pref_tier), target_party_size=VALUES(target_party_size), "
-				+ "auto_party=VALUES(auto_party), party_loot=VALUES(party_loot), disabled_auto_skills=VALUES(disabled_auto_skills)"))
+				+ "auto_party=VALUES(auto_party), own_chars_first=VALUES(own_chars_first), party_loot=VALUES(party_loot), disabled_auto_skills=VALUES(disabled_auto_skills), saved_party=VALUES(saved_party)"))
 		{
 			ps.setInt(1, charId);
 			ps.setLong(2, tgId);
@@ -261,8 +268,10 @@ public class AutoOfflineKeeper
 			ps.setInt(7, cfg.prefTier);
 			ps.setInt(8, cfg.targetPartySize);
 			ps.setInt(9, cfg.autoParty ? 1 : 0);
-			ps.setInt(10, cfg.partyLoot);
-			ps.setString(11, formatDisabledSkills(cfg.disabledAutoSkills));
+			ps.setInt(10, cfg.ownCharsFirst ? 1 : 0);
+			ps.setInt(11, cfg.partyLoot);
+			ps.setString(12, formatDisabledSkills(cfg.disabledAutoSkills));
+			ps.setString(13, formatDisabledSkills(cfg.savedPartyMembers));
 			ps.executeUpdate();
 		}
 		catch (Exception e)
@@ -287,7 +296,7 @@ public class AutoOfflineKeeper
 		}
 	}
 	
-	private final Map<Integer, Long> _lastRealLogout = new ConcurrentHashMap<>();
+	private static final Map<Integer, Long> _lastRealLogout = new ConcurrentHashMap<>();
 	private final Map<Integer, Integer> _lastZoneTier = new ConcurrentHashMap<>();
 	private final Map<Integer, Integer> _lastInstanceRoom = new ConcurrentHashMap<>();
 	private final Map<Integer, String> _lastInstanceDifficulty = new ConcurrentHashMap<>();
@@ -319,8 +328,10 @@ public class AutoOfflineKeeper
 				+ "pref_tier INT NOT NULL DEFAULT -1, "
 				+ "target_party_size INT NOT NULL DEFAULT 7)");
 			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS auto_party TINYINT NOT NULL DEFAULT 1");
+			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS own_chars_first TINYINT NOT NULL DEFAULT 0");
 			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS party_loot INT NOT NULL DEFAULT 1");
 			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS disabled_auto_skills VARCHAR(255) NOT NULL DEFAULT ''");
+			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS saved_party VARCHAR(255) NOT NULL DEFAULT ''");
 			
 			try (ResultSet rs = st.executeQuery("SELECT * FROM tg_char_prefs"))
 			{
@@ -336,8 +347,10 @@ public class AutoOfflineKeeper
 					cfg.prefTier = rs.getInt("pref_tier");
 					cfg.targetPartySize = Math.max(1, Math.min(9, rs.getInt("target_party_size")));
 					cfg.autoParty = rs.getInt("auto_party") != 0;
+					cfg.ownCharsFirst = rs.getInt("own_chars_first") != 0;
 					cfg.partyLoot = Math.max(0, Math.min(4, rs.getInt("party_loot")));
 					parseDisabledSkills(rs.getString("disabled_auto_skills"), cfg.disabledAutoSkills);
+					parseDisabledSkills(rs.getString("saved_party"), cfg.savedPartyMembers);
 					CHAR_CONFIGS.put(cid, cfg);
 					MANAGED_CHAR_IDS.add(cid);
 				}
@@ -466,6 +479,11 @@ public class AutoOfflineKeeper
 				}
 			}
 		}
+		final CharFarmConfig loginCfg = getConfig(charId);
+		if (loginCfg.ownCharsFirst)
+		{
+			assembleOwnParty(player, loginCfg);
+		}
 	}
 	
 	private void onPlayerLogout(OnPlayerLogout event)
@@ -484,15 +502,25 @@ public class AutoOfflineKeeper
 			final boolean saveTick = (_tickCounter.incrementAndGet() % 4) == 0;
 			final long now = System.currentTimeMillis();
 			
-			final Set<Integer> ids = new LinkedHashSet<>(MANAGED_CHAR_IDS);
+			final Set<Integer> rawIds = new LinkedHashSet<>(MANAGED_CHAR_IDS);
 			for (String name : KEPT_CHARACTERS)
 			{
 				final int charId = CharInfoTable.getInstance().getIdByName(name);
 				if (charId > 0)
 				{
-					ids.add(charId);
+					rawIds.add(charId);
 				}
 			}
+			// Leaders with ownCharsFirst (especially with savedPartyMembers) tick first so they reclaim own party members after restart before members open solo instances.
+			final List<Integer> ids = new ArrayList<>(rawIds);
+			ids.sort((a, b) ->
+			{
+				final CharFarmConfig ca = getConfig(a);
+				final CharFarmConfig cb = getConfig(b);
+				final int sa = (ca.ownCharsFirst ? 2 : 0) + (!ca.savedPartyMembers.isEmpty() ? 1 : 0);
+				final int sb = (cb.ownCharsFirst ? 2 : 0) + (!cb.savedPartyMembers.isEmpty() ? 1 : 0);
+				return Integer.compare(sb, sa);
+			});
 			
 			for (int charId : ids)
 			{
@@ -768,6 +796,16 @@ public class AutoOfflineKeeper
 			// Set to farm in the open world while the leader farms a room: leave, or the leader pulls us back in every tick.
 			joined.removePartyMember(player, PartyMessageType.LEFT);
 		}
+		if (isReservedByOwnLeader(player.getObjectId()))
+		{
+			final Party p = player.getParty();
+			final boolean inRealLeaderParty = (p != null) && !p.isLeader(player) && (p.getLeader() != null) && !AiBotManager.getInstance().isBot(p.getLeader());
+			if (!inRealLeaderParty)
+			{
+				// Wait for the saved own-party leader to assemble us instead of opening a separate instance/bot party.
+				return;
+			}
+		}
 		ensureParty(player, cfg);
 		final Party ledBy = player.getParty();
 		if ((ledBy != null) && !ledBy.isLeader(player) && (ledBy.getLeader() != null) && !AiBotManager.getInstance().isBot(ledBy.getLeader()))
@@ -852,12 +890,17 @@ public class AutoOfflineKeeper
 	
 	private void ensureParty(Player player, CharFarmConfig cfg)
 	{
-		if (!cfg.autoParty)
+		Party party = player.getParty();
+		if ((party != null) && !party.isLeader(player))
 		{
 			return;
 		}
-		Party party = player.getParty();
-		if ((party != null) && !party.isLeader(player))
+		if (cfg.ownCharsFirst)
+		{
+			assembleOwnParty(player, cfg);
+			party = player.getParty();
+		}
+		if (!cfg.autoParty)
 		{
 			return;
 		}
@@ -1078,6 +1121,288 @@ public class AutoOfflineKeeper
 			}
 		}
 		return count;
+	}
+	
+	public static long resolveOwnerTgId(int charId, Player player)
+	{
+		if (player != null)
+		{
+			final long bridgeTg = TelegramBridge.ownerTgId(player);
+			if (bridgeTg > 0)
+			{
+				return bridgeTg;
+			}
+			final String acc = player.getAccountName();
+			if ((acc != null) && acc.startsWith("tg_"))
+			{
+				try
+				{
+					return Long.parseLong(acc.substring(3));
+				}
+				catch (Exception ignored)
+				{
+				}
+			}
+		}
+		final CharFarmConfig cfg = CHAR_CONFIGS.get(charId);
+		return (cfg != null) ? cfg.tgId : 0L;
+	}
+	
+	public static boolean isSameOwner(Player a, Player b)
+	{
+		if ((a == null) || (b == null) || (a == b))
+		{
+			return false;
+		}
+		final long ta = resolveOwnerTgId(a.getObjectId(), a);
+		final long tb = resolveOwnerTgId(b.getObjectId(), b);
+		if ((ta > 0) && (ta == tb))
+		{
+			return true;
+		}
+		final String aa = a.getAccountName();
+		final String ab = b.getAccountName();
+		return (aa != null) && !aa.isEmpty() && aa.equalsIgnoreCase(ab);
+	}
+	
+	private static boolean isInLogoutGrace(int charId)
+	{
+		final long lastLogout = _lastRealLogout.getOrDefault(charId, 0L);
+		return (System.currentTimeMillis() - lastLogout) < LOGOUT_GRACE_MS;
+	}
+	
+	private static boolean isReservedByOwnLeader(int charId)
+	{
+		for (Map.Entry<Integer, CharFarmConfig> e : CHAR_CONFIGS.entrySet())
+		{
+			final int leaderId = e.getKey().intValue();
+			if (leaderId == charId)
+			{
+				continue;
+			}
+			final CharFarmConfig lcfg = e.getValue();
+			if (lcfg.ownCharsFirst && !lcfg.paused && !lcfg.excludedOwnIds.contains(charId) && lcfg.savedPartyMembers.contains(charId))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	private static boolean isOwnPartyLeaderPriority(Player cand)
+	{
+		if (cand == null)
+		{
+			return false;
+		}
+		final CharFarmConfig ccfg = CHAR_CONFIGS.get(cand.getObjectId());
+		if ((ccfg == null) || !ccfg.ownCharsFirst)
+		{
+			return false;
+		}
+		final Party cp = cand.getParty();
+		return (cp != null) && cp.isLeader(cand) && (cp.getMemberCount() > 1);
+	}
+	
+	public static int assembleOwnParty(Player leader, CharFarmConfig cfg)
+	{
+		if ((leader == null) || !leader.isOnline() || (cfg == null) || !cfg.ownCharsFirst)
+		{
+			return 0;
+		}
+		Party party = leader.getParty();
+		if ((party != null) && !party.isLeader(leader))
+		{
+			return 0;
+		}
+		
+		final int baseTarget = cfg.autoParty ? Math.max(1, Math.min(9, cfg.targetPartySize)) : 9;
+		final int maxSize = Math.min(9, Math.max(baseTarget, cfg.savedPartyMembers.size() + 1));
+		final long myTg = resolveOwnerTgId(leader.getObjectId(), leader);
+		
+		final List<Player> ordered = new ArrayList<>();
+		final Set<Integer> seen = new LinkedHashSet<>();
+		seen.add(leader.getObjectId());
+		
+		// 1. Saved own party members first (spawn offline keepers if restoring after server restart).
+		for (Integer cidObj : cfg.savedPartyMembers)
+		{
+			final int cid = cidObj.intValue();
+			if (seen.contains(cid) || cfg.excludedOwnIds.contains(cid))
+			{
+				continue;
+			}
+			seen.add(cid);
+			Player cand = World.getPlayer(cid);
+			if ((cand == null) && !isInLogoutGrace(cid))
+			{
+				cand = spawnOfflineKeeper(cid);
+			}
+			if (cand != null)
+			{
+				ordered.add(cand);
+			}
+		}
+		
+		// 2. Other online players of the same owner.
+		for (Player cand : World.getPlayers())
+		{
+			if ((cand == null) || !cand.isOnline() || seen.contains(cand.getObjectId()) || cfg.excludedOwnIds.contains(cand.getObjectId()))
+			{
+				continue;
+			}
+			if (AiBotManager.getInstance().isBot(cand) || !isSameOwner(leader, cand))
+			{
+				continue;
+			}
+			seen.add(cand.getObjectId());
+			ordered.add(cand);
+		}
+		
+		// 3. Other non-paused managed characters of the same owner (spawn offline keeper if needed).
+		if (myTg > 0)
+		{
+			for (Map.Entry<Integer, CharFarmConfig> e : CHAR_CONFIGS.entrySet())
+			{
+				final int cid = e.getKey().intValue();
+				if (seen.contains(cid) || cfg.excludedOwnIds.contains(cid))
+				{
+					continue;
+				}
+				final CharFarmConfig ccfg = e.getValue();
+				if (ccfg.paused || (resolveOwnerTgId(cid, World.getPlayer(cid)) != myTg))
+				{
+					continue;
+				}
+				seen.add(cid);
+				Player cand = World.getPlayer(cid);
+				if ((cand == null) && !isInLogoutGrace(cid))
+				{
+					cand = spawnOfflineKeeper(cid);
+				}
+				if (cand != null)
+				{
+					ordered.add(cand);
+				}
+			}
+		}
+		
+		boolean savedChanged = false;
+		if (party != null)
+		{
+			for (Player existing : party.getMembers())
+			{
+				if ((existing != null) && (existing != leader) && isSameOwner(leader, existing))
+				{
+					if (cfg.savedPartyMembers.add(existing.getObjectId()))
+					{
+						savedChanged = true;
+					}
+				}
+			}
+		}
+		
+		for (Player cand : ordered)
+		{
+			if ((cand == null) || !cand.isOnline() || cand.isDead() || cand.isInStoreMode() || cand.isInOlympiadMode())
+			{
+				continue;
+			}
+			party = leader.getParty();
+			if (cand.getParty() != null)
+			{
+				if (cand.getParty() == party)
+				{
+					if (cfg.savedPartyMembers.add(cand.getObjectId()))
+					{
+						savedChanged = true;
+					}
+					continue;
+				}
+				final Player oldLeader = cand.getParty().getLeader();
+				// Do not steal from another real player's party or an active ownCharsFirst leader party.
+				if ((oldLeader != null) && (oldLeader != cand) && !AiBotManager.getInstance().isBot(oldLeader))
+				{
+					continue;
+				}
+			}
+			if (isOwnPartyLeaderPriority(cand))
+			{
+				continue;
+			}
+			if ((party != null) && (party.getMemberCount() >= maxSize))
+			{
+				// Make room by dismissing one AI bot.
+				Player botToKick = null;
+				for (Player m : party.getMembers())
+				{
+					if ((m != null) && (m != leader) && AiBotManager.getInstance().isBot(m))
+					{
+						botToKick = m;
+						break;
+					}
+				}
+				if (botToKick == null)
+				{
+					break;
+				}
+				if (botToKick.getInstanceId() > 0)
+				{
+					botToKick.setInstanceId(0);
+					botToKick.teleToLocation(SAFE_TOWN_FALLBACK, 0, 80);
+					botToKick.onTeleported();
+				}
+				party.removePartyMember(botToKick, PartyMessageType.NONE);
+			}
+			if (cand.isInParty())
+			{
+				cand.getParty().removePartyMember(cand, PartyMessageType.NONE);
+			}
+			if (party == null)
+			{
+				party = new Party(leader, resolveLootType(cfg.partyLoot));
+				leader.setParty(party);
+			}
+			cand.joinParty(party);
+			if (cand.getParty() == party)
+			{
+				PassiveBuffManager.getInstance().ensurePassiveBuffs(cand);
+				if (cfg.savedPartyMembers.add(cand.getObjectId()))
+				{
+					savedChanged = true;
+				}
+				if (leader.getInstanceId() > 0)
+				{
+					pullMissingPartyMembers(leader);
+				}
+				else if ((cand.getInstanceId() != 0) || !cand.isInsideRadius3D(leader, 1500))
+				{
+					cand.setInstanceId(0);
+					cand.teleToLocation(leader.getLocation(), 0, 60);
+					cand.onTeleported();
+				}
+			}
+		}
+		
+		if (savedChanged)
+		{
+			saveConfig(leader.getObjectId(), myTg, cfg);
+		}
+		
+		party = leader.getParty();
+		if (party == null)
+		{
+			return 0;
+		}
+		int ownCount = 0;
+		for (Player m : party.getMembers())
+		{
+			if ((m != null) && (m != leader) && isSameOwner(leader, m))
+			{
+				ownCount++;
+			}
+		}
+		return ownCount;
 	}
 	
 	private void ensureOpenWorldZone(Player player, CharFarmConfig cfg)

@@ -471,6 +471,7 @@ pub async fn party_screen(ctx: &Ctx, chat: i64, live: bool) -> Screen {
     let members = v["members"].as_array().cloned().unwrap_or_default();
     let tsize = n(&v, "targetSize");
     let auto_party = v["autoParty"].as_bool() != Some(false);
+    let own_first = v["ownCharsFirst"].as_bool() == Some(true);
     let loot_id = v["loot"].as_i64().unwrap_or(1);
     let loot_name = loot_label(loot_id);
     let caption = if members.is_empty() {
@@ -488,6 +489,9 @@ pub async fn party_screen(ctx: &Ctx, chat: i64, live: bool) -> Screen {
         ],
         vec![
             btn(if auto_party { "🤖 Автопаті: ON" } else { "✋ Автопаті: OFF" }, if auto_party { "pauto:0" } else { "pauto:1" }),
+            btn(if own_first { "👥 Свої перші: ON" } else { "👥 Свої перші: OFF" }, if own_first { "pown:0" } else { "pown:1" }),
+        ],
+        vec![
             btn("🎲 Лут паті", "ploot"),
             btn("🔄 Оновити", "party"),
             btn("🏠 Меню", "menu"),
@@ -1538,6 +1542,11 @@ pub async fn route(ctx: &Arc<Ctx>, chat: i64, cmd: &str, arg: &str, msg_ctx: Opt
         "pauto" => {
             let on = if arg == "1" { 1 } else { 0 };
             let _ = ctx.bridge_for(chat, &format!("/party/manage?action=auto&on={}", on), true).await;
+            Some(party_screen(ctx, chat, false).await)
+        }
+        "pown" => {
+            let on = if arg == "1" { 1 } else { 0 };
+            let _ = ctx.bridge_for(chat, &format!("/party/manage?action=own_first&on={}", on), true).await;
             Some(party_screen(ctx, chat, false).await)
         }
         "preb" => {
