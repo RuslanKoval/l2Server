@@ -47,9 +47,11 @@ function curve(list, t) { // piecewise linear, list = [[time, v...], ...]
 }
 
 export function createFx(scene, camera, renderer, base = '') {
-  let DB = null, loading = null;
+  let DB = null, loading = null, qualityMode = 'balanced';
   const texCache = new Map(), meshCache = new Map(), running = [];
   const tl = new THREE.TextureLoader();
+  const setQuality = (mode) => { qualityMode = mode === 'eco' || mode === 'high' ? mode : 'balanced'; };
+  const maxPointSize = () => Math.max(96, Math.min(320, (qualityMode === 'eco' ? 140 : qualityMode === 'high' ? 300 : 200) * (renderer.domElement.height / 720)));
   const load = () => (loading = loading || fetch(base + 'fx/skills.json?v=2').then((r) => r.json()).then((j) => { DB = j; }).catch(() => { DB = {}; }));
   const getTex = (n, mesh = false) => {
     const key = mesh ? `mesh:${n}` : n;
@@ -74,14 +76,14 @@ export function createFx(scene, camera, renderer, base = '') {
   };
 
   const spriteMat = (e, tex) => new THREE.ShaderMaterial({
-    uniforms: { uTex: { value: tex }, uPx: { value: 400 }, uSub: { value: new THREE.Vector2(e.su || 1, e.sv || 1) }, uStyle: { value: e.ds ?? 3 } },
-    vertexShader: `attribute vec2 aSize; attribute float aAng; attribute float aFrame; attribute vec4 aCol; uniform float uPx;
+    uniforms: { uTex: { value: tex }, uPx: { value: 400 }, uMaxPt: { value: 200 }, uSub: { value: new THREE.Vector2(e.su || 1, e.sv || 1) }, uStyle: { value: e.ds ?? 3 } },
+    vertexShader: `attribute vec2 aSize; attribute float aAng; attribute float aFrame; attribute vec4 aCol; uniform float uPx, uMaxPt;
       varying vec4 vCol; varying vec2 vRatio; varying float vAng; varying float vFrame;
       void main() {
         vCol=aCol; vAng=aAng; vFrame=aFrame;
         float diameter=max(length(aSize), 0.001); vRatio=diameter/max(aSize, vec2(0.001));
         vec4 mv=modelViewMatrix*vec4(position,1.0); gl_Position=projectionMatrix*mv;
-        gl_PointSize=clamp(diameter*uPx/max(0.1,-mv.z),1.0,420.0);
+        gl_PointSize=clamp(diameter*uPx/max(0.1,-mv.z),1.0,uMaxPt);
       }`,
     fragmentShader: `uniform sampler2D uTex; uniform vec2 uSub; uniform float uStyle;
       varying vec4 vCol; varying vec2 vRatio; varying float vAng; varying float vFrame;
@@ -116,19 +118,109 @@ export function createFx(scene, camera, renderer, base = '') {
     return material;
   }
 
-  function makeEmitter(e, fx) {
-    const O = { e, t: -rnd(e.delay), spawned: 0, acc: 0, list: [], total: e.mp || (e.pps >= 500 ? 1 : 24), fx };
-    O.resp = !!e.resp; O.pps = Math.max(0.5, e.pps || 10);
+  // Additive emitters can share a draw. Keep alpha and modulating effects
+  // in the original per-emitter order. Batches live only while referenced.
+  const batches = new Map();
+  const pose = new THREE.Object3D(), world = new THREE.Matrix4(), point = new THREE.Vector3();
+  function batchFor(e) {
+    const key = JSON.stringify([e.k, e.mesh, e.tex, e.ds, e.su, e.sv]);
+    let batch = batches.get(key);
+    if (!batch) {
+      batch = { key, refs: 0, chunks: [], used: 0, capacity: e.k === 's' ? 256 : 128 };
+      batches.set(key, batch);
+    }
+    batch.refs++;
+    return batch;
+  }
+  function spriteGeometry(n) {
+    const geo = new THREE.BufferGeometry();
+    for (const [name, size] of [['position', 3], ['aSize', 2], ['aAng', 1], ['aFrame', 1], ['aCol', 4]]) {
+      geo.setAttribute(name, new THREE.BufferAttribute(new Float32Array(n * size), size).setUsage(THREE.DynamicDrawUsage));
+    }
+    geo.setDrawRange(0, 0);
+    return geo;
+  }
+  function chunkFor(O) {
+    const { batch, e, texture } = O;
+    const slot = Math.floor(batch.used / batch.capacity);
+    if (batch.chunks[slot]) return batch.chunks[slot];
+    let obj;
     if (e.k === 's') {
-      const geo = new THREE.BufferGeometry(); const N = Math.min(O.total + 4, 140); O.N = N;
-      for (const [n, s] of [['position', 3], ['aSize', 2], ['aAng', 1], ['aFrame', 1], ['aCol', 4]]) geo.setAttribute(n, new THREE.BufferAttribute(new Float32Array(N * s), s));
-      geo.setDrawRange(0, 0);
-      O.mat = spriteMat(e, getTex(e.tex)); O.obj = new THREE.Points(geo, O.mat); O.obj.frustumCulled = false;
+      obj = new THREE.Points(spriteGeometry(batch.capacity), spriteMat(e, texture));
     } else {
-      O.geo = getMesh(e.mesh);
+      const geo = O.geo.clone();
+      const rgba = new THREE.InstancedBufferAttribute(new Float32Array(batch.capacity * 4), 4);
+      geo.setAttribute('aTint', rgba.setUsage(THREE.DynamicDrawUsage));
+      const material = meshMat(e, texture);
+      material.forceSinglePass = true;
+      material.onBeforeCompile = shader => {
+        shader.vertexShader = 'attribute vec4 aTint; varying vec4 vTint;\n' +
+          shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vTint = aTint;');
+        shader.fragmentShader = 'varying vec4 vTint;\n' +
+          shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor *= vTint;');
+      };
+      obj = new THREE.InstancedMesh(geo, material, batch.capacity);
+      obj.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    }
+    obj.frustumCulled = false;
+    scene.add(obj);
+    batch.chunks.push(obj);
+    return obj;
+  }
+  function upload(attr, n) {
+    attr.clearUpdateRanges();
+    attr.addUpdateRange(0, n * attr.itemSize);
+    attr.needsUpdate = true;
+  }
+  function flushBatches(uPx, uMaxPt) {
+    for (const batch of batches.values()) {
+      for (const [i, obj] of batch.chunks.entries()) {
+        const count = Math.min(batch.capacity, batch.used - i * batch.capacity);
+        obj.visible = count > 0 && batch.refs > 0;
+        if (!obj.visible) continue;
+        if (obj.isPoints) {
+          obj.geometry.setDrawRange(0, count);
+          obj.material.uniforms.uPx.value = uPx;
+          obj.material.uniforms.uMaxPt.value = uMaxPt;
+          for (const attr of Object.values(obj.geometry.attributes)) upload(attr, count);
+        } else {
+          obj.count = count;
+          upload(obj.instanceMatrix, count);
+          upload(obj.geometry.attributes.aTint, count);
+        }
+      }
+      if (!batch.refs) {
+        for (const obj of batch.chunks) {
+          scene.remove(obj);
+          if (obj.isInstancedMesh) obj.dispose();
+          obj.geometry.dispose();
+          obj.material.dispose();
+        }
+        batches.delete(batch.key);
+      }
+    }
+  }
+
+  function makeEmitter(e, fx) {
+    const rawTotal = e.mp || (e.pps >= 500 ? 1 : 24);
+    const scale = rawTotal > 1 ? (qualityMode === 'eco' ? 0.5 : qualityMode === 'balanced' ? 0.75 : 1) : 1;
+    const total = Math.max(1, Math.round(rawTotal * scale));
+    const O = { e, t: -rnd(e.delay), spawned: 0, acc: 0, list: [], total, fx };
+    O.resp = !!e.resp; O.pps = Math.max(0.5, (e.pps || 10) * scale);
+    const sprite = e.k === 's';
+    if (sprite) O.N = Math.min(O.total + 4, 140);
+    else O.geo = getMesh(e.mesh);
+    O.texture = e.tex ? getTex(e.tex, !sprite) : null;
+    if (blendOf(e).blending === THREE.AdditiveBlending) {
+      O.batch = batchFor(e);
+    } else if (sprite) {
+      O.mat = spriteMat(e, O.texture);
+      O.obj = new THREE.Points(spriteGeometry(O.N), O.mat);
+      O.obj.frustumCulled = false;
+    } else {
       O.meshes = [];
       for (let i = 0; i < Math.min(O.total + 2, 40); i++) {
-        const m = new THREE.Mesh(O.geo, meshMat(e, e.tex ? getTex(e.tex, true) : null));
+        const m = new THREE.Mesh(O.geo, meshMat(e, O.texture));
         m.visible = false; m.frustumCulled = false; fx.group.add(m); O.meshes.push(m);
       }
     }
@@ -176,9 +268,9 @@ export function createFx(scene, camera, renderer, base = '') {
   }
 
   const col = new THREE.Color();
-  function drawEmitter(O, uPx) {
+  function drawEmitter(O, uPx, uMaxPt) {
     const e = O.e, L = O.list;
-    const tx = O.mat ? O.mat.uniforms.uTex.value : (O.meshes && O.meshes[0] && O.meshes[0].material.map);
+    const tx = O.texture;
     if ((e.tex && tx && !tx.image) || (e.k === 'm' && (!O.geo.index))) { if (O.obj) O.obj.geometry.setDrawRange(0, 0); if (O.meshes) O.meshes.forEach((m) => { m.visible = false; }); return; }
     for (let i = 0; i < L.length; i++) {
       const P = L[i], t = P.age / P.life;
@@ -197,22 +289,37 @@ export function createFx(scene, camera, renderer, base = '') {
       }
       r *= P.cm[0]; g *= P.cm[1]; b *= P.cm[2];
       if (e.k === 's') {
-        const geo = O.obj.geometry, A = geo.attributes; if (i >= O.N) break;
-        A.position.setXYZ(i, P.px * K, P.pz * K, P.py * K);
+        const A = (O.batch ? chunkFor(O) : O.obj).geometry.attributes;
+        const j = O.batch ? O.batch.used++ % O.batch.capacity : i;
+        point.set(P.px * K, P.pz * K, P.py * K);
+        if (O.batch) point.applyMatrix4(O.fx.group.matrix);
+        A.position.setXYZ(j, point.x, point.y, point.z);
         const spriteScale = sc * K * O.fx.group.scale.x;
-        A.aSize.setXY(i, Math.abs(P.sx * spriteScale), Math.abs((e.uni ? P.sx : P.sy) * spriteScale));
-        A.aAng.array[i] = P.ang;
-        A.aFrame.array[i] = e.rnd ? P.frame0 : P.frame0 + Math.floor(t * (P.lastFrame - P.frame0 + 1));
-        A.aCol.setXYZW(i, r, g, b, al);
+        A.aSize.setXY(j, Math.abs(P.sx * spriteScale), Math.abs((e.uni ? P.sx : P.sy) * spriteScale));
+        A.aAng.array[j] = P.ang;
+        A.aFrame.array[j] = e.rnd ? P.frame0 : P.frame0 + Math.floor(t * (P.lastFrame - P.frame0 + 1));
+        A.aCol.setXYZW(j, r, g, b, al);
+      } else if (O.batch) {
+        const obj = chunkFor(O), j = O.batch.used++ % O.batch.capacity;
+        pose.position.set(P.px * K, P.pz * K, P.py * K);
+        pose.scale.set(P.sx * sc, P.sz * sc, P.sy * sc);
+        pose.rotation.set(P.ax, P.ang, P.ay);
+        pose.updateMatrix();
+        obj.setMatrixAt(j, world.multiplyMatrices(O.fx.group.matrix, pose.matrix));
+        obj.geometry.attributes.aTint.setXYZW(j, r, g, b, Math.min(1, al));
       } else {
         const m = O.meshes[i]; if (!m) break; m.visible = true;
         m.position.set(P.px * K, P.pz * K, P.py * K); m.scale.set(P.sx * sc, P.sz * sc, P.sy * sc);
         m.rotation.set(P.ax, P.ang, P.ay); col.setRGB(r, g, b); m.material.color.copy(col); m.material.opacity = Math.min(1, al);
       }
     }
+    if (O.batch) return;
     if (e.k === 's') {
-      const geo = O.obj.geometry, A = geo.attributes; geo.setDrawRange(0, Math.min(L.length, O.N));
-      for (const k in A) A[k].needsUpdate = true; O.mat.uniforms.uPx.value = uPx;
+      const geo = O.obj.geometry, A = geo.attributes, count = Math.min(L.length, O.N);
+      geo.setDrawRange(0, count);
+      if (count) for (const k in A) upload(A[k], count);
+      O.mat.uniforms.uPx.value = uPx;
+      O.mat.uniforms.uMaxPt.value = uMaxPt;
     } else for (let i = L.length; i < O.meshes.length; i++) O.meshes[i].visible = false;
   }
 
@@ -240,7 +347,9 @@ export function createFx(scene, camera, renderer, base = '') {
 
   function update(dt) {
     if (!running.length) return;
+    for (const batch of batches.values()) batch.used = 0;
     const uPx = 0.5 * renderer.domElement.height * camera.projectionMatrix.elements[5];
+    const uMaxPt = maxPointSize();
     for (let i = running.length - 1; i >= 0; i--) {
       const fx = running[i]; fx.t += dt;
       const a = fx.anchor();
@@ -249,16 +358,18 @@ export function createFx(scene, camera, renderer, base = '') {
         fx.group.rotation.y = a.yaw || 0;
         fx.group.scale.setScalar(a.scale ?? 1);
       }
+      fx.group.updateMatrix();
       const alive = a && !a.stop;
       let any = false;
-      for (const O of fx.emitters) { if (stepEmitter(O, dt, alive)) any = true; drawEmitter(O, uPx); }
+      for (const O of fx.emitters) { if (stepEmitter(O, dt, alive)) any = true; drawEmitter(O, uPx, uMaxPt); }
       if (!any || (fx.flight && fx.t > fx.dur + 0.12)) {
         scene.remove(fx.group);
-        for (const O of fx.emitters) { if (O.obj) { O.obj.geometry.dispose(); O.mat.dispose(); } if (O.meshes) O.meshes.forEach((m) => m.material.dispose()); }
+        for (const O of fx.emitters) { if (O.batch) O.batch.refs--; if (O.obj) { O.obj.geometry.dispose(); O.mat.dispose(); } if (O.meshes) O.meshes.forEach((m) => m.material.dispose()); }
         running.splice(i, 1);
       }
     }
+    flushBatches(uPx, uMaxPt);
   }
   const dbg = () => running.map((fx) => ({ pos: fx.group.position.toArray().map((x) => +x.toFixed(2)), t: +fx.t.toFixed(2), em: fx.emitters.map((O) => ({ k: O.e.k, n: O.e.tex || O.e.mesh, live: O.list.length, p0: O.list[0] && [O.list[0].px, O.list[0].py, O.list[0].pz].map((x) => +x.toFixed(1)), wp: O.meshes && O.meshes[0] ? O.meshes[0].position.toArray().map((x) => +x.toFixed(2)) : null })) }));
-  return { play, update, has, load, dbg, count: () => running.length };
+  return { play, update, has, load, dbg, count: () => running.length, setQuality };
 }

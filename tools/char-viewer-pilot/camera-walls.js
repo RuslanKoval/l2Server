@@ -137,7 +137,7 @@ export function createWallFader(meshes, { includeOverhead = false, indoor = fals
   const treeStack = [];
   const lastEye = new THREE.Vector3(), lastSubject = new THREE.Vector3();
   const lastBlocked = new Map();
-  let hidden = new Set(), checkedAt = -Infinity, lastHeight = 0, lastAspect = 0;
+  let hidden = new Set(), holding = false, checkedAt = -Infinity, lastHeight = 0, lastAspect = 0;
 
   function collectForeground(result, camera, subject, height) {
     // Crop the foreground check to the projected character, with room for
@@ -260,15 +260,21 @@ export function createWallFader(meshes, { includeOverhead = false, indoor = fals
     if (!subject) {
       blocked = new Set();
       lastBlocked.clear();
+      holding = false;
       checkedAt = -Infinity;
-    } else if (now - checkedAt >= minInterval && (now - checkedAt >= 80 || lastEye.distanceToSquared(eye) > 0.0025
+    } else if (now - checkedAt >= minInterval && ((holding && now - checkedAt >= 80) || lastEye.distanceToSquared(eye) > 0.0025
       || lastSubject.distanceToSquared(subject) > 0.0025 || height !== lastHeight || camera?.aspect !== lastAspect)) {
       blocked = check(eye, subject, height, camera);
       // Keep adjoining walls clear as the view crosses corners and seams.
       for (const wall of blocked) lastBlocked.set(wall, now);
+      holding = false;
       for (const [wall, last] of lastBlocked) {
-        if (now - last <= HOLD_MS) blocked.add(wall);
-        else lastBlocked.delete(wall);
+        if (now - last <= HOLD_MS) {
+          if (!blocked.has(wall)) {
+            blocked.add(wall);
+            holding = true;
+          }
+        } else lastBlocked.delete(wall);
       }
       checkedAt = now;
       lastEye.copy(eye);
