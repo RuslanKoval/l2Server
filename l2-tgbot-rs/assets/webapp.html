@@ -2471,7 +2471,7 @@ async function w3dPoll(view) {
         if (W3D.gl) w3dPost({ r: data, ev: W3D.ev, pollMs: w3dCadence() });
       }
     }
-    catch (e) { const i = view === w3dView() && $('w3d-info'); if (i) i.innerHTML = `<span class="c-red">${esc(e.message)}</span>`; }
+    catch (e) { const i = view === w3dView() && $('w3d-info'); if (i) { i._lastInfo = null; i.innerHTML = `<span class="c-red">${esc(e.message)}</span>`; } }
     finally { W3D.busy = false; }
   }
   const urgent = W3D.pollAgain || view !== w3dView();
@@ -2489,7 +2489,7 @@ function w3dIngest(r) {
     if (!en) { en = { oid: id, x, y, z, a: 0 }; W3D.ents.set(id, en); }
     const prevAct = en.act, prevCast = en.cast;
     Object.assign(en, { kind, tx: x, ty: y, tz: z, name: o.name, level: o.level, hp: o.hp != null ? o.hp : (o.hpPct != null ? o.hpPct : 100), act: o.dead ? 'dead' : (o.act || 'idle'), cast: o.cast || '', tgt: o.tgt || 0, h: o.h || 0, champ: o.champ, raid: o.raid, cls: o.cls || '', bot: o.bot, drop: kind === 'drop', count: o.count });
-    if (!isNew && kind !== 'drop') {
+    if (!W3D.gl && !isNew && kind !== 'drop') {
       if (prevAct && prevAct !== 'dead' && en.act === 'dead') {
         w3dBurst(id, 26, ['#c9d6ff', '#8f9bb8', '#ffffff'], { speed: 70, up: 260, g: -40, life: 1300, z: 40, size: 3 });
         if (kind === 'mob') W3D.fx.push({ t: performance.now(), at: id, txt: '☠', col: '#d7dbe6', big: true });
@@ -2514,15 +2514,15 @@ function w3dIngest(r) {
   const hits = st.recentHits || [];
   if (W3D.lastHit === null) W3D.lastHit = hits.reduce((m, h) => Math.max(m, h.id), 0);
   hits.filter((h) => h.id > W3D.lastHit).slice(-6).forEach((h, i) => {
-    w3dBurst(h.t, h.c ? 22 : 9, h.c ? ['#ffd54f', '#fff3c4', '#ff9f43'] : h.s ? ['#8cc4ff', '#d6e8ff'] : ['#ff8a8a', '#ffd0c0'], { delay: i * 120, speed: h.c ? 230 : 150, size: h.c ? 3.2 : 2.4 });
-    if (h.c) W3D.shake = performance.now() + i * 120;
+    if (!W3D.gl) w3dBurst(h.t, h.c ? 22 : 9, h.c ? ['#ffd54f', '#fff3c4', '#ff9f43'] : h.s ? ['#8cc4ff', '#d6e8ff'] : ['#ff8a8a', '#ffd0c0'], { delay: i * 120, speed: h.c ? 230 : 150, size: h.c ? 3.2 : 2.4 });
+    if (!W3D.gl && h.c) W3D.shake = performance.now() + i * 120;
     W3D.ev.push({ k: 'hit', t: h.t, dt: fmt(h.d), c: !!h.c, s: h.s || '', i });
-    W3D.fx.push({ t: performance.now() + i * 120, at: h.t, txt: (h.c ? '-' + fmt(h.d) + '!' : '-' + fmt(h.d)), sub: h.s || 'з руки', ox: (Math.random() - 0.5) * 70, col: h.c ? '#ffd54f' : (h.s ? '#8cc4ff' : '#ff7a8a'), big: h.c });
+    if (!W3D.gl) W3D.fx.push({ t: performance.now() + i * 120, at: h.t, txt: (h.c ? '-' + fmt(h.d) + '!' : '-' + fmt(h.d)), sub: h.s || 'з руки', ox: (Math.random() - 0.5) * 70, col: h.c ? '#ffd54f' : (h.s ? '#8cc4ff' : '#ff7a8a'), big: h.c });
   });
   W3D.lastHit = hits.reduce((m, h) => Math.max(m, h.id), W3D.lastHit);
   const log = st.skillLog || [];
   if (W3D.lastSkill === null) W3D.lastSkill = log.reduce((m, u) => Math.max(m, u.id), 0);
-  log.filter((u) => u.id > W3D.lastSkill).forEach((u) => { W3D.fx.push({ t: performance.now(), at: W3D.selfId, txt: '✦ ' + u.n, col: '#a9d1ff', skill: true }); W3D.ev.push({ k: 'skill', n: u.n }); });
+  log.filter((u) => u.id > W3D.lastSkill).forEach((u) => { if (!W3D.gl) W3D.fx.push({ t: performance.now(), at: W3D.selfId, txt: '✦ ' + u.n, col: '#a9d1ff', skill: true }); W3D.ev.push({ k: 'skill', n: u.n }); });
   W3D.lastSkill = log.reduce((m, u) => Math.max(m, u.id), W3D.lastSkill);
 }
 function w3dInfo() {
@@ -2531,10 +2531,15 @@ function w3dInfo() {
   const en = W3D.sel && W3D.ents.get(W3D.sel);
   const ACT = { atk: '⚔️ атакує', cast: '✨ кастує', move: '🏃 рухається', fight: '⚔️ у бою', idle: '💤 стоїть', dead: '💀 мертвий' };
   const tgtName = (id) => { const t = id && W3D.ents.get(id); return t ? t.name : ''; };
-  box.innerHTML = `<div class="between"><span>${S.st && S.st.instance ? esc(instLong(S.st.instance)) : '📍 ' + esc(r.self && r.self.town)}</span><span class="faint">${k.mobs || 0} мобів · ${k.party || 0} паті · ${k.players || 0} гравців</span></div>
+  const html = `<div class="between"><span>${S.st && S.st.instance ? esc(instLong(S.st.instance)) : '📍 ' + esc(r.self && r.self.town)}</span><span class="faint">${k.mobs || 0} мобів · ${k.party || 0} паті · ${k.players || 0} гравців</span></div>
     ${en ? `<div class="li" style="margin-top:8px"><b style="color:${w3dColor(en)}">●</b><div class="grow" style="min-width:0"><div class="t ell">${esc(en.name || '')} ${en.level ? `<span class="faint">Lv.${en.level}</span>` : ''}</div>
       <div class="faint ell">${ACT[en.act] || ''}${en.cast ? ' · ' + esc(en.cast) : ''}${tgtName(en.tgt) ? ' → ' + esc(tgtName(en.tgt)) : ''}${en.cls ? ' · ' + esc(prettyClass(en.cls)) : ''}</div></div>
       ${en.drop ? `<b class="c-cyan">×${fmt(en.count || 1)}</b>` : `<b class="c-red">${en.hp}%</b>`}</div>` : '<div class="faint" style="margin-top:6px">Натисни на персонажа чи моба на сцені, щоб побачити, що він робить.</div>'}`;
+  // Avoid rebuilding identical status markup on every radar response.
+  if (box._lastInfo !== html) {
+    box.innerHTML = html;
+    box._lastInfo = html;
+  }
 }
 function w3dColor(en) {
   if (en.act === 'dead') return W3D_COL.dead;

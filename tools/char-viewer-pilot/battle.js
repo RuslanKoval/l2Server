@@ -1075,6 +1075,17 @@ async function buildChar(lk) {
       o.bind(new THREE.Skeleton(bones, o.skeleton.boneInverses), o.bindMatrix);
     });
     if (!ok) shared.push(sc);
+    else {
+      // All skin bindings now use the upper bones. Drop only bone-only subtrees.
+      const unused = [];
+      sc.traverse((node) => {
+        if (!node.isBone || node.parent?.isBone) return;
+        let pure = true;
+        node.traverse((child) => { if (!child.isBone) pure = false; });
+        if (pure) unused.push(node);
+      });
+      for (const bone of unused) bone.removeFromParent();
+    }
   }
   // The animation and armor exports may spell the same bone with different case.
   // Three.js binds tracks by exact name, including the root motion on Bip01.
@@ -1363,6 +1374,7 @@ function setAnim(en, key, restart = false) {
   const movementFade = !en.model.mob && (key === 'move' ? 0.075
     : en.clip === anims.move && (key === 'idle' || key === 'fight') ? 0.11 : 0);
   const fade = cast ? Math.min(0.08, (cast.to - cast.from) / 2500) : timing ? 0.08 : movementFade || 0.2;
+  en.skippedTime = 0;
   en.animTiming = timing;
   en.model.mixers.forEach((mx, i) => {
     const a = mx.clipAction(clip); a.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, once ? 1 : Infinity); a.clampWhenFinished = once;
@@ -1815,7 +1827,7 @@ const up = (e) => { if (ptrs.size === 1 && moved < 8 && !pinch) pickAt(e); ptrs.
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', (e) => ptrs.delete(e.pointerId));
 cv.addEventListener('wheel', (e) => { e.preventDefault(); cam.dist = Math.max(6, Math.min(80, cam.dist * (e.deltaY > 0 ? 1.12 : 0.89))); }, { passive: false });
 const ndc = new THREE.Vector3();
-function screenOf(v) { ndc.copy(v).project(camera); return [(ndc.x + 1) / 2 * ov.clientWidth, (1 - ndc.y) / 2 * ov.clientHeight, ndc.z]; }
+function screenOf(v, w = ov.clientWidth, h = ov.clientHeight) { ndc.copy(v).project(camera); return [(ndc.x + 1) / 2 * w, (1 - ndc.y) / 2 * h, ndc.z]; }
 function pickAt(e) {
   const r = cv.getBoundingClientRect(); const mx = e.clientX - r.left, my = e.clientY - r.top;
   let best = 0, bd = 44;
@@ -1926,6 +1938,17 @@ function updateFrameLoop() {
 }
 document.addEventListener('visibilitychange', updateFrameLoop);
 
+// The hall floor is immutable for the lifetime of its scene. Cache exact
+// coordinates only, so a step onto a grate always gets a fresh sample.
+function actorRiftFloor(en) {
+  const { x, y, z } = en.wc;
+  const last = en.floorSample;
+  if (last && last.scene === TM.rift.floorFor && last.x === x && last.y === y && last.z === z) return last.value;
+  const value = TM.rift.floorFor(en.wc);
+  en.floorSample = { scene: TM.rift.floorFor, x, y, z, value };
+  return value;
+}
+
 function frame(timestamp) {
   frameId = 0;
   if (document.hidden) return;
@@ -1972,7 +1995,7 @@ function frame(timestamp) {
     }
     const floor = TM.plaza ? giranPlazaFloor(en.wc.x, en.wc.y, en.wc.z) : null;
     const riftFloor = TM.rift && TM.useBakedFloor
-      ? (en.id === selfId ? selfSmooth.z : TM.rift.floorFor(en.wc))
+      ? (en.id === selfId ? selfSmooth.z : actorRiftFloor(en))
       : null;
     const authoredFloor = TM.floorAt
       ? (en.id === selfId ? selfSmooth.z : townActorFloor(en.wc.x, en.wc.y, en.wc.z))
@@ -2027,17 +2050,17 @@ function frame(timestamp) {
           if (runProfile) action.time = (action.time + stepTime) % anims.move.duration;
         });
       }
-      // Throttle idle mixers only. Position, selection and death still update every frame.
-      let step = animationDt;
-      if (en.offscreen && en.deathAt == null && !en.animTiming && !vm && en.act === 'idle' && !en.attackMotion && !en.castMotion) {
-        en.skippedTime = (en.skippedTime || 0) + animationDt;
-        step = en.skippedTime;
-        if (step < .2) step = 0;
-      }
-      if (step || !en.offscreen) {
+      // Keep combat and locomotion at full cadence. Only sample distant
+      // idle mobs less often, carrying elapsed time to the next sample.
+      const idleMob = en.kind === 'mob' && !vm && en.act === 'idle' && !en.animTiming
+        && !en.attackMotion && !en.castMotion && en.deathAt == null
+        && !en.raid && en.id !== selId && en.id !== targetId;
+      const interval = !idleMob ? 0 : en.offscreen ? .4 : en.x * en.x + en.z * en.z > 225 ? .095 : 0;
+      const step = animationDt + (en.skippedTime || 0);
+      if (step >= interval) {
         en.skippedTime = 0;
-        mixers.forEach((m) => m.update(step));
-      }
+        for (const mixer of mixers) mixer.update(step);
+      } else en.skippedTime = step;
       if (stanceGround?.size) {
         // Follow the animation crossfade so settling onto the floor stays smooth.
         let y = 0, idleWeight = 0;
@@ -2139,7 +2162,11 @@ function frame(timestamp) {
     mobBounds.center.y += h / 2;
     mobBounds.radius = Math.max(3, h * 1.6);
     en.offscreen = !en.raid && en.id !== targetId && en.id !== selId && !mobView.intersectsSphere(mobBounds);
+    // Three updates invisible descendants too. Detach hidden rigs until
+    // their bounding sphere returns, keeping entity and event state live.
     en.obj.visible = !en.offscreen;
+    if (en.offscreen && en.obj.parent === scene) scene.remove(en.obj);
+    else if (!en.offscreen && !en.obj.parent) scene.add(en.obj);
   }
   townCull();
   renderer.render(scene, camera);
@@ -2151,9 +2178,9 @@ const COLS = { self: '#f0c46c', party: '#6aa6ff', player: '#4fd18b', mob: '#ff7b
 function drawOverlay(now, w, h, overlayDpr) {
   const c = octx; c.setTransform(overlayDpr, 0, 0, overlayDpr, 0, 0); c.clearRect(0, 0, w, h);
   c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-  const list = [...ents.values()].filter((e) => e.obj && !e.offscreen && e.deathAt == null).map((e) => { const p = e.obj.position.clone(); p.y += (e.height || 1.9) + 0.15; const s = screenOf(p); return [e, s]; }).filter(([, [x, y, z]]) => z < 1 && x > -120 && x < w + 120 && y > -60 && y < h + 60).sort((a, b) => b[1][2] - a[1][2]);
+  const list = [...ents.values()].filter((e) => e.obj && !e.offscreen && e.deathAt == null).map((e) => { const p = e.obj.position.clone(); p.y += (e.height || 1.9) + 0.15; const s = screenOf(p, w, h); return [e, s]; }).filter(([, [x, y, z]]) => z < 1 && x > -120 && x < w + 120 && y > -60 && y < h + 60).sort((a, b) => b[1][2] - a[1][2]);
   for (const [en, [x, y, z]] of list) {
-    const near = Math.max(0.55, Math.min(1.1, 1.5 - z * 0.9));
+    const near = Math.round(Math.max(0.55, Math.min(1.1, 1.5 - z * 0.9)) * 40) / 40;
     const sel = en.id === selId || en.id === targetId;
     if (en.kind === 'drop') { if (cam.dist < 30) { c.font = `600 ${10 * near}px system-ui`; c.fillStyle = 'rgba(240,196,108,.85)'; c.fillText(en.name + (en.count > 1 ? ' ×' + en.count : ''), x, y + 10); } continue; }
     const col = en.kind === 'mob' && en.raid && !en.champ ? COLS.raid : COLS[en.kind];
@@ -2173,7 +2200,7 @@ function drawOverlay(now, w, h, overlayDpr) {
   for (let i = fx.length - 1; i >= 0; i--) {
     const f = fx[i]; const age = now - f.t; if (age < 0) continue; const life = f.skill ? 1500 : 1100; if (age > life) { fx.splice(i, 1); continue; }
     const en = ents.get(f.id); if (!en || !en.obj) continue;
-    const p = en.obj.position.clone(); p.y += (en.height || 1.9) + 0.35; const [x, y, z] = screenOf(p); if (z > 1) continue;
+    const p = en.obj.position.clone(); p.y += (en.height || 1.9) + 0.35; const [x, y, z] = screenOf(p, w, h); if (z > 1) continue;
     const u = age / life; const yy = y - 18 - u * 46; const a = u < 0.75 ? 1 : 1 - (u - 0.75) / 0.25;
     c.globalAlpha = a; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)';
     const sz = f.big ? 22 * (1 + Math.max(0, 0.35 - u) * 1.4) : f.skill ? 12.5 : 15;
