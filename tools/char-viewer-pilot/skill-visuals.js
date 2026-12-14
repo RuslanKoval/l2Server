@@ -143,29 +143,14 @@ const skills = {
 
 const nativeOverrides = {
   hydro_blast: {
-    prep: [
-      { skill: 'aqua_swirl', phase: 'ca', category: 'el', attach: 5, sizeScale: true, offset: [0, 0, -1], relative: true },
-      { skill: 'hydro_blast', phase: 'ca', category: 'el', attach: 5, offset: [0, 0, -0.7], relative: true },
-      { skill: 'aqua_swirl', phase: 'pr', category: 'el', attach: 5, offset: [1, 0, 0], relative: true },
-    ],
-    release: [{ skill: 'aqua_swirl', phase: 'pt', category: 'el', attach: 5, offset: [1, 0, 0], relative: true }],
-    flight: { skill: 'aqua_swirl', phase: 'fl', category: 'el' },
-    flightMs: 380,
-    impact: [
-      { skill: 'hydro_blast', phase: 'ta', category: 'el', target: true, attach: 5 },
-      { skill: 'aqua_swirl', phase: 'ta', category: 'el', target: true, attach: 5 },
-    ],
+    prep: [{ skill: 'hydro_blast', phase: 'ca', category: 'el', attach: 5, offset: [0, 0, -0.7], relative: true }],
+    release: [],
+    impact: [{ skill: 'hydro_blast', phase: 'ta', category: 'el', target: true, attach: 5 }],
   },
   aqua_splash: {
-    prep: [
-      { skill: 'aqua_swirl', phase: 'ca', category: 'el', attach: 5, sizeScale: true, offset: [0, 0, -1], relative: true },
-      { skill: 'hydro_blast', phase: 'ca', category: 'el', attach: 5, offset: [0, 0, -0.7], relative: true },
-    ],
-    release: [{ skill: 'aqua_swirl', phase: 'pt', category: 'el', attach: 5, offset: [1, 0, 0], relative: true }],
-    impact: [
-      { skill: 'hydro_blast', phase: 'ta', category: 'el', target: true, attach: 5 },
-      { skill: 'aqua_swirl', phase: 'ta', category: 'el', target: true, attach: 5 },
-    ],
+    prep: [{ skill: 'hydro_blast', phase: 'ca', category: 'el', attach: 5, offset: [0, 0, -0.7], relative: true }],
+    release: [],
+    impact: [{ skill: 'hydro_blast', phase: 'ta', category: 'el', target: true, attach: 5 }],
   },
   frost_bolt: {
     prep: [{ skill: 'ice_bolt', phase: 'ca', category: 'el', attach: 5, sizeScale: true, offset: [0, 0, -1], relative: true }],
@@ -180,10 +165,7 @@ const nativeOverrides = {
   frost_wall: {
     prep: [{ skill: 'ice_bolt', phase: 'ca', category: 'el', attach: 5, sizeScale: true, offset: [0, 0, -1], relative: true }],
     release: [],
-    impact: [
-      { skill: 'hydro_blast', phase: 'ta', category: 'el', target: true, attach: 5 },
-      { skill: 'aqua_swirl', phase: 'ta', category: 'el', target: true, attach: 5 },
-    ],
+    impact: [{ skill: 'hydro_blast', phase: 'ta', category: 'el', target: true, attach: 5 }],
   },
   freezing_shackle: {
     prep: [
@@ -191,10 +173,7 @@ const nativeOverrides = {
       { skill: 'hydro_blast', phase: 'ca', category: 'el', attach: 5, offset: [0, 0, -0.7], relative: true },
     ],
     release: [],
-    impact: [
-      { skill: 'hydro_blast', phase: 'ta', category: 'el', target: true, attach: 5 },
-      { skill: 'aqua_swirl', phase: 'ta', category: 'el', target: true, attach: 5 },
-    ],
+    impact: [{ skill: 'hydro_blast', phase: 'ta', category: 'el', target: true, attach: 5 }],
   },
   solar_flare: {
     prep: [{ skill: 'aura_burn', phase: 'ca', category: 'el', attach: 5, offset: [0, 0, -1], relative: true }],
