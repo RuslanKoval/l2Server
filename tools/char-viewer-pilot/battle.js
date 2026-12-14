@@ -24,9 +24,9 @@ const cv = document.getElementById('cv');
 const ov = document.getElementById('ov');
 const octx = ov.getContext('2d');
 const mobile = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-const overlayDpr = Math.min(1.5, window.devicePixelRatio || 1);
+const displayDpr = Math.min(1.5, window.devicePixelRatio || 1);
 const quality = document.getElementById('quality');
-const modes = { eco: [30, .75], balanced: [30, 1], high: [60, 1.5] };
+const modes = { eco: [20, .6], balanced: [30, 1], high: [60, 1.5] };
 quality.value = 'balanced';
 try {
   const saved = localStorage.getItem('battle.quality');
@@ -39,16 +39,18 @@ quality.onchange = () => {
   wakeBattle();
 };
 for (const type of ['pointerdown', 'wheel']) cv.addEventListener(type, wakeBattle, {passive:true});
-function renderScale() {
-  const ceiling = mobile ? (TM.rift ? .75 : 1) : overlayDpr;
-  return Math.min(overlayDpr, ceiling, modes[quality.value][1]);
+function renderScale(w, h) {
+  // Bound fullscreen costs independently of Retina density and window size.
+  if (quality.value === 'eco') return Math.min(.6, displayDpr, Math.sqrt(480000 / Math.max(1, w * h)));
+  const ceiling = mobile ? (TM.rift ? .75 : 1) : displayDpr;
+  return Math.min(displayDpr, ceiling, modes[quality.value][1]);
 }
-const sceneDpr = Math.min(overlayDpr, mobile ? 1 : 1.5, modes[quality.value][1]);
+const sceneDpr = Math.min(displayDpr, mobile ? 1 : 1.5, modes[quality.value][1]);
 const renderer = new THREE.WebGLRenderer({
   canvas: cv,
   antialias: false,
   alpha: false,
-  powerPreference: 'default',
+  powerPreference: 'low-power',
 });
 renderer.setPixelRatio(sceneDpr);
 // a phone can drop the WebGL context under memory pressure (all surfaces go blank): start over instead of staying blank
@@ -1476,6 +1478,7 @@ const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.28, map: d
 pts.frustumCulled = false; scene.add(pts);
 const tmpC = new THREE.Color();
 function burst(id, n, cols, opt = {}) {
+  if (quality.value === 'eco') n = Math.ceil(n / 3);
   const en = ents.get(id); if (!en || !en.obj) return;
   const p0 = en.obj.position; const y0 = p0.y + (en.height || 1.9) * (opt.yk || 0.6);
   for (let i = 0; i < n; i++) {
@@ -1643,7 +1646,8 @@ function castStart(id, en, k, duration) { // the caster gathers power: ring, a s
 function castEmit(en, now, dt) { // called every frame while casting
   const f = en.castFx; if (!f || now > f.until || !en.obj) return;
   const p = en.obj.position, t = now / 220;
-  for (let i = 0; i < 2; i++) {
+  const count = quality.value === 'eco' ? 1 : 2;
+  for (let i = 0; i < count; i++) {
     const a = t * 2.4 + i * Math.PI + Math.random() * 0.4, r = 0.85;
     tmpC.set(f.cols[(Math.random() * f.cols.length) | 0]);
     parts.push({ x: p.x + Math.cos(a) * r, y: p.y + 0.15, z: p.z + Math.sin(a) * r, vx: -Math.cos(a) * 0.9 - Math.sin(a) * 1.2, vy: 1.6 + Math.random() * 1.2, vz: -Math.sin(a) * 0.9 + Math.cos(a) * 1.2, r: tmpC.r, g2: tmpC.g, b: tmpC.b, t: now, life: 520 + Math.random() * 300, g: 0.4 });
@@ -1905,7 +1909,7 @@ function drawMoveMark(now) {
 let previousInterval = 0;
 const mobView = new THREE.Frustum(), mobVP = new THREE.Matrix4(), mobBounds = new THREE.Sphere();
 function battleInterval(timestamp) {
-  return 1000 / (timestamp < activeUntil || ptrs.size ? modes[quality.value][0] : 15);
+  return 1000 / (timestamp < activeUntil || ptrs.size ? modes[quality.value][0] : quality.value === 'eco' ? 10 : 15);
 }
 let frameId = 0, nextFrameAt = 0, lastFrameAt = null;
 const camTarget = new THREE.Vector3(0, 1, 0);
@@ -1937,7 +1941,8 @@ function frame(timestamp) {
     ? nextFrameAt + frameInterval
     : timestamp + frameInterval;
   const w = cv.clientWidth, h = cv.clientHeight;
-  const pr = renderScale();
+  const pr = renderScale(w, h);
+  const overlayDpr = quality.value === 'eco' ? Math.min(1, displayDpr) : displayDpr;
   if (renderer.getPixelRatio() !== pr) renderer.setPixelRatio(pr);
   if (!w || !h) { lastFrameAt = null; return; }
   if (cv.width !== Math.floor(w * pr) || cv.height !== Math.floor(h * pr)) { renderer.setSize(w, h, false); camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix(); }
@@ -1945,7 +1950,7 @@ function frame(timestamp) {
   const now = performance.now();
   const elapsed = lastFrameAt === null ? 0 : (now - lastFrameAt) / 1000;
   lastFrameAt = now;
-  const dt = Math.min(.08, elapsed);
+  const dt = Math.min(.11, elapsed);
   if (FX.count() || fx.length || waves.length || projs.length || parts.length) wakeBattle();
   for (const en of ents.values()) {
     const progress = Math.min(1, (now - en.t0) / (en.moveMs || POLL));
@@ -2138,12 +2143,12 @@ function frame(timestamp) {
   }
   townCull();
   renderer.render(scene, camera);
-  drawOverlay(now, w, h);
+  drawOverlay(now, w, h, overlayDpr);
 }
 
 // ---------- overlay: names, HP bars, damage numbers ----------
 const COLS = { self: '#f0c46c', party: '#6aa6ff', player: '#4fd18b', mob: '#ff7b7f', raid: '#c4a5ff', drop: '#f0c46c' };
-function drawOverlay(now, w, h) {
+function drawOverlay(now, w, h, overlayDpr) {
   const c = octx; c.setTransform(overlayDpr, 0, 0, overlayDpr, 0, 0); c.clearRect(0, 0, w, h);
   c.textAlign = 'center'; c.textBaseline = 'alphabetic';
   const list = [...ents.values()].filter((e) => e.obj && !e.offscreen && e.deathAt == null).map((e) => { const p = e.obj.position.clone(); p.y += (e.height || 1.9) + 0.15; const s = screenOf(p); return [e, s]; }).filter(([, [x, y, z]]) => z < 1 && x > -120 && x < w + 120 && y > -60 && y < h + 60).sort((a, b) => b[1][2] - a[1][2]);
