@@ -353,7 +353,16 @@ public class PlayerAI extends PlayableAI
 			return;
 		}
 		
-		if (maybeMoveToPawn(target, _actor.getPhysicalAttackRange()))
+		final boolean noMove = _actor.isPlayer() && _actor.asPlayer().isAutoPlaying() && _actor.asPlayer().getAutoPlaySettings().isNoMove();
+		if (noMove)
+		{
+			if (!_actor.isInsideRadius2D(target, _actor.getPhysicalAttackRange() + _actor.getTemplate().getCollisionRadius() + target.getTemplate().getCollisionRadius()))
+			{
+				setIntentionIdle();
+				return;
+			}
+		}
+		else if (maybeMoveToPawn(target, _actor.getPhysicalAttackRange()))
 		{
 			return;
 		}
@@ -365,9 +374,21 @@ public class PlayerAI extends PlayableAI
 	private void thinkCast()
 	{
 		final Creature target = getCastTarget();
+		final boolean noMove = _actor.isPlayer() && _actor.asPlayer().isAutoPlaying() && _actor.asPlayer().getAutoPlaySettings().isNoMove();
+		final int castRange = _actor.getMagicalAttackRange(_skill);
 		if ((_skill.getTargetType() == TargetType.GROUND) && _actor.isPlayer())
 		{
-			if (maybeMoveToPosition(_actor.asPlayer().getCurrentSkillWorldPosition(), _actor.getMagicalAttackRange(_skill)))
+			final ILocational pos = _actor.asPlayer().getCurrentSkillWorldPosition();
+			if (noMove)
+			{
+				if ((pos != null) && (castRange > 0) && !_actor.isInsideRadius2D(pos, castRange + _actor.getTemplate().getCollisionRadius()))
+				{
+					_actor.setCastingNow(false);
+					setIntentionIdle();
+					return;
+				}
+			}
+			else if (maybeMoveToPosition(pos, castRange))
 			{
 				_actor.setCastingNow(false);
 				return;
@@ -387,7 +408,16 @@ public class PlayerAI extends PlayableAI
 				return;
 			}
 			
-			if ((target != null) && maybeMoveToPawn(target, _actor.getMagicalAttackRange(_skill)))
+			if (noMove)
+			{
+				if ((target != null) && (target != _actor) && (castRange > 0) && !_actor.isInsideRadius2D(target, castRange + _actor.getTemplate().getCollisionRadius() + target.getTemplate().getCollisionRadius()))
+				{
+					_actor.setCastingNow(false);
+					setIntentionIdle();
+					return;
+				}
+			}
+			else if ((target != null) && maybeMoveToPawn(target, castRange))
 			{
 				_actor.setCastingNow(false);
 				return;

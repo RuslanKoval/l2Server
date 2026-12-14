@@ -370,6 +370,16 @@ public class AutoUseTaskManager
 							continue SKILLS;
 						}
 						
+						if ((pet == null) && player.getAutoPlaySettings().isNoMove() && (target != player))
+						{
+							final int castRange = skill.getCastRange() > 0 ? player.getMagicalAttackRange(skill) : skill.getAffectRange();
+							final int targetRadius = target.isCreature() ? target.asCreature().getTemplate().getCollisionRadius() : 0;
+							if ((castRange > 0) && !player.isInsideRadius2D(target, castRange + player.getTemplate().getCollisionRadius() + targetRadius))
+							{
+								continue SKILLS;
+							}
+						}
+						
 						// Use the skill.
 						caster.useMagic(skill, true, false);
 						

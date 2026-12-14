@@ -636,6 +636,7 @@ async fn farm_screen(ctx: &Ctx, chat: i64) -> Screen {
     let ap_on = v["autoPlaying"].as_bool() == Some(true);
     let pk = v["pickup"].as_bool() == Some(true);
     let sr = v["shortRange"].as_bool() == Some(true);
+    let nm = v["noMove"].as_bool() == Some(true);
     let pct = n(&v, "autoPotionPercent");
     let rows = vec![
         vec![
@@ -646,7 +647,10 @@ async fn farm_screen(ctx: &Ctx, chat: i64) -> Screen {
         vec![
             btn(if ap_on { "🟢 AutoPlay ON" } else { "🔴 AutoPlay OFF" }, "ap:active"),
             btn(if pk { "🧲 Лут ON" } else { "🧲 Лут OFF" }, "ap:pickup"),
+        ],
+        vec![
             btn(if sr { "🗡 Ближня" } else { "🏹 Дальня" }, "ap:shortRange"),
+            btn(if nm { "🧍 Не рухатись ON" } else { "🧍 Не рухатись OFF" }, "ap:noMove"),
         ],
         vec![
             btn("🧪 Поти -10%", &format!("apot:{}", (pct - 10).max(0))),

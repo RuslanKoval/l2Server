@@ -1213,13 +1213,14 @@ pub fn farm_card(icons: &Icons, v: &Value) -> Vec<u8> {
         ("AutoPlay", on_off(v["autoPlaying"].as_bool() == Some(true))),
         ("Підбір луту", on_off(v["pickup"].as_bool() == Some(true))),
         ("Дистанція", if v["shortRange"].as_bool() == Some(true) { "Близька".into() } else { "Далека".into() }),
+        ("Не рухатись", on_off(v["noMove"].as_bool() == Some(true))),
         ("Повага до споту", on_off(v["respectful"].as_bool() == Some(true))),
         ("AutoPotion HP", format!("{}% ({})", ni(v, "autoPotionPercent"), nt)),
     ];
     for (i, (k, val)) in ap_rows.iter().enumerate() {
-        let ry = 102 + i as i64 * 26;
+        let ry = 100 + i as i64 * 22;
         draw_ttf(&mut img, false, 12.0, rx + 12, ry, k, MUTED);
-        draw_ttf_right(&mut img, true, 13.0, rx + lw as i64 - 14, ry, &val, TEXT);
+        draw_ttf_right(&mut img, true, 13.0, rx + lw as i64 - 14, ry, val, TEXT);
     }
 
     // AutoUse Skills Panel

@@ -33,6 +33,7 @@ public class AutoPlaySettingsHolder
 	private final AtomicInteger _nextTargetMode = new AtomicInteger(1);
 	private final AtomicBoolean _shortRange = new AtomicBoolean();
 	private final AtomicBoolean _respectfulHunting = new AtomicBoolean(true);
+	private final AtomicBoolean _noMove = new AtomicBoolean();
 	private final AtomicInteger _autoPotionPercent = new AtomicInteger(50);
 	
 	public AutoPlaySettingsHolder()
@@ -87,6 +88,16 @@ public class AutoPlaySettingsHolder
 	public void setRespectfulHunting(boolean value)
 	{
 		_respectfulHunting.set(value);
+	}
+	
+	public boolean isNoMove()
+	{
+		return _noMove.get();
+	}
+	
+	public void setNoMove(boolean value)
+	{
+		_noMove.set(value);
 	}
 	
 	public int getAutoPotionPercent()

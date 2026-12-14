@@ -41,6 +41,7 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
@@ -90,6 +91,7 @@ public class AutoPlayTaskManager
 				
 				// Next target mode.
 				final int targetMode = player.getAutoPlaySettings().getNextTargetMode();
+				final boolean noMove = player.getAutoPlaySettings().isNoMove();
 				
 				// Skip thinking.
 				final WorldObject target = player.getTarget();
@@ -110,6 +112,11 @@ public class AutoPlayTaskManager
 									// Move to target.
 									if (player.calculateDistance2D(target) > 40)
 									{
+										if (noMove)
+										{
+											player.setTarget(null);
+											continue PLAY;
+										}
 										if (!player.isMoving())
 										{
 											player.getAI().setIntentionMoveTo(target);
@@ -137,6 +144,12 @@ public class AutoPlayTaskManager
 							continue PLAY;
 						}
 						
+						if (noMove && !isWithinNoMoveRange(player, creature))
+						{
+							player.setTarget(null);
+							continue PLAY;
+						}
+						
 						// Logic adjustment for summons not attacking.
 						final Summon summon = player.getSummon();
 						if ((summon != null) && summon.hasAI() && !summon.isMoving() && !summon.isDisabled() && (summon.getAI().getIntention() != Intention.ATTACK) && (summon.getAI().getIntention() != Intention.CAST) && creature.isAutoAttackable(player) && GeoEngine.getInstance().canSeeTarget(player, creature))
@@ -148,7 +161,7 @@ public class AutoPlayTaskManager
 						if (isMageCaster(player))
 						{
 							// A caster out of range would otherwise stand still casting at a target it never approaches.
-							if ((player.calculateDistance2D(creature) > 900) && !player.isMoving() && player.hasAI() && !player.isDisabled())
+							if (!noMove && (player.calculateDistance2D(creature) > 900) && !player.isMoving() && player.hasAI() && !player.isDisabled())
 							{
 								player.getAI().setIntentionMoveTo(creature);
 							}
@@ -159,6 +172,10 @@ public class AutoPlayTaskManager
 						// Check if actually attacking.
 						if (player.hasAI() && !player.isAttackingNow() && !player.isCastingNow() && !player.isMoving() && !player.isDisabled())
 						{
+							if (noMove && !isWithinPhysicalAttackRange(player, creature))
+							{
+								continue PLAY;
+							}
 							if (player.getAI().getIntention() != Intention.ATTACK)
 							{
 								if (creature.isAutoAttackable(player))
@@ -173,7 +190,7 @@ public class AutoPlayTaskManager
 									player.getAI().setIntentionAttack(creature);
 								}
 							}
-							else
+							else if (!noMove)
 							{
 								// Re-submitting the same attack revalidates a move to target that stalled.
 								player.getAI().setIntentionAttack(creature);
@@ -228,16 +245,16 @@ public class AutoPlayTaskManager
 				if (player.getAutoPlaySettings().doPickup() && player.isInventoryUnder90(false))
 				{
 					// First item we can act on: either reachable far (move to it) or reachable close + pickup-eligible.
-					final Item droppedItem = World.getFirstVisibleObjectInRange(player, Item.class, 200, item ->
+					final Item droppedItem = World.getFirstVisibleObjectInRange(player, Item.class, noMove ? 20 : 200, item ->
 					{
-						if (!item.isSpawned() || AutoPlayConfig.IGNORED_AUTO_PICK_ITEMS.contains(item.getId()) || !GeoEngine.getInstance().canMoveToTarget(player.getX(), player.getY(), player.getZ(), item.getX(), item.getY(), item.getZ(), player.getInstanceId()))
+						if (!item.isSpawned() || AutoPlayConfig.IGNORED_AUTO_PICK_ITEMS.contains(item.getId()) || (!noMove && !GeoEngine.getInstance().canMoveToTarget(player.getX(), player.getY(), player.getZ(), item.getX(), item.getY(), item.getZ(), player.getInstanceId())))
 						{
 							return false;
 						}
-						// Far item: we can move to it.
+						// Far item: we can move to it (disabled in noMove mode).
 						if (player.calculateDistance2D(item) > 20)
 						{
-							return true;
+							return !noMove;
 						}
 						// Close item: must be unprotected or owned by player.
 						return !item.isProtected() || (item.getOwnerId() == player.getObjectId());
@@ -247,7 +264,7 @@ public class AutoPlayTaskManager
 					{
 						if (player.calculateDistance2D(droppedItem) > 20)
 						{
-							if (!player.isMoving())
+							if (!noMove && !player.isMoving())
 							{
 								player.getAI().setIntentionMoveTo(droppedItem);
 							}
@@ -274,12 +291,17 @@ public class AutoPlayTaskManager
 						if ((leaderTarget != null) && (leaderTarget.isAttackable() || (leaderTarget.isPlayable() && !party.containsPlayer(leaderTarget.asPlayer()))))
 						{
 							creature = leaderTarget.asCreature();
+							if (noMove && !isWithinNoMoveRange(player, creature))
+							{
+								creature = null;
+							}
 						}
 					}
 				}
 				else
 				{
-					creature = World.getNearestVisibleObjectInRange(player, Creature.class, player.getAutoPlaySettings().isShortRange() && (targetMode != 2 /* Characters */) ? AutoPlayConfig.AUTO_PLAY_SHORT_RANGE : AutoPlayConfig.AUTO_PLAY_LONG_RANGE, nearby ->
+					final int searchRange = noMove ? getNoMoveAttackRange(player) : (player.getAutoPlaySettings().isShortRange() && (targetMode != 2 /* Characters */) ? AutoPlayConfig.AUTO_PLAY_SHORT_RANGE : AutoPlayConfig.AUTO_PLAY_LONG_RANGE);
+					creature = World.getNearestVisibleObjectInRange(player, Creature.class, searchRange, nearby ->
 					{
 						// Skip unavailable creatures.
 						if (nearby.isAlikeDead())
@@ -299,8 +321,8 @@ public class AutoPlayTaskManager
 							return false;
 						}
 						
-						// Check if creature is reachable.
-						return (Math.abs(player.getZ() - nearby.getZ()) < 800) && GeoEngine.getInstance().canSeeTarget(player, nearby) && GeoEngine.getInstance().canMoveToTarget(player.getX(), player.getY(), player.getZ(), nearby.getX(), nearby.getY(), nearby.getZ(), player.getInstanceId());
+						// Check if creature is reachable (or already within no-move attack range).
+						return (Math.abs(player.getZ() - nearby.getZ()) < 800) && GeoEngine.getInstance().canSeeTarget(player, nearby) && (noMove ? isWithinNoMoveRange(player, nearby) : GeoEngine.getInstance().canMoveToTarget(player.getX(), player.getY(), player.getZ(), nearby.getX(), nearby.getY(), nearby.getZ(), player.getInstanceId()));
 					});
 				}
 				
@@ -313,7 +335,7 @@ public class AutoPlayTaskManager
 					if (isMageCaster(player))
 					{
 						// A caster out of range would otherwise stand still casting at a target it never approaches.
-						if ((player.calculateDistance2D(creature) > 900) && !player.isMoving() && player.hasAI() && !player.isDisabled())
+						if (!noMove && (player.calculateDistance2D(creature) > 900) && !player.isMoving() && player.hasAI() && !player.isDisabled())
 						{
 							player.getAI().setIntentionMoveTo(creature);
 						}
@@ -321,7 +343,10 @@ public class AutoPlayTaskManager
 						continue PLAY;
 					}
 					
-					player.getAI().setIntentionAttack(creature);
+					if (!noMove || isWithinPhysicalAttackRange(player, creature))
+					{
+						player.getAI().setIntentionAttack(creature);
+					}
 				}
 			}
 		}
@@ -329,6 +354,40 @@ public class AutoPlayTaskManager
 		private boolean isMageCaster(Player player)
 		{
 			return !player.getAutoUseSettings().getAutoActions().contains(AUTO_ATTACK_ACTION);
+		}
+		
+		private int getNoMoveAttackRange(Player player)
+		{
+			int maxSkillRange = 0;
+			for (Integer skillId : player.getAutoUseSettings().getAutoSkills())
+			{
+				final Skill skill = player.getKnownSkill(skillId);
+				if ((skill == null) || (skill.getTargetType() == TargetType.SELF))
+				{
+					continue;
+				}
+				final int r = skill.getCastRange() > 0 ? player.getMagicalAttackRange(skill) : skill.getAffectRange();
+				if (r > maxSkillRange)
+				{
+					maxSkillRange = r;
+				}
+			}
+			if (isMageCaster(player))
+			{
+				return maxSkillRange > 0 ? maxSkillRange : 900;
+			}
+			return Math.max(player.getPhysicalAttackRange(), maxSkillRange);
+		}
+		
+		private boolean isWithinNoMoveRange(Player player, Creature target)
+		{
+			final int range = getNoMoveAttackRange(player);
+			return player.isInsideRadius2D(target, range + player.getTemplate().getCollisionRadius() + target.getTemplate().getCollisionRadius());
+		}
+		
+		private boolean isWithinPhysicalAttackRange(Player player, Creature target)
+		{
+			return player.isInsideRadius2D(target, player.getPhysicalAttackRange() + player.getTemplate().getCollisionRadius() + target.getTemplate().getCollisionRadius());
 		}
 		
 		private boolean isTargetModeValid(int mode, Player player, Creature creature)

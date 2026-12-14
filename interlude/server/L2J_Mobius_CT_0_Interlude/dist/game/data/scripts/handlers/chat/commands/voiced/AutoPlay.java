@@ -121,6 +121,7 @@ public class AutoPlay implements IVoicedCommandHandler
 		final boolean shortRange = settings.get(4) == 1;
 		final int potionPercent = settings.get(5);
 		final boolean respectfulHunting = settings.get(6) == 1;
+		final boolean noMove = (settings.size() > 7) && (settings.get(7) == 1);
 		
 		player.getAutoPlaySettings().setAutoPotionPercent(potionPercent);
 		player.getAutoPlaySettings().setOptions(options);
@@ -128,6 +129,7 @@ public class AutoPlay implements IVoicedCommandHandler
 		player.getAutoPlaySettings().setNextTargetMode(nextTargetMode);
 		player.getAutoPlaySettings().setShortRange(shortRange);
 		player.getAutoPlaySettings().setRespectfulHunting(respectfulHunting);
+		player.getAutoPlaySettings().setNoMove(noMove);
 		
 		if (active)
 		{
@@ -158,7 +160,7 @@ public class AutoPlay implements IVoicedCommandHandler
 			player.getVariables().set(PlayerVariables.AUTO_USE_POTION, potionId);
 		}
 		
-		final List<Integer> settings = new ArrayList<>(7);
+		final List<Integer> settings = new ArrayList<>(8);
 		settings.add(0, player.getAutoPlaySettings().getOptions());
 		settings.add(1, player.isAutoPlaying() ? 1 : 0);
 		settings.add(2, player.getAutoPlaySettings().doPickup() ? 1 : 0);
@@ -166,6 +168,7 @@ public class AutoPlay implements IVoicedCommandHandler
 		settings.add(4, player.getAutoPlaySettings().isShortRange() ? 1 : 0);
 		settings.add(5, player.getAutoPlaySettings().getAutoPotionPercent());
 		settings.add(6, player.getAutoPlaySettings().isRespectfulHunting() ? 1 : 0);
+		settings.add(7, player.getAutoPlaySettings().isNoMove() ? 1 : 0);
 		player.getVariables().setIntegerList(PlayerVariables.AUTO_USE_SETTINGS, settings);
 	};
 	
@@ -296,6 +299,11 @@ public class AutoPlay implements IVoicedCommandHandler
 							player.getAutoPlaySettings().setShortRange(!player.getAutoPlaySettings().isShortRange());
 							break COMMAND;
 						}
+						case "nomove":
+						{
+							player.getAutoPlaySettings().setNoMove(!player.getAutoPlaySettings().isNoMove());
+							break COMMAND;
+						}
 						case "assist":
 						{
 							final boolean nextAssist = !player.getVariables().getBoolean("AUTO_PARTY_ASSIST", AutoPlayConfig.ENABLE_AUTO_ASSIST);
@@ -390,6 +398,7 @@ public class AutoPlay implements IVoicedCommandHandler
 				content = content.replace("%loot%", player.getAutoPlaySettings().doPickup() ? "L2UI.CheckBox_checked" : "L2UI.CheckBox");
 				content = content.replace("%respect%", player.getAutoPlaySettings().isRespectfulHunting() ? "L2UI.CheckBox_checked" : "L2UI.CheckBox");
 				content = content.replace("%range%", !player.getAutoPlaySettings().isShortRange() ? "L2UI.CheckBox_checked" : "L2UI.CheckBox");
+				content = content.replace("%nomove%", player.getAutoPlaySettings().isNoMove() ? "L2UI.CheckBox_checked" : "L2UI.CheckBox");
 				content = content.replace("%assist%", player.getVariables().getBoolean("AUTO_PARTY_ASSIST", AutoPlayConfig.ENABLE_AUTO_ASSIST) ? "L2UI.CheckBox_checked" : "L2UI.CheckBox");
 				
 				content = content.replace("%mode0%", player.getAutoPlaySettings().getNextTargetMode() == 0 ? "L2UI_CH3.radiobutton2" : "L2UI_CH3.radiobutton1");

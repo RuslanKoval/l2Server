@@ -1180,6 +1180,7 @@ PAGES.farm = async () => {
       ${toggleRow('Автобій', f.autoPlaying, () => act('/autoplay', { toggle: 'active' }, { after: render }))}
       ${toggleRow('Підбирати лут', f.pickup, () => act('/autoplay', { toggle: 'pickup' }, { after: render }))}
       ${toggleRow('Ближній бій (вимкн. = дальній)', f.shortRange, () => act('/autoplay', { toggle: 'shortRange' }, { after: render }))}
+      ${toggleRow('Не рухатись', f.noMove, () => act('/autoplay', { toggle: 'noMove' }, { after: render }))}
       ${toggleRow('Не красти чужих мобів', f.respectful, () => act('/autoplay', { toggle: 'respectful' }, { after: render }))}
       ${toggleRow('Автозбір паті з AI-ботів', f.autoParty !== false, () => act('/party/manage', { action: 'auto', on: f.autoParty !== false ? 0 : 1 }, { after: render }))}
     </div>

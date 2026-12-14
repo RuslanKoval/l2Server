@@ -3344,6 +3344,7 @@ public class TelegramBridge
 		sb.append(",\"pickup\":").append(p.getAutoPlaySettings().doPickup());
 		sb.append(",\"shortRange\":").append(p.getAutoPlaySettings().isShortRange());
 		sb.append(",\"respectful\":").append(p.getAutoPlaySettings().isRespectfulHunting());
+		sb.append(",\"noMove\":").append(p.getAutoPlaySettings().isNoMove());
 		sb.append(",\"nextTargetMode\":").append(p.getAutoPlaySettings().getNextTargetMode());
 		sb.append(",\"autoPotionPercent\":").append(p.getAutoPlaySettings().getAutoPotionPercent());
 		sb.append(",\"autoMpPercent\":").append(p.getVariables().getInt(AUTO_MP_VAR, AUTO_MP_DEFAULT));
@@ -6209,6 +6210,17 @@ public class TelegramBridge
 			case "respectful":
 				p.getAutoPlaySettings().setRespectfulHunting(!p.getAutoPlaySettings().isRespectfulHunting());
 				return ok("Respectful: " + p.getAutoPlaySettings().isRespectfulHunting());
+			case "noMove":
+			{
+				final boolean next = !p.getAutoPlaySettings().isNoMove();
+				p.getAutoPlaySettings().setNoMove(next);
+				if (next && p.isAutoPlaying() && p.isMoving())
+				{
+					p.stopMove(null);
+					p.getAI().setIntentionIdle();
+				}
+				return ok(next ? "Не рухатись: увімкнено" : "Не рухатись: вимкнено");
+			}
 			case "exp":
 			{
 				final boolean off = !p.getVariables().getBoolean("EXPOFF", false);
