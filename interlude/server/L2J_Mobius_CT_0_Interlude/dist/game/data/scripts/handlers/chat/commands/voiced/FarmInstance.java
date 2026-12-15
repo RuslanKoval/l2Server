@@ -217,6 +217,15 @@ public class FarmInstance implements IVoicedCommandHandler
 
 	private static final Location RETURN_FALLBACK = new Location(83400, 148600, -3405);
 	
+	private static Location safeReturnLocation(Location loc)
+	{
+		if ((loc == null) || ((loc.getX() < -105000) && (loc.getY() < -175000)))
+		{
+			return RETURN_FALLBACK;
+		}
+		return loc;
+	}
+	
 	private static void onMobKill(OnAttackableKill event)
 	{
 		final Attackable target = event.getTarget();
@@ -770,7 +779,7 @@ public class FarmInstance implements IVoicedCommandHandler
 			return;
 		}
 		
-		final Location ownerReturn = new Location(player.getX(), player.getY(), player.getZ());
+		final Location ownerReturn = safeReturnLocation(new Location(player.getX(), player.getY(), player.getZ()));
 		instance.setAllowSummon(false);
 		instance.setPvP(false);
 		instance.setExitLoc(ownerReturn);
@@ -819,7 +828,7 @@ public class FarmInstance implements IVoicedCommandHandler
 		
 		final String modeBadge = world.difficulty.badge();
 		final String banner = "Rejoined Farm Instance Lv." + world.level + " [" + modeBadge + "]";
-		final Location fallback = new Location(player.getX(), player.getY(), player.getZ());
+		final Location fallback = safeReturnLocation(new Location(player.getX(), player.getY(), player.getZ()));
 		final Party party = player.getParty();
 		if ((party != null) && party.isLeader(player))
 		{
@@ -854,7 +863,7 @@ public class FarmInstance implements IVoicedCommandHandler
 		
 		final String modeBadge = world.difficulty.badge();
 		final String banner = "Farm Instance Lv." + world.level + " [" + modeBadge + "]";
-		final Location fallback = world.returnLocations.getOrDefault(player.getObjectId(), RETURN_FALLBACK);
+		final Location fallback = safeReturnLocation(world.returnLocations.getOrDefault(player.getObjectId(), RETURN_FALLBACK));
 		int pulled = 0;
 		for (Player member : party.getMembers())
 		{
@@ -881,7 +890,7 @@ public class FarmInstance implements IVoicedCommandHandler
 			return;
 		}
 		
-		final Location retLoc = (member.getInstanceId() == 0) ? new Location(member.getX(), member.getY(), member.getZ()) : fallbackReturn;
+		final Location retLoc = safeReturnLocation((member.getInstanceId() == 0) ? new Location(member.getX(), member.getY(), member.getZ()) : fallbackReturn);
 		world.returnLocations.putIfAbsent(member.getObjectId(), retLoc);
 		
 		if (member.isInStoreMode())
@@ -925,7 +934,7 @@ public class FarmInstance implements IVoicedCommandHandler
 		}
 		
 		final FarmWorld world = ACTIVE_WORLDS.get(instId);
-		final Location exitLoc = (world != null) ? world.returnLocations.getOrDefault(player.getObjectId(), RETURN_FALLBACK) : RETURN_FALLBACK;
+		final Location exitLoc = safeReturnLocation((world != null) ? world.returnLocations.getOrDefault(player.getObjectId(), RETURN_FALLBACK) : RETURN_FALLBACK);
 		player.teleToLocation(exitLoc, 0, 20);
 		player.sendMessage("You exited the Farm Instance. You can rejoin or close it via .instance.");
 	}
@@ -1147,7 +1156,7 @@ public class FarmInstance implements IVoicedCommandHandler
 				final Player member = World.getPlayer(objId);
 				if ((member != null) && (member.getInstanceId() == world.getInstanceId()))
 				{
-					final Location exitLoc = world.returnLocations.getOrDefault(objId, RETURN_FALLBACK);
+					final Location exitLoc = safeReturnLocation(world.returnLocations.getOrDefault(objId, RETURN_FALLBACK));
 					member.teleToLocation(exitLoc, 0, 20);
 					if (AiBotManager.getInstance().isBot(member) || (member.getClient() == null) || member.getClient().isDetached())
 					{

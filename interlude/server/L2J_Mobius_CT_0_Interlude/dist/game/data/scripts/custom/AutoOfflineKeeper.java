@@ -513,15 +513,14 @@ public class AutoOfflineKeeper
 					rawIds.add(charId);
 				}
 			}
-			// Leaders with ownCharsFirst (especially with savedPartyMembers) tick first so they reclaim own party members after restart before members open solo instances.
+			// Leaders with highest priority (active leader > ownCharsFirst+savedParty > ownCharsFirst) tick first so they reclaim own party members before followers open solo instances.
 			final List<Integer> ids = new ArrayList<>(rawIds);
 			ids.sort((a, b) ->
 			{
 				final CharFarmConfig ca = getConfig(a);
 				final CharFarmConfig cb = getConfig(b);
-				final int sa = (ca.ownCharsFirst ? 2 : 0) + (!ca.savedPartyMembers.isEmpty() ? 1 : 0);
-				final int sb = (cb.ownCharsFirst ? 2 : 0) + (!cb.savedPartyMembers.isEmpty() ? 1 : 0);
-				return Integer.compare(sb, sa);
+				final int cmp = Integer.compare(leaderPriorityScore(b, cb), leaderPriorityScore(a, ca));
+				return (cmp != 0) ? cmp : Integer.compare(a, b);
 			});
 			
 			for (int charId : ids)
@@ -842,10 +841,11 @@ public class AutoOfflineKeeper
 			// Set to farm in the open world while the leader farms a room: leave, or the leader pulls us back in every tick.
 			joined.removePartyMember(player, PartyMessageType.LEFT);
 		}
-		if (isReservedByOwnLeader(player.getObjectId()))
+		final Party curParty = player.getParty();
+		final boolean isActiveLeader = (curParty != null) && curParty.isLeader(player) && (curParty.getMemberCount() > 1);
+		if (!isActiveLeader && isReservedByOwnLeader(player.getObjectId()))
 		{
-			final Party p = player.getParty();
-			final boolean inRealLeaderParty = (p != null) && !p.isLeader(player) && (p.getLeader() != null) && !AiBotManager.getInstance().isBot(p.getLeader());
+			final boolean inRealLeaderParty = (curParty != null) && !curParty.isLeader(player) && (curParty.getLeader() != null) && !AiBotManager.getInstance().isBot(curParty.getLeader());
 			if (!inRealLeaderParty)
 			{
 				// Wait for the saved own-party leader to assemble us instead of opening a separate instance/bot party.
@@ -857,6 +857,11 @@ public class AutoOfflineKeeper
 		if ((ledBy != null) && !ledBy.isLeader(player) && (ledBy.getLeader() != null) && !AiBotManager.getInstance().isBot(ledBy.getLeader()))
 		{
 			// Invited into a real character's party: follow the leader (who pulls members into its farm room) instead of opening our own.
+			if (isInRiftVoid(player))
+			{
+				player.teleToLocation(SAFE_TOWN_FALLBACK, 0, 80);
+				player.onTeleported();
+			}
 			return;
 		}
 		
@@ -1239,8 +1244,43 @@ public class AutoOfflineKeeper
 		return (System.currentTimeMillis() - lastLogout) < LOGOUT_GRACE_MS;
 	}
 	
+	private static int leaderPriorityScore(int charId, CharFarmConfig cfg)
+	{
+		if ((cfg == null) || !cfg.ownCharsFirst || cfg.paused)
+		{
+			return 0;
+		}
+		int score = 1;
+		if (!cfg.savedPartyMembers.isEmpty())
+		{
+			score += 2;
+		}
+		final Player p = World.getPlayer(charId);
+		if (p != null)
+		{
+			final Party party = p.getParty();
+			if ((party != null) && party.isLeader(p) && (party.getMemberCount() > 1))
+			{
+				score += 4;
+			}
+		}
+		return score;
+	}
+	
+	private static boolean hasHigherLeaderPriority(int candidateLeaderId, CharFarmConfig candCfg, int otherId, CharFarmConfig otherCfg)
+	{
+		final int scA = leaderPriorityScore(candidateLeaderId, candCfg);
+		final int scB = leaderPriorityScore(otherId, otherCfg);
+		if (scA != scB)
+		{
+			return scA > scB;
+		}
+		return candidateLeaderId < otherId;
+	}
+	
 	private static boolean isReservedByOwnLeader(int charId)
 	{
+		final CharFarmConfig myCfg = CHAR_CONFIGS.get(charId);
 		for (Map.Entry<Integer, CharFarmConfig> e : CHAR_CONFIGS.entrySet())
 		{
 			final int leaderId = e.getKey().intValue();
@@ -1249,7 +1289,8 @@ public class AutoOfflineKeeper
 				continue;
 			}
 			final CharFarmConfig lcfg = e.getValue();
-			if (lcfg.ownCharsFirst && !lcfg.paused && !lcfg.excludedOwnIds.contains(charId) && lcfg.savedPartyMembers.contains(charId))
+			if (lcfg.ownCharsFirst && !lcfg.paused && !lcfg.excludedOwnIds.contains(charId) && lcfg.savedPartyMembers.contains(charId)
+				&& hasHigherLeaderPriority(leaderId, lcfg, charId, myCfg))
 			{
 				return true;
 			}
