@@ -950,8 +950,8 @@ public class AiBotManager
 			}
 			else if (lvl >= 40)
 			{
-				weaponId = mage ? 148 : (polearm ? 299 : 135);
-				armorIds = mage ? new int[] { 439, 471, 2454, 2430 } : new int[] { 356, 2414, 2462, 2438 };
+				weaponId = mage ? 84 : (polearm ? 299 : 135);
+				armorIds = mage ? new int[] { 439, 471, 1149, 2454, 2430 } : new int[] { 356, 2414, 2462, 2438 };
 				neckId = 915;
 				earringId = 855;
 				ringId = 883;
@@ -959,7 +959,7 @@ public class AiBotManager
 			else if (lvl >= 20)
 			{
 				weaponId = mage ? 188 : (polearm ? 297 : 2499);
-				armorIds = mage ? new int[] { 2396, 2401, 2450, 2426 } : new int[] { 352, 2378, 2411, 2449, 2425 };
+				armorIds = mage ? new int[] { 2396, 2401, 47, 2450, 2426 } : new int[] { 352, 2378, 2411, 2449, 2425 };
 				neckId = 913;
 				earringId = 850;
 				ringId = 881;
@@ -1004,6 +1004,7 @@ public class AiBotManager
 	
 	private void ensureEquip(Player bot, int weaponId, int[] armorIds, int neckId, int earringId, int ringId)
 	{
+		final int prevPenalty = bot.getExpertiseWeaponPenalty() + bot.getExpertiseArmorPenalty();
 		boolean changed = false;
 		changed |= ensureSingleEquipped(bot, weaponId);
 		for (int armorId : armorIds)
@@ -1013,7 +1014,11 @@ public class AiBotManager
 		changed |= ensureSingleEquipped(bot, neckId);
 		changed |= ensurePairedEquipped(bot, earringId, Inventory.PAPERDOLL_LEAR, Inventory.PAPERDOLL_REAR);
 		changed |= ensurePairedEquipped(bot, ringId, Inventory.PAPERDOLL_LFINGER, Inventory.PAPERDOLL_RFINGER);
-		if (changed)
+		if (changed || (prevPenalty > 0))
+		{
+			bot.refreshExpertisePenalty();
+		}
+		if (changed || ((bot.getExpertiseWeaponPenalty() + bot.getExpertiseArmorPenalty()) != prevPenalty))
 		{
 			bot.broadcastUserInfo();
 		}
