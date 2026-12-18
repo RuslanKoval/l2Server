@@ -6825,9 +6825,9 @@ public class TelegramBridge
 			if (it.isEquipped() || it.isQuestItem() || it.getEnchantLevel() > 0) continue;
 			if (it.getId() == FESTIVAL_ADENA_ID || it.getId() == ANCIENT_ADENA_ID) continue;
 			if (KEEP_CONSUMABLE_IDS.contains(it.getId()) || EnchantItemData.getInstance().getEnchantScroll(it) != null) continue;
-			if ("recipe".equals(itemCategory(it))) continue;
+			final boolean isRecipe = "recipe".equals(itemCategory(it));
 			if ((it.isWeapon() || it.isArmor()) && it.getTemplate().getCrystalType().ordinal() > CrystalType.D.ordinal()) continue;
-			if (!it.isWeapon() && !it.isArmor() && it.getReferencePrice() >= 50000) continue;
+			if (!isRecipe && !it.isWeapon() && !it.isArmor() && it.getReferencePrice() >= 50000) continue;
 			final long[] st = sellToBuyStores(p, it, it.getCount());
 			storeQty += st[0];
 			storeAdena += st[1];
