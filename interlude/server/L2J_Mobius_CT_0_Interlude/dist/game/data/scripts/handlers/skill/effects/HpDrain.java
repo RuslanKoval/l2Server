@@ -82,7 +82,8 @@ public class HpDrain extends AbstractEffect
 			drain = damage;
 		}
 		
-		final double hpAdd = (_power * drain);
+		final double drainPct = _power + ((effector.isPlayer() && (effector != effected) && (effector.getKnownSkill(50152) != null)) ? 0.01 : 0.0);
+		final double hpAdd = (drainPct * drain);
 		final double hpFinal = ((effector.getCurrentHp() + hpAdd) > effector.getMaxHp() ? effector.getMaxHp() : (effector.getCurrentHp() + hpAdd));
 		effector.setCurrentHp(hpFinal);
 		

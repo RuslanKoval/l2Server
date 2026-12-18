@@ -9,6 +9,7 @@
 		<skill skillName="Common Craft" skillId="1322" skillLevel="1" getLevel="1" autoGet="true" />
 		<skill skillName="Wind Strike" skillId="1177" skillLevel="1" getLevel="1" autoGet="true" />
 		<skill skillName="Self Heal" skillId="1216" skillLevel="1" getLevel="1" autoGet="true" />
+		<skill skillName="Arcane Vampirism" skillId="50152" skillLevel="1" getLevel="1" autoGet="true" />
 
 		<skill skillName="Create Common Item" skillId="1320" skillLevel="1" getLevel="5" autoGet="true" />
 

@@ -436,6 +436,17 @@
 		</effects>
 	</skill>
 
+	<!-- Custom Mage Passive: 1% of magical skill damage restored as HP (50152) -->
+	<skill id="50152" levels="1" name="Arcane Vampirism">
+		<!-- Restores 1% of magical skill damage dealt to enemies as HP. -->
+		<icon>icon.skill1268</icon>
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<displayId>1268</displayId>
+		<displayLevel>1</displayLevel>
+		<magicLevel>1</magicLevel>
+	</skill>
+
 	<!-- Custom Flat Level Bonus HP/MP (+100 HP / +100 MP per level, flat after CON/MEN and % buffs) -->
 	<skill id="50199" levels="80" name="Level Vitality Bonus">
 		<!-- Grants +100 flat Max HP and +100 flat Max MP per character level. -->

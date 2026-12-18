@@ -9,6 +9,7 @@
 		<skill skillName="Mana Recovery" skillId="214" skillLevel="1" getLevel="1" autoGet="true" />
 		<skill skillName="Common Craft" skillId="1322" skillLevel="1" getLevel="1" autoGet="true" />
 		<skill skillName="Soul Cry" skillId="1001" skillLevel="1" getLevel="1" autoGet="true" />
+		<skill skillName="Arcane Vampirism" skillId="50152" skillLevel="1" getLevel="1" autoGet="true" />
 
 		<skill skillName="Create Common Item" skillId="1320" skillLevel="1" getLevel="5" autoGet="true" />
 

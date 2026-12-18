@@ -161,5 +161,42 @@
 		<skill skillName="Summon Mew the Cat" skillId="1225" skillLevel="4" getLevel="35" levelUpSp="18000" learnedByNpc="true" />
 		<skill skillName="Poisonous Cloud" skillId="1167" skillLevel="2" getLevel="35" levelUpSp="18000" learnedByNpc="true" />
 		<skill skillName="Corpse Life Drain" skillId="1151" skillLevel="2" getLevel="35" levelUpSp="18000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="4" getLevel="35" levelUpSp="14000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="5" getLevel="40" levelUpSp="16000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="6" getLevel="40" levelUpSp="16000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="7" getLevel="44" levelUpSp="21000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="8" getLevel="44" levelUpSp="21000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="9" getLevel="48" levelUpSp="29000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="10" getLevel="48" levelUpSp="29000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="11" getLevel="52" levelUpSp="45000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="12" getLevel="52" levelUpSp="45000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="13" getLevel="56" levelUpSp="50000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="14" getLevel="56" levelUpSp="50000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="15" getLevel="58" levelUpSp="55000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="16" getLevel="58" levelUpSp="55000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="17" getLevel="60" levelUpSp="71000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="18" getLevel="60" levelUpSp="71000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="19" getLevel="62" levelUpSp="100000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="20" getLevel="62" levelUpSp="100000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="21" getLevel="64" levelUpSp="120000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="22" getLevel="64" levelUpSp="120000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="23" getLevel="66" levelUpSp="160000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="24" getLevel="66" levelUpSp="160000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="25" getLevel="68" levelUpSp="180000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="26" getLevel="68" levelUpSp="180000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="27" getLevel="70" levelUpSp="240000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="28" getLevel="70" levelUpSp="240000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="29" getLevel="72" levelUpSp="360000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="30" getLevel="72" levelUpSp="360000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="31" getLevel="74" levelUpSp="500000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="32" getLevel="74" levelUpSp="500000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="33" getLevel="76" levelUpSp="600000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="34" getLevel="76" levelUpSp="600000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="35" getLevel="77" levelUpSp="600000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="36" getLevel="77" levelUpSp="600000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="37" getLevel="78" levelUpSp="600000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="38" getLevel="78" levelUpSp="600000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="39" getLevel="79" levelUpSp="600000" learnedByNpc="true" />
+		<skill skillName="Flame Strike" skillId="1181" skillLevel="40" getLevel="80" levelUpSp="600000" learnedByNpc="true" />
 	</skillTree>
 </list>

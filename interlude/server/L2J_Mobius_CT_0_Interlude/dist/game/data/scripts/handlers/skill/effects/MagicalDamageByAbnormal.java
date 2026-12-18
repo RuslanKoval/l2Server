@@ -92,6 +92,16 @@ public class MagicalDamageByAbnormal extends AbstractEffect
 				effected.reduceCurrentHp(damage, effector, skill);
 				effected.notifyDamageReceived(damage, effector, skill, mcrit, false);
 				effector.sendDamageMessage(effected, damage, mcrit, false, false);
+				if (effector.isPlayer() && (effector != effected) && !effector.isDead() && (effector.getKnownSkill(50152) != null))
+				{
+					final double maxRecoverable = effector.getStat().getMaxRecoverableHp();
+					final double currentHp = effector.getCurrentHp();
+					final int heal = (int) Math.min(maxRecoverable - currentHp, Math.round(damage * 0.01));
+					if (heal > 0)
+					{
+						effector.setCurrentHp(currentHp + heal);
+					}
+				}
 			}
 		}
 	}
