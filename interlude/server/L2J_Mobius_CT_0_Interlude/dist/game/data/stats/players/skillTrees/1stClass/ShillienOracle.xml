@@ -155,5 +155,19 @@
 		<skill skillName="Resist Wind" skillId="1189" skillLevel="1" getLevel="35" levelUpSp="23000" learnedByNpc="true">
 			<item id="1413" count="1" /> <!-- Spellbook: Resist Wind -->
 		</skill>
+		<skill skillName="Disrupt Undead" skillId="1031" skillLevel="9" getLevel="40" levelUpSp="18000" learnedByNpc="true" />
+		<skill skillName="Disrupt Undead" skillId="1031" skillLevel="10" getLevel="44" levelUpSp="25000" learnedByNpc="true" />
+		<skill skillName="Disrupt Undead" skillId="1031" skillLevel="11" getLevel="48" levelUpSp="35000" learnedByNpc="true" />
+		<skill skillName="Disrupt Undead" skillId="1031" skillLevel="12" getLevel="52" levelUpSp="50000" learnedByNpc="true" />
+		<skill skillName="Disrupt Undead" skillId="1031" skillLevel="13" getLevel="56" levelUpSp="70000" learnedByNpc="true" />
+		<skill skillName="Disrupt Undead" skillId="1031" skillLevel="14" getLevel="58" levelUpSp="90000" learnedByNpc="true" />
+		<skill skillName="Disrupt Undead" skillId="1031" skillLevel="15" getLevel="60" levelUpSp="110000" learnedByNpc="true" />
+		<skill skillName="Disrupt Undead" skillId="1031" skillLevel="16" getLevel="62" levelUpSp="140000" learnedByNpc="true" />
+		<skill skillName="Disrupt Undead" skillId="1031" skillLevel="17" getLevel="64" levelUpSp="170000" learnedByNpc="true" />
+		<skill skillName="Disrupt Undead" skillId="1031" skillLevel="18" getLevel="66" levelUpSp="210000" learnedByNpc="true" />
+		<skill skillName="Disrupt Undead" skillId="1031" skillLevel="19" getLevel="68" levelUpSp="260000" learnedByNpc="true" />
+		<skill skillName="Disrupt Undead" skillId="1031" skillLevel="20" getLevel="70" levelUpSp="320000" learnedByNpc="true" />
+		<skill skillName="Disrupt Undead" skillId="1031" skillLevel="21" getLevel="72" levelUpSp="400000" learnedByNpc="true" />
+		<skill skillName="Disrupt Undead" skillId="1031" skillLevel="22" getLevel="74" levelUpSp="500000" learnedByNpc="true" />
 	</skillTree>
 </list>

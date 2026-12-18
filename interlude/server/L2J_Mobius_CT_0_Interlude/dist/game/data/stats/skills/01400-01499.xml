@@ -779,8 +779,8 @@
 		<table name="#magicLevel">58 62 66 70 74</table>
 		<table name="#mpConsume">43 46 50 52 55</table>
 		<table name="#mpInitialConsume">11 12 12 13 14</table>
-		<table name="#power">49 53 58 61 65</table>
-		<table name="#ench1Power">65 66 67 67 68 69 69 70 71 71 72 73 73 74 75 75 76 77 77 78 79 79 80 81 81 82 83 83 84 85</table>
+		<table name="#power">49 64 78 93 108</table>
+		<table name="#ench1Power">109 109 110 111 111 112 113 113 114 115 115 116 116 117 118 118 119 120 120 121 122 122 123 124 124 125 125 126 127 127</table>
 		<table name="#ench2Chance">40 41 42 42 43 44 44 45 46 46 47 48 48 49 50 50 51 52 52 53 54 54 55 56 56 57 58 58 59 60</table>
 		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1417</icon>

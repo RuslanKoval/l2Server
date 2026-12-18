@@ -46,6 +46,7 @@ import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.enums.npc.AIType;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
 import org.l2jmobius.gameserver.entity.actor.holders.npc.DropGroupHolder;
 import org.l2jmobius.gameserver.entity.actor.holders.npc.DropHolder;
@@ -54,6 +55,7 @@ import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
+import org.l2jmobius.gameserver.entity.item.type.WeaponType;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.geoengine.geodata.Cell;
@@ -633,6 +635,7 @@ public class FarmInstance implements IVoicedCommandHandler
 	
 	private static final Map<Integer, RoomConfig> ROOM_CONFIGS = new LinkedHashMap<>();
 	private static final Map<Integer, List<Integer>> MOB_POOLS = new ConcurrentHashMap<>();
+	private static final Map<Integer, List<Integer>> MELEE_MOB_POOLS = new ConcurrentHashMap<>();
 	static
 	{
 		ROOM_CONFIGS.put(5, new RoomConfig(5, 1, 7, "Lv.1-7 Wilds"));
@@ -669,6 +672,69 @@ public class FarmInstance implements IVoicedCommandHandler
 			this.maxLevel = maxLevel;
 			this.label = label;
 		}
+	}
+	
+	private static boolean isMeleeOnlyTemplate(NpcTemplate tpl)
+	{
+		if ((tpl == null) || (tpl.getAIType() != AIType.FIGHTER) || (tpl.getBaseAttackType() == WeaponType.BOW) || (tpl.getBaseAttackRange() > 100))
+		{
+			return false;
+		}
+		final Map<Integer, Skill> skills = tpl.getSkills();
+		if (skills != null)
+		{
+			for (Skill s : skills.values())
+			{
+				if ((s != null) && s.isActive() && (s.getCastRange() >= 300))
+				{
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+	
+	private static List<Integer> getMobPool(RoomConfig cfg, Difficulty difficulty)
+	{
+		if (difficulty != Difficulty.MEGA_HARD)
+		{
+			return getMobPool(cfg);
+		}
+		return MELEE_MOB_POOLS.computeIfAbsent(cfg.level, k ->
+		{
+			final List<Integer> ids = new ArrayList<>();
+			for (NpcTemplate tpl : NpcData.getInstance().getTemplates(t ->
+				(t != null)
+					&& "Monster".equals(t.getType())
+					&& (t.getId() >= 20000) && (t.getId() < 23000)
+					&& (t.getLevel() >= cfg.minLevel) && (t.getLevel() <= cfg.maxLevel)
+					&& !t.isQuestMonster() && !t.isUndying()
+					&& (t.getExp() > 0) && (t.getBaseHpMax() > 0) && (t.getBaseHpMax() < 150000)
+					&& isMeleeOnlyTemplate(t)))
+			{
+				ids.add(tpl.getId());
+			}
+			if (ids.isEmpty())
+			{
+				for (NpcTemplate tpl : NpcData.getInstance().getTemplates(t ->
+					(t != null)
+						&& "Monster".equals(t.getType())
+						&& (t.getId() >= 20000) && (t.getId() < 23000)
+						&& (t.getLevel() >= Math.max(1, cfg.minLevel - 5)) && (t.getLevel() <= (cfg.maxLevel + 5))
+						&& !t.isQuestMonster() && !t.isUndying()
+						&& (t.getExp() > 0) && (t.getBaseHpMax() > 0) && (t.getBaseHpMax() < 150000)
+						&& isMeleeOnlyTemplate(t)))
+				{
+					ids.add(tpl.getId());
+				}
+			}
+			if (ids.isEmpty())
+			{
+				return getMobPool(cfg);
+			}
+			LOGGER.info("FarmInstance: Room Lv." + cfg.level + " (" + cfg.minLevel + "-" + cfg.maxLevel + ", MEGA_HARD melee-only) loaded " + ids.size() + " distinct melee monster templates.");
+			return ids;
+		});
 	}
 	
 	private static List<Integer> getMobPool(RoomConfig cfg)
@@ -1227,7 +1293,7 @@ public class FarmInstance implements IVoicedCommandHandler
 	
 	private static boolean spawnRandomMobAtSlot(Instance instance, FarmWorld world, Location slot)
 	{
-		final List<Integer> pool = getMobPool(world.config);
+		final List<Integer> pool = getMobPool(world.config, world.difficulty);
 		if (pool.isEmpty())
 		{
 			return false;
