@@ -23,6 +23,7 @@ import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.ITargetTypeHandler;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
@@ -39,9 +40,11 @@ public class AuraCorpseMob implements ITargetTypeHandler
 		
 		// Go through the Creature _knownList
 		final int maxTargets = skill.getAffectLimit();
+		final boolean massSweep = (skill.getId() == 444) && creature.isPlayer();
+		final Player spoiler = massSweep ? creature.asPlayer() : null;
 		for (Attackable obj : World.getVisibleObjectsInRange(creature, Attackable.class, skill.getAffectRange()))
 		{
-			if (obj.isDead())
+			if (obj.isDead() && (!massSweep || (obj.isSpoiled() && obj.checkSpoilOwner(spoiler, false))))
 			{
 				targetList.add(obj);
 				

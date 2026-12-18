@@ -1992,8 +1992,7 @@
 		<icon>icon.skill0444</icon>
 		<operateType>A1</operateType>
 		<targetType>AURA_CORPSE_MOB</targetType>
-		<affectLimit>9-10</affectLimit>
-		<affectRange>200</affectRange>
+		<affectRange>400</affectRange>
 		<hitTime>500</hitTime>
 		<magicLevel>10</magicLevel>
 		<mpConsume>12</mpConsume>

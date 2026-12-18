@@ -737,6 +737,11 @@ public class AutoOfflineKeeper
 		{
 			player.getAutoUseSettings().getAutoSkills().add(254);
 		}
+		// Festive Sweeper (444, mass sweep): auto-cast unless manually disabled.
+		if ((player.getKnownSkill(444) != null) && !isAutoSkillDisabled(player, cfg, 444) && !player.getAutoUseSettings().getAutoSkills().contains(444))
+		{
+			player.getAutoUseSettings().getAutoSkills().add(444);
+		}
 		
 		if (player.isMageClass())
 		{

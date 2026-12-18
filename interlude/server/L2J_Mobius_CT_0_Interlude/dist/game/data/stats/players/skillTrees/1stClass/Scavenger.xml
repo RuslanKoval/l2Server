@@ -53,6 +53,7 @@
 		<skill skillName="Boost HP" skillId="211" skillLevel="2" getLevel="28" levelUpSp="13000" learnedByNpc="true" />
 		<skill skillName="Spoil" skillId="254" skillLevel="3" getLevel="28" levelUpSp="13000" learnedByNpc="true" />
 		<skill skillName="Spoil Festival" skillId="302" skillLevel="1" getLevel="28" levelUpSp="13000" learnedByNpc="true" />
+		<skill skillName="Festive Sweeper" skillId="444" skillLevel="1" getLevel="28" levelUpSp="13000" learnedByNpc="true" />
 
 		<skill skillName="Blunt Mastery" skillId="205" skillLevel="5" getLevel="32" levelUpSp="13000" learnedByNpc="true" />
 		<skill skillName="Blunt Mastery" skillId="205" skillLevel="6" getLevel="32" levelUpSp="13000" learnedByNpc="true" />
