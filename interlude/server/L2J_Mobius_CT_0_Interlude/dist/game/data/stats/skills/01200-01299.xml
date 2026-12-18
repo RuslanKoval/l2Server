@@ -6491,7 +6491,7 @@
 		<icon>icon.skill1295</icon>
 		<operateType>A1</operateType>
 		<targetType>AREA</targetType>
-		<affectLimit>5-12</affectLimit>
+		<affectLimit>50-0</affectLimit>
 		<affectRange>200</affectRange>
 		<castRange>500</castRange>
 		<effectPoint>#effectPoints</effectPoint>
@@ -6598,7 +6598,7 @@
 		<icon>icon.skill1296</icon>
 		<operateType>A1</operateType>
 		<targetType>AREA</targetType>
-		<affectLimit>5-12</affectLimit>
+		<affectLimit>50-0</affectLimit>
 		<affectRange>100</affectRange>
 		<castRange>500</castRange>
 		<effectPoint>#effectPoints</effectPoint>

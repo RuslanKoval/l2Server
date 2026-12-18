@@ -844,7 +844,7 @@
 		<icon>icon.skill1419</icon>
 		<operateType>CA1</operateType>
 		<targetType>GROUND</targetType>
-		<affectLimit>15-25</affectLimit>
+		<affectLimit>50-0</affectLimit>
 		<affectRange>200</affectRange>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<castRange>900</castRange>
@@ -883,7 +883,7 @@
 		<icon>icon.skill1420</icon>
 		<operateType>CA1</operateType>
 		<targetType>GROUND</targetType>
-		<affectLimit>15-25</affectLimit>
+		<affectLimit>50-0</affectLimit>
 		<affectRange>200</affectRange>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<castRange>900</castRange>
@@ -922,7 +922,7 @@
 		<icon>icon.skill1421</icon>
 		<operateType>CA1</operateType>
 		<targetType>GROUND</targetType>
-		<affectLimit>15-25</affectLimit>
+		<affectLimit>50-0</affectLimit>
 		<affectRange>200</affectRange>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<castRange>900</castRange>
@@ -987,7 +987,7 @@
 		<icon>icon.skill1423</icon>
 		<operateType>CA1</operateType>
 		<targetType>GROUND</targetType>
-		<affectLimit>15-25</affectLimit>
+		<affectLimit>50-0</affectLimit>
 		<affectRange>200</affectRange>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<castRange>900</castRange>

@@ -2601,7 +2601,7 @@
 		<icon>icon.skill1171</icon>
 		<operateType>A1</operateType>
 		<targetType>AURA</targetType>
-		<affectLimit>6-12</affectLimit>
+		<affectLimit>50-0</affectLimit>
 		<affectRange>200</affectRange>
 		<effectPoint>#effectPoints</effectPoint>
 		<element>0</element> <!-- Fire -->
@@ -2750,7 +2750,7 @@
 		<icon>icon.skill1174</icon>
 		<operateType>A1</operateType>
 		<targetType>FRONT_AREA</targetType>
-		<affectLimit>5-12</affectLimit>
+		<affectLimit>50-0</affectLimit>
 		<affectRange>200</affectRange>
 		<castRange>40</castRange>
 		<effectPoint>#effectPoints</effectPoint>
@@ -2896,7 +2896,7 @@
 		<icon>icon.skill1176</icon>
 		<operateType>A1</operateType>
 		<targetType>AREA</targetType>
-		<affectLimit>5-12</affectLimit>
+		<affectLimit>50-0</affectLimit>
 		<affectRange>200</affectRange>
 		<castRange>500</castRange>
 		<effectPoint>#effectPoints</effectPoint>
@@ -2992,7 +2992,7 @@
 		<icon>icon.skill1181</icon>
 		<operateType>A1</operateType>
 		<targetType>AREA</targetType>
-		<affectLimit>5-12</affectLimit>
+		<affectLimit>50-0</affectLimit>
 		<affectRange>200</affectRange>
 		<castRange>500</castRange>
 		<effectPoint>#effectPoints</effectPoint>
