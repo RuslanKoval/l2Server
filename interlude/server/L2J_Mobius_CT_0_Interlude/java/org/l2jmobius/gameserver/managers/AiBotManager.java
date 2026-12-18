@@ -60,6 +60,7 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.InitialEquipment;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.item.type.CrystalType;
+import org.l2jmobius.gameserver.entity.item.type.WeaponType;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
@@ -92,7 +93,7 @@ public class AiBotManager
 		31, // Dark Fighter
 		38, // Dark Mystic
 		44, // Orc Fighter
-		49, // Orc Mystic
+		10, // Human Mystic (converted from Orc Mystic to boost Bishop pool)
 		53  // Dwarf Fighter
 	};
 	
@@ -835,7 +836,23 @@ public class AiBotManager
 				return;
 			}
 			final List<PlayerClass> choices = new ArrayList<>(next);
-			final PlayerClass chosen = choices.get(Rnd.get(choices.size()));
+			PlayerClass chosen = choices.get(Rnd.get(choices.size()));
+			if (bot.getPlayerClass() == PlayerClass.CLERIC)
+			{
+				chosen = PlayerClass.BISHOP;
+			}
+			else if (bot.getPlayerClass() == PlayerClass.ORC_MAGE)
+			{
+				chosen = PlayerClass.CLERIC;
+			}
+			else if (bot.getPlayerClass() == PlayerClass.ORC_SHAMAN)
+			{
+				chosen = PlayerClass.BISHOP;
+			}
+			else if ((bot.getPlayerClass() == PlayerClass.OVERLORD) || (bot.getPlayerClass() == PlayerClass.WARCRYER))
+			{
+				chosen = PlayerClass.CARDINAL;
+			}
 			bot.setPlayerClass(chosen.getId());
 			bot.setBaseClass(chosen.getId());
 			if (PlayerConfig.AUTO_LEARN_SKILLS)
@@ -875,16 +892,117 @@ public class AiBotManager
 		}
 	}
 	
-	private static boolean isPolearmClass(PlayerClass playerClass)
+	private enum BotWeaponStyle
 	{
-		switch (playerClass)
+		MAGE,
+		BOW,
+		DAGGER,
+		DUAL,
+		FIST,
+		POLEARM,
+		TWOHAND_SWORD,
+		BLUNT,
+		SWORD
+	}
+	
+	private static BotWeaponStyle resolveWeaponStyle(Player bot)
+	{
+		if (bot.isMageClass())
 		{
+			return BotWeaponStyle.MAGE;
+		}
+		switch (bot.getPlayerClass())
+		{
+			case HAWKEYE:
+			case SAGITTARIUS:
+			case SILVER_RANGER:
+			case MOONLIGHT_SENTINEL:
+			case PHANTOM_RANGER:
+			case GHOST_SENTINEL:
+			{
+				return BotWeaponStyle.BOW;
+			}
+			case TREASURE_HUNTER:
+			case ADVENTURER:
+			case PLAINS_WALKER:
+			case WIND_RIDER:
+			case ABYSS_WALKER:
+			case GHOST_HUNTER:
+			{
+				return BotWeaponStyle.DAGGER;
+			}
+			case ROGUE:
+			case ELVEN_SCOUT:
+			case ASSASSIN:
+			{
+				return ((bot.getObjectId() & 1) == 0) ? BotWeaponStyle.BOW : BotWeaponStyle.DAGGER;
+			}
+			case GLADIATOR:
+			case DUELIST:
+			case BLADEDANCER:
+			case SPECTRAL_DANCER:
+			{
+				return BotWeaponStyle.DUAL;
+			}
+			case ORC_FIGHTER:
+			case ORC_MONK:
+			case TYRANT:
+			case GRAND_KHAVATARI:
+			{
+				return BotWeaponStyle.FIST;
+			}
 			case WARRIOR:
 			case WARLORD:
 			case DREADNOUGHT:
+			{
+				return BotWeaponStyle.POLEARM;
+			}
 			case ORC_RAIDER:
 			case DESTROYER:
 			case TITAN:
+			{
+				return BotWeaponStyle.TWOHAND_SWORD;
+			}
+			case DWARVEN_FIGHTER:
+			case SCAVENGER:
+			case BOUNTY_HUNTER:
+			case FORTUNE_SEEKER:
+			case ARTISAN:
+			case WARSMITH:
+			case MAESTRO:
+			{
+				return BotWeaponStyle.BLUNT;
+			}
+			default:
+			{
+				return BotWeaponStyle.SWORD;
+			}
+		}
+	}
+	
+	private static boolean usesShield(PlayerClass playerClass)
+	{
+		switch (playerClass)
+		{
+			case KNIGHT:
+			case PALADIN:
+			case PHOENIX_KNIGHT:
+			case DARK_AVENGER:
+			case HELL_KNIGHT:
+			case ELVEN_KNIGHT:
+			case TEMPLE_KNIGHT:
+			case EVA_TEMPLAR:
+			case SWORDSINGER:
+			case SWORD_MUSE:
+			case PALUS_KNIGHT:
+			case SHILLIEN_KNIGHT:
+			case SHILLIEN_TEMPLAR:
+			case SCAVENGER:
+			case BOUNTY_HUNTER:
+			case FORTUNE_SEEKER:
+			case ARTISAN:
+			case WARSMITH:
+			case MAESTRO:
 			{
 				return true;
 			}
@@ -893,6 +1011,137 @@ public class AiBotManager
 				return false;
 			}
 		}
+	}
+	
+	private static int pickWeaponId(BotWeaponStyle style, int lvl)
+	{
+		if (lvl >= 76)
+		{
+			switch (style)
+			{
+				case MAGE: return 6579;
+				case BOW: return 7575;
+				case DAGGER: return 6367;
+				case DUAL: return 6580;
+				case FIST: return 6371;
+				case POLEARM: return 6370;
+				case TWOHAND_SWORD: return 6372;
+				case BLUNT: return 6365;
+				default: return 6364;
+			}
+		}
+		if (lvl >= 61)
+		{
+			switch (style)
+			{
+				case MAGE: return 213;
+				case BOW: return 289;
+				case DAGGER: return 236;
+				case DUAL: return 5706;
+				case FIST: return 270;
+				case POLEARM: return 305;
+				case TWOHAND_SWORD: return 81;
+				case BLUNT: return 164;
+				default: return 2500;
+			}
+		}
+		if (lvl >= 52)
+		{
+			switch (style)
+			{
+				case MAGE: return 210;
+				case BOW: return 287;
+				case DAGGER: return 234;
+				case DUAL: return 2626;
+				case FIST: return 268;
+				case POLEARM: return 97;
+				case TWOHAND_SWORD: return 7883;
+				case BLUNT: return 171;
+				default: return 79;
+			}
+		}
+		if (lvl >= 40)
+		{
+			switch (style)
+			{
+				case MAGE: return 84;
+				case BOW: return 286;
+				case DAGGER: return 228;
+				case DUAL: return 2599;
+				case FIST: return 266;
+				case POLEARM: return 299;
+				case TWOHAND_SWORD: return 5286;
+				case BLUNT: return 2503;
+				default: return 135;
+			}
+		}
+		if (lvl >= 20)
+		{
+			switch (style)
+			{
+				case MAGE: return 188;
+				case BOW: return 279;
+				case DAGGER: return 225;
+				case DUAL: return 2548;
+				case FIST: return 262;
+				case POLEARM: return 297;
+				case TWOHAND_SWORD: return 70;
+				case BLUNT: return 159;
+				default: return 2499;
+			}
+		}
+		if (lvl >= 15)
+		{
+			switch (style)
+			{
+				case MAGE: return 177;
+				case BOW: return 273;
+				case DAGGER: return 219;
+				case FIST: return 257;
+				case BLUNT: return 87;
+				default: return 68;
+			}
+		}
+		if (lvl >= 10)
+		{
+			switch (style)
+			{
+				case MAGE: return 176;
+				case FIST: return 256;
+				case BLUNT: return 87;
+				default: return 2;
+			}
+		}
+		if (lvl >= 6)
+		{
+			switch (style)
+			{
+				case MAGE: return 9;
+				case FIST: return 255;
+				case BLUNT: return 4;
+				default: return 66;
+			}
+		}
+		switch (style)
+		{
+			case MAGE: return 8;
+			case FIST: return 253;
+			case BLUNT: return 4;
+			default: return 0;
+		}
+	}
+	
+	private static int pickShieldId(Player bot, int lvl)
+	{
+		if (!usesShield(bot.getPlayerClass()) || (lvl < 20))
+		{
+			return 0;
+		}
+		if (lvl >= 76) return 6377;
+		if (lvl >= 61) return 2498;
+		if (lvl >= 52) return 633;
+		if (lvl >= 40) return 2497;
+		return 628;
 	}
 	
 	private void maintainSuppliesAndGear(Player bot)
@@ -913,12 +1162,9 @@ public class AiBotManager
 		if (lvl >= 3)
 		{
 			final boolean mage = bot.isMageClass();
-			final boolean polearm = !mage && isPolearmClass(bot.getPlayerClass());
-			final Race race = bot.getRace();
-			final boolean orcFighter = !mage && (race == Race.ORC);
-			final boolean dwarfFighter = !mage && (race == Race.DWARF);
-			
-			final int weaponId;
+			final BotWeaponStyle style = resolveWeaponStyle(bot);
+			final int weaponId = pickWeaponId(style, lvl);
+			final int shieldId = pickShieldId(bot, lvl);
 			final int[] armorIds;
 			final int neckId;
 			final int earringId;
@@ -926,7 +1172,6 @@ public class AiBotManager
 			
 			if (lvl >= 76)
 			{
-				weaponId = mage ? 6579 : (polearm ? 6370 : 6364);
 				armorIds = mage ? new int[] { 6383, 6386, 6384, 6385 } : new int[] { 6373, 6374, 6378, 6375, 6376 };
 				neckId = 920;
 				earringId = 858;
@@ -934,7 +1179,6 @@ public class AiBotManager
 			}
 			else if (lvl >= 61)
 			{
-				weaponId = mage ? 213 : (polearm ? 305 : 80);
 				armorIds = mage ? new int[] { 2407, 512, 5767, 5779 } : new int[] { 2382, 547, 5768, 5780 };
 				neckId = 924;
 				earringId = 862;
@@ -942,7 +1186,6 @@ public class AiBotManager
 			}
 			else if (lvl >= 52)
 			{
-				weaponId = mage ? 210 : (polearm ? 97 : 79);
 				armorIds = mage ? new int[] { 2406, 2415, 5716, 5732 } : new int[] { 358, 2380, 2416, 5718, 5734 };
 				neckId = 926;
 				earringId = 864;
@@ -950,7 +1193,6 @@ public class AiBotManager
 			}
 			else if (lvl >= 40)
 			{
-				weaponId = mage ? 84 : (polearm ? 299 : 135);
 				armorIds = mage ? new int[] { 439, 471, 1149, 2454, 2430 } : new int[] { 356, 2414, 2462, 2438 };
 				neckId = 915;
 				earringId = 855;
@@ -958,7 +1200,6 @@ public class AiBotManager
 			}
 			else if (lvl >= 20)
 			{
-				weaponId = mage ? 188 : (polearm ? 297 : 2499);
 				armorIds = mage ? new int[] { 2396, 2401, 47, 2450, 2426 } : new int[] { 352, 2378, 2411, 2449, 2425 };
 				neckId = 913;
 				earringId = 850;
@@ -966,7 +1207,6 @@ public class AiBotManager
 			}
 			else if (lvl >= 15)
 			{
-				weaponId = mage ? 177 : (orcFighter ? 257 : (dwarfFighter ? 87 : 68));
 				armorIds = mage ? new int[] { 1101, 1104, 1148, 51, 39 } : new int[] { 26, 34, 1148, 51, 39 };
 				neckId = 909;
 				earringId = 846;
@@ -974,7 +1214,6 @@ public class AiBotManager
 			}
 			else if (lvl >= 10)
 			{
-				weaponId = mage ? 176 : (orcFighter ? 256 : 2);
 				armorIds = mage ? new int[] { 1101, 1104, 1148, 51, 38 } : new int[] { 25, 32, 1148, 51, 38 };
 				neckId = 909;
 				earringId = 845;
@@ -982,7 +1221,6 @@ public class AiBotManager
 			}
 			else if (lvl >= 6)
 			{
-				weaponId = mage ? 9 : (orcFighter ? 255 : 66);
 				armorIds = mage ? new int[] { 429, 464, 44, 50, 37 } : new int[] { 23, 2386, 44, 50, 37 };
 				neckId = 906;
 				earringId = 113;
@@ -990,23 +1228,57 @@ public class AiBotManager
 			}
 			else
 			{
-				weaponId = mage ? 8 : (orcFighter ? 253 : (dwarfFighter ? 4 : 0));
 				armorIds = mage ? new int[] { 1100, 1103, 43, 1119, 1122 } : new int[] { 22, 29, 43, 1119, 1122 };
 				neckId = 1506;
 				earringId = 112;
 				ringId = 875;
 			}
 			
-			ensureEquip(bot, weaponId, armorIds, neckId, earringId, ringId);
+			ensureEquip(bot, weaponId, shieldId, armorIds, neckId, earringId, ringId);
+			maintainArrows(bot);
 			maintainAutoShots(bot);
 		}
 	}
 	
-	private void ensureEquip(Player bot, int weaponId, int[] armorIds, int neckId, int earringId, int ringId)
+	private void maintainArrows(Player bot)
+	{
+		final Item weapon = bot.getActiveWeaponInstance();
+		if ((weapon == null) || (weapon.getItemType() != WeaponType.BOW))
+		{
+			return;
+		}
+		final int arrowId;
+		switch (weapon.getTemplate().getCrystalType())
+		{
+			case D: arrowId = 1341; break;
+			case C: arrowId = 1342; break;
+			case B: arrowId = 1343; break;
+			case A: arrowId = 1344; break;
+			case S: arrowId = 1345; break;
+			default: arrowId = 17; break;
+		}
+		if (bot.getInventory().getInventoryItemCount(arrowId, -1) < 200)
+		{
+			bot.getInventory().addItem(ItemProcessType.REWARD, arrowId, 500, bot, null);
+		}
+		final Item lhand = bot.getInventory().getPaperdollItem(Inventory.PAPERDOLL_LHAND);
+		if ((lhand == null) || (lhand.getId() != arrowId))
+		{
+			final Item arrow = bot.getInventory().getItemByItemId(arrowId);
+			if (arrow != null)
+			{
+				bot.getInventory().equipItem(arrow);
+				bot.broadcastUserInfo();
+			}
+		}
+	}
+	
+	private void ensureEquip(Player bot, int weaponId, int shieldId, int[] armorIds, int neckId, int earringId, int ringId)
 	{
 		final int prevPenalty = bot.getExpertiseWeaponPenalty() + bot.getExpertiseArmorPenalty();
 		boolean changed = false;
 		changed |= ensureSingleEquipped(bot, weaponId);
+		changed |= ensureSingleEquipped(bot, shieldId);
 		for (int armorId : armorIds)
 		{
 			changed |= ensureSingleEquipped(bot, armorId);
