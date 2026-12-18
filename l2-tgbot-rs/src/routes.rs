@@ -16,7 +16,15 @@ pub fn location_label(v: &Value) -> String {
         return v["town"].as_str().unwrap_or("").to_string();
     }
     let mut label = match (i["kind"].as_str(), i["level"].as_i64()) {
-        (Some("farm"), Some(lv)) => format!("🏰 Фарм-інста Lv.{} · {}", lv, match i["diff"].as_str() { Some("HARD") => "Hard ×8", Some("EASY") => "Izi ×2", _ => "Normal ×4" }),
+        (Some("farm"), Some(lv)) => {
+            let d = match i["diff"].as_str() {
+                Some("MEGA_HARD") => format!("Mega Hard ×{}", i["mult"].as_i64().unwrap_or(1)),
+                Some("HARD") => "Hard ×8".to_string(),
+                Some("EASY") => "Izi ×2".to_string(),
+                _ => "Normal ×4".to_string(),
+            };
+            format!("🏰 Фарм-інста Lv.{} · {}", lv, d)
+        }
         (Some("raid"), _) => "🐉 Рейд-інста".to_string(),
         _ => format!("🏰 Інстанс #{}", n(i, "id")),
     };
@@ -176,7 +184,7 @@ async fn location_picker_screen(ctx: &Ctx, chat: i64) -> Screen {
 
     let mut rows = vec![];
     for &r in &rooms {
-        rows.push([("Izi", "easy"), ("Normal", "normal"), ("Hard", "hard")].iter().map(|&(label, diff)| btn(&format!("🏰 {} {}", r, label), &format!("gof:inst:{}:{}", r, diff))).collect());
+        rows.push([("Izi", "easy"), ("Norm", "normal"), ("Hard", "hard"), ("🔥Mega", "mega_hard")].iter().map(|&(label, diff)| btn(&format!("{} {}", r, label), &format!("gof:inst:{}:{}", r, diff))).collect());
     }
     rows.push(vec![btn("🐉 РБ інсти", "raid_inst"), btn("🏠 Меню героя", "menu")]);
     Screen::Photo(
@@ -2005,6 +2013,8 @@ mod tests {
     fn location_label_describes_farm_instance() {
         let v = serde_json::json!({"town": "Giran", "instance": {"id": 300000, "kind": "farm", "level": 30, "diff": "HARD", "leftSec": 754}});
         assert_eq!(super::location_label(&v), "🏰 Фарм-інста Lv.30 · Hard ×8 · ⏳ 12хв");
+        let mega = serde_json::json!({"town": "Giran", "instance": {"id": 300001, "kind": "farm", "level": 40, "diff": "MEGA_HARD", "mult": 3, "leftSec": 754}});
+        assert_eq!(super::location_label(&mega), "🏰 Фарм-інста Lv.40 · Mega Hard ×3 · ⏳ 12хв");
         assert_eq!(super::location_label(&serde_json::json!({"town": "Giran", "instance": null})), "Giran");
     }
 

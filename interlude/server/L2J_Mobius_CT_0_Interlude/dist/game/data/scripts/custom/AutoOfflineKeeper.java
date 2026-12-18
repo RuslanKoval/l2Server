@@ -867,7 +867,7 @@ public class AutoOfflineKeeper
 		
 		final int partySize = (player.getParty() == null) ? 1 : player.getParty().getMemberCount();
 		final String prefDiff = cfg.prefDiff;
-		final String desiredDiff = ("easy".equalsIgnoreCase(prefDiff) || "normal".equalsIgnoreCase(prefDiff) || "hard".equalsIgnoreCase(prefDiff))
+		final String desiredDiff = ("easy".equalsIgnoreCase(prefDiff) || "normal".equalsIgnoreCase(prefDiff) || "hard".equalsIgnoreCase(prefDiff) || "mega_hard".equalsIgnoreCase(prefDiff))
 			? prefDiff.toLowerCase()
 			: ((partySize >= MIN_PARTY_FOR_HARD) ? INSTANCE_DIFFICULTY_PARTY : ((partySize > 1) ? INSTANCE_DIFFICULTY_SMALL_PARTY : INSTANCE_DIFFICULTY_SOLO));
 		final int desiredRoom;

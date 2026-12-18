@@ -1188,7 +1188,7 @@ pub fn farm_card(icons: &Icons, v: &Value) -> Vec<u8> {
     let keeper_rows = [
         ("Режим", mode.to_uppercase()),
         ("Кімната інсти", if room == 0 { "Авто".into() } else { format!("Lv.{}", room) }),
-        ("Складність", diff.to_uppercase()),
+        ("Складність", if diff == "mega_hard" { "MEGA HARD".into() } else { diff.to_uppercase() }),
         ("Відкр. спот", if tier < 0 { "Авто".into() } else { format!("Tier {}", tier) }),
         ("Розмір паті", format!("{}/9", ni(v, "targetPartySize"))),
     ];

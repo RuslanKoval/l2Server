@@ -681,13 +681,20 @@ const icon = (n) => `/icons/${encodeURIComponent((n || 'etc_adena_i00').toLowerC
 const img = (n, cls = 'ico') => `<img class="${cls}" src="${icon(n)}" loading="lazy" onerror="this.onerror=null;this.src='/icons/etc_adena_i00.png'">`;
 function instShort(i) {
   if (!i) return '';
-  if (i.kind === 'farm' && i.level) return `🏰 Lv.${i.level} ${i.diff === 'EASY' ? 'IZI' : i.diff}`;
+  if (i.kind === 'farm' && i.level) {
+    if (i.diff === 'MEGA_HARD') return `🔥 Lv.${i.level} MEGA ×${i.mult || 1}`;
+    return `🏰 Lv.${i.level} ${i.diff === 'EASY' ? 'IZI' : i.diff}`;
+  }
   if (i.kind === 'raid') return `🐉 РЕЙД${i.level ? ' Lv.' + i.level : ''}`;
   return '🏰 ІНСТА';
 }
 function instLong(i) {
   if (!i) return '';
-  return i.kind === 'farm' && i.level ? `Фарм-інста Lv.${i.level} · ${i.diff === 'HARD' ? 'Hard ×8' : i.diff === 'EASY' ? 'Izi ×2' : 'Normal ×4'}` : i.kind === 'raid' ? `Рейд: ${i.boss || 'бос'}${i.level ? ' Lv.' + i.level : ''}` : `Інстанс #${i.id}`;
+  if (i.kind === 'farm' && i.level) {
+    const lbl = i.diff === 'MEGA_HARD' ? `Mega Hard ×${i.mult || 1}` : i.diff === 'HARD' ? 'Hard ×8' : i.diff === 'EASY' ? 'Izi ×2' : 'Normal ×4';
+    return `Фарм-інста Lv.${i.level} · ${lbl}`;
+  }
+  return i.kind === 'raid' ? `Рейд: ${i.boss || 'бос'}${i.level ? ' Lv.' + i.level : ''}` : `Інстанс #${i.id}`;
 }
 function instMeta(i) {
   if (!i) return '';
@@ -776,7 +783,7 @@ function openHeroSwitcher() {
 function statusBadge(s) {
   if (s.dead) return '<span class="pill red">💀 МЕРТВИЙ</span>';
   if (s.paused) return '<span class="pill amber">⏸ ПАУЗА</span>';
-  if (s.instanceId > 0) return `<span class="pill ${s.instance && s.instance.diff === 'HARD' ? 'red' : 'cyan'}"><i class="pdot"></i> ${instShort(s.instance)}</span>`;
+  if (s.instanceId > 0) return `<span class="pill ${s.instance && (s.instance.diff === 'HARD' || s.instance.diff === 'MEGA_HARD') ? 'red' : 'cyan'}"><i class="pdot"></i> ${instShort(s.instance)}</span>`;
   if (s.autoPlaying) return '<span class="pill green"><i class="pdot"></i> ФАРМ</span>';
   return '<span class="pill gold">🏘 МІСТО</span>';
 }
@@ -1167,12 +1174,15 @@ PAGES.farm = async () => {
     <button class="${S.farmAll ? 'on' : ''}" ${on(() => { S.farmAll = true; render(); })}>Всі локації</button>
   </div>
   <button class="btn gold block" style="margin-bottom:10px" ${on(() => go('drops'))}>💎 Живий дроп і спойл (хто що вибив)</button>
-  <div class="panel" data-c="finst"><div class="h2">🏰 Фарм-інстанси <span class="sub">Lv.5–80 · Izi ×2 / Normal ×4 / Hard ×8</span></div>
-    <div class="list">${rooms.map((r) => `<div class="li ${f.prefRoom === r ? 'sel' : ''}">
-        <div class="grow"><b>Інста Lv.${r}</b> <span class="faint">${Math.max(1, r - 4)}–${r + 5} рівні</span>${Math.abs(lvl - r) <= 5 ? ' <span class="pill green">для тебе</span>' : ''}<div class="faint">🏛 ${instHall(r)}</div></div>
-        <button class="btn sm" ${on(() => act('/farm/start_at', { kind: 'instance', room: r, diff: 'easy' }))}>Izi</button>
-        <button class="btn sm" ${on(() => act('/farm/start_at', { kind: 'instance', room: r, diff: 'normal' }))}>Normal</button>
-        <button class="btn sm gold" ${on(() => act('/farm/start_at', { kind: 'instance', room: r, diff: 'hard' }))}>Hard</button>
+  <div class="panel" data-c="finst"><div class="h2">🏰 Фарм-інстанси <span class="sub">Lv.5–80 · Izi ×2 / Normal ×4 / Hard ×8 / Mega ×1→×6 (10→200)</span></div>
+    <div class="list">${rooms.map((r) => `<div class="li ${f.prefRoom === r ? 'sel' : ''}" style="flex-direction:column;align-items:stretch;gap:8px">
+        <div class="between"><div class="grow"><b>Інста Lv.${r}</b> <span class="faint">${Math.max(1, r - 4)}–${r + 5} рівні</span> · <span class="faint">🏛 ${instHall(r)}</span></div>${Math.abs(lvl - r) <= 5 ? '<span class="pill green">для тебе</span>' : ''}</div>
+        <div class="btns c4">
+          <button class="btn sm" ${on(() => act('/farm/start_at', { kind: 'instance', room: r, diff: 'easy' }))}>Izi</button>
+          <button class="btn sm" ${on(() => act('/farm/start_at', { kind: 'instance', room: r, diff: 'normal' }))}>Normal</button>
+          <button class="btn sm gold" ${on(() => act('/farm/start_at', { kind: 'instance', room: r, diff: 'hard' }))}>Hard</button>
+          <button class="btn sm red" ${on(() => act('/farm/start_at', { kind: 'instance', room: r, diff: 'mega_hard' }))}>🔥 Mega</button>
+        </div>
       </div>`).join('')}</div>
   </div>
   <div class="panel"><div class="h2">🤖 AutoPlay</div>

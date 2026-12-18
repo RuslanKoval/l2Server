@@ -794,6 +794,7 @@ public class TelegramBridge
 				kind = cls.contains("Farm") ? "farm" : cls.contains("Raid") ? "raid" : "instance";
 				final Object level = reflectField(world, "level");
 				final Object diff = reflectField(world, "difficulty");
+				final Object mult = reflectField(world, "currentMultiplier");
 				final Object end = reflectField(world, "endTime");
 				if (level instanceof Integer)
 				{
@@ -802,6 +803,10 @@ public class TelegramBridge
 				if (diff instanceof Enum)
 				{
 					sb.append(",\"diff\":").append(str(((Enum<?>) diff).name()));
+				}
+				if (mult instanceof Integer)
+				{
+					sb.append(",\"mult\":").append(mult);
 				}
 				final Object boss = reflectField(world, "boss");
 				if (boss != null)
@@ -5504,6 +5509,7 @@ public class TelegramBridge
 		{
 			final String d = q.get("diff").toLowerCase(Locale.ROOT);
 			if (d.equals("auto") || d.equals("easy") || d.equals("normal") || d.equals("hard")) cfg.prefDiff = d;
+			else if (d.equals("mega_hard") || d.equals("megahard") || d.equals("mega") || d.equals("mega-hard")) cfg.prefDiff = "mega_hard";
 		}
 		if (q.containsKey("tier"))
 		{
@@ -6049,6 +6055,7 @@ public class TelegramBridge
 	
 	private static String diffKey(String value)
 	{
+		if ("mega_hard".equalsIgnoreCase(value) || "megahard".equalsIgnoreCase(value) || "mega".equalsIgnoreCase(value) || "mega-hard".equalsIgnoreCase(value)) return "mega_hard";
 		if ("hard".equalsIgnoreCase(value)) return "hard";
 		return ("easy".equalsIgnoreCase(value) || "izi".equalsIgnoreCase(value)) ? "easy" : "normal";
 	}

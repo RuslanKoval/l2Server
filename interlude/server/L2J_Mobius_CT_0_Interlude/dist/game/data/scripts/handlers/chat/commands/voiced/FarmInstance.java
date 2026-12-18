@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -69,10 +70,11 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
  * Voiced command (.instance / .inst) for Solo &amp; Party Farm Instances.<br>
- * Supports room levels 5 to 80 (step 5) in three difficulties (random mob pool per spawn/respawn, 30 minutes):<br>
+ * Supports room levels 5 to 80 (step 5) in four difficulties (random mob pool per spawn/respawn, 30 minutes):<br>
  * - Izi: 10 mobs, x2 HP/EXP/SP/Adena, 20s respawn, 30% champions<br>
  * - Normal: 20 mobs, x4, 17s respawn, 20% champions<br>
- * - Hard: 30 mobs, x8, 15s respawn, 10% champions
+ * - Hard: 30 mobs, x8, 15s respawn, 10% champions<br>
+ * - Mega Hard: starts with 10 mobs at x1; 30% chance on kill to split into 2 mobs (up to 200); escalates x1->x2->x3->... every 5 min
  */
 public class FarmInstance implements IVoicedCommandHandler
 {
@@ -87,6 +89,10 @@ public class FarmInstance implements IVoicedCommandHandler
 	private static final int DURATION_MINUTES = 30;
 	private static final int DURATION_MS = DURATION_MINUTES * 60 * 1000;
 	private static final long EMPTY_DESTROY_MS = 5 * 60 * 1000L;
+	private static final int MEGA_HARD_MAX_MOBS = 200;
+	private static final int MEGA_HARD_SPLIT_CHANCE = 30;
+	private static final long MEGA_HARD_STAGE_MS = 5 * 60 * 1000L;
+	private static final long MEGA_HARD_SPLIT_DELAY_MS = 1500L;
 	
 	// Each room level gets its own large Dimensional Rift hall (dimensional_rift.sql, non-boss halls of 1552x896, flat Z=-6752):
 	// {xMin, xMax, yMin, yMax}, in the order of levels 5, 10, ... 80. Halls of areas 3 and 6 run along Y, the rest along X.
@@ -244,22 +250,53 @@ public class FarmInstance implements IVoicedCommandHandler
 		final Location slot = world.mobSlots.remove(target.getObjectId());
 		if ((slot != null) && (System.currentTimeMillis() < world.endTime))
 		{
-			final ScheduledFuture<?>[] ref = new ScheduledFuture<?>[1];
-			final ScheduledFuture<?> f = ThreadPool.schedule(() ->
+			if ((world.difficulty == Difficulty.MEGA_HARD) && (Rnd.get(100) < MEGA_HARD_SPLIT_CHANCE) && tryReserveExtraSlot(world))
 			{
-				world.respawnTasks.remove(ref[0]);
-				if (!ACTIVE_WORLDS.containsKey(world.getInstanceId()) || (System.currentTimeMillis() >= world.endTime))
+				final ScheduledFuture<?>[] ref = new ScheduledFuture<?>[1];
+				final ScheduledFuture<?> f = ThreadPool.schedule(() ->
 				{
-					return;
-				}
-				final Instance inst = InstanceManager.getInstance().getInstance(world.getInstanceId());
-				if (inst != null)
+					world.respawnTasks.remove(ref[0]);
+					if (!ACTIVE_WORLDS.containsKey(world.getInstanceId()) || (System.currentTimeMillis() >= world.endTime))
+					{
+						return;
+					}
+					final Instance inst = InstanceManager.getInstance().getInstance(world.getInstanceId());
+					if (inst != null)
+					{
+						for (int i = 0; i < 2; i++)
+						{
+							if (!spawnRandomMobAtSlot(inst, world, jitteredWalkableSlot(world.level, slot)))
+							{
+								world.activeSlots.decrementAndGet();
+							}
+						}
+					}
+				}, MEGA_HARD_SPLIT_DELAY_MS);
+				ref[0] = f;
+				world.respawnTasks.add(f);
+			}
+			else
+			{
+				final ScheduledFuture<?>[] ref = new ScheduledFuture<?>[1];
+				final ScheduledFuture<?> f = ThreadPool.schedule(() ->
 				{
-					spawnRandomMobAtSlot(inst, world, slot);
-				}
-			}, world.difficulty.respawnSec * 1000L);
-			ref[0] = f;
-			world.respawnTasks.add(f);
+					world.respawnTasks.remove(ref[0]);
+					if (!ACTIVE_WORLDS.containsKey(world.getInstanceId()) || (System.currentTimeMillis() >= world.endTime))
+					{
+						return;
+					}
+					final Instance inst = InstanceManager.getInstance().getInstance(world.getInstanceId());
+					if (inst != null)
+					{
+						if (!spawnRandomMobAtSlot(inst, world, slot) && (world.difficulty == Difficulty.MEGA_HARD))
+						{
+							world.activeSlots.decrementAndGet();
+						}
+					}
+				}, world.difficulty.respawnSec * 1000L);
+				ref[0] = f;
+				world.respawnTasks.add(f);
+			}
 		}
 		
 		final int ssId;
@@ -310,7 +347,7 @@ public class FarmInstance implements IVoicedCommandHandler
 			target.dropItem(killer, bssDrop);
 		}
 		
-		final int extra = world.difficulty.multiplier - 1;
+		final int extra = world.currentMultiplier() - 1;
 		if (extra > 0)
 		{
 			final long bonusExp = (long) (target.getExpReward(killer.getLevel()) * extra);
@@ -461,6 +498,10 @@ public class FarmInstance implements IVoicedCommandHandler
 		InstanceManager.getInstance().addWorld(world);
 		ACTIVE_WORLDS.put(instance.getId(), world);
 		spawnRoomMobs(instance, world, cfg, difficulty);
+		if (difficulty == Difficulty.MEGA_HARD)
+		{
+			world.stageTask = ThreadPool.scheduleAtFixedRate(() -> escalateMegaHardWorld(world), MEGA_HARD_STAGE_MS, MEGA_HARD_STAGE_MS);
+		}
 		world.cleanupTask = ThreadPool.schedule(() -> destroyWorld(world), DURATION_MS - 1000L);
 		return world;
 	}
@@ -536,7 +577,8 @@ public class FarmInstance implements IVoicedCommandHandler
 	{
 		EASY("Izi", 5, 2, 20, 2, 10, 30, "5CE19A"),
 		NORMAL("Normal", 5, 4, 17, 4, 12, 20, "E2C285"),
-		HARD("Hard", 6, 5, 15, 8, 16, 10, "E06C75");
+		HARD("Hard", 6, 5, 15, 8, 16, 10, "E06C75"),
+		MEGA_HARD("Mega Hard", 5, 2, 12, 1, 0, 10, "FF5277");
 		
 		final String label;
 		final int cols;
@@ -570,8 +612,17 @@ public class FarmInstance implements IVoicedCommandHandler
 			return label.toUpperCase() + " x" + multiplier;
 		}
 		
+		static int hpSkillLevelForMultiplier(int mult)
+		{
+			return (mult <= 1) ? 0 : Math.min(20, 8 + mult);
+		}
+		
 		static Difficulty parse(String value)
 		{
+			if ("mega_hard".equalsIgnoreCase(value) || "megahard".equalsIgnoreCase(value) || "mega".equalsIgnoreCase(value) || "mega-hard".equalsIgnoreCase(value))
+			{
+				return MEGA_HARD;
+			}
 			if ("hard".equalsIgnoreCase(value))
 			{
 				return HARD;
@@ -659,11 +710,15 @@ public class FarmInstance implements IVoicedCommandHandler
 		final int level;
 		final RoomConfig config;
 		final Difficulty difficulty;
+		final long startTime;
 		final long endTime;
+		volatile int currentMultiplier;
+		final AtomicInteger activeSlots = new AtomicInteger(0);
 		final List<Spawn> spawns;
 		final Map<Integer, Location> mobSlots = new ConcurrentHashMap<>();
 		final Set<ScheduledFuture<?>> respawnTasks = ConcurrentHashMap.newKeySet();
 		final Map<Integer, Location> returnLocations = new ConcurrentHashMap<>();
+		ScheduledFuture<?> stageTask;
 		ScheduledFuture<?> cleanupTask;
 		
 		FarmWorld(int ownerId, RoomConfig config, Difficulty difficulty, long endTime)
@@ -672,8 +727,24 @@ public class FarmInstance implements IVoicedCommandHandler
 			this.level = config.level;
 			this.config = config;
 			this.difficulty = difficulty;
+			startTime = System.currentTimeMillis();
 			this.endTime = endTime;
+			currentMultiplier = difficulty.multiplier;
 			spawns = new ArrayList<>(difficulty.totalMobs());
+		}
+		
+		int currentMultiplier()
+		{
+			if (difficulty != Difficulty.MEGA_HARD)
+			{
+				return difficulty.multiplier;
+			}
+			return Math.max(1, 1 + (int) ((System.currentTimeMillis() - startTime) / MEGA_HARD_STAGE_MS));
+		}
+		
+		int maxMobs()
+		{
+			return (difficulty == Difficulty.MEGA_HARD) ? MEGA_HARD_MAX_MOBS : difficulty.totalMobs();
 		}
 	}
 	
@@ -793,11 +864,17 @@ public class FarmInstance implements IVoicedCommandHandler
 		ACTIVE_WORLDS.put(instance.getId(), world);
 		
 		spawnRoomMobs(instance, world, cfg, difficulty);
+		if (difficulty == Difficulty.MEGA_HARD)
+		{
+			world.stageTask = ThreadPool.scheduleAtFixedRate(() -> escalateMegaHardWorld(world), MEGA_HARD_STAGE_MS, MEGA_HARD_STAGE_MS);
+		}
 		
 		world.cleanupTask = ThreadPool.schedule(() -> destroyWorld(world), DURATION_MS - 1000L);
 		
 		final String modeBadge = difficulty.badge();
-		final String banner = "Farm Instance Lv." + cfg.level + " [" + modeBadge + "] (" + DURATION_MINUTES + " min | " + difficulty.totalMobs() + " mobs | " + difficulty.respawnSec + "s respawn)";
+		final String banner = (difficulty == Difficulty.MEGA_HARD)
+			? ("Farm Instance Lv." + cfg.level + " [MEGA HARD x1->x6] (" + DURATION_MINUTES + " min | 10->200 mobs | 30% split)")
+			: ("Farm Instance Lv." + cfg.level + " [" + modeBadge + "] (" + DURATION_MINUTES + " min | " + difficulty.totalMobs() + " mobs | " + difficulty.respawnSec + "s respawn)");
 		if (party != null)
 		{
 			for (Player member : party.getMembers())
@@ -1050,6 +1127,80 @@ public class FarmInstance implements IVoicedCommandHandler
 		return new ArrayList<>(found);
 	}
 	
+	private static boolean tryReserveExtraSlot(FarmWorld world)
+	{
+		while (true)
+		{
+			final int cur = world.activeSlots.get();
+			if (cur >= MEGA_HARD_MAX_MOBS)
+			{
+				return false;
+			}
+			if (world.activeSlots.compareAndSet(cur, cur + 1))
+			{
+				return true;
+			}
+		}
+	}
+	
+	private static Location jitteredWalkableSlot(int level, Location base)
+	{
+		final List<Location> walkable = WALKABLE_SLOTS.computeIfAbsent(level, FarmInstance::collectWalkableSlots);
+		if (walkable.isEmpty())
+		{
+			return base;
+		}
+		final Location desired = new Location(base.getX() + Rnd.get(-90, 90), base.getY() + Rnd.get(-90, 90), base.getZ());
+		return nearestWalkableSlot(walkable, desired);
+	}
+	
+	private static void escalateMegaHardWorld(FarmWorld world)
+	{
+		if ((world == null) || !ACTIVE_WORLDS.containsKey(world.getInstanceId()) || (System.currentTimeMillis() >= world.endTime))
+		{
+			return;
+		}
+		final Instance inst = InstanceManager.getInstance().getInstance(world.getInstanceId());
+		if (inst == null)
+		{
+			return;
+		}
+		final int mult = world.currentMultiplier();
+		world.currentMultiplier = mult;
+		final int hpLvl = Difficulty.hpSkillLevelForMultiplier(mult);
+		final Skill hpBoost = (hpLvl > 0) ? SkillData.getInstance().getSkill(4408, hpLvl) : null;
+		for (Npc npc : inst.getNpcs())
+		{
+			if ((npc == null) || npc.isDead() || !npc.isAttackable())
+			{
+				continue;
+			}
+			final double ratio = Math.min(1.0, Math.max(0.01, npc.getCurrentHp() / Math.max(1.0, npc.getMaxHp())));
+			if (hpBoost != null)
+			{
+				npc.addSkill(hpBoost);
+			}
+			else
+			{
+				npc.removeSkill(4408, true);
+			}
+			npc.setCurrentHp(Math.max(1.0, npc.getMaxHp() * ratio));
+			npc.setTitle(world.difficulty.label + " x" + mult);
+			npc.broadcastInfo();
+		}
+		final int alive = countAliveMobs(world);
+		final String msg = "Mega Hard: Mobs escalated to x" + mult + "! (" + alive + " mobs)";
+		for (Integer objId : inst.getPlayers())
+		{
+			final Player member = World.getPlayer(objId);
+			if ((member != null) && (member.getInstanceId() == world.getInstanceId()))
+			{
+				member.sendPacket(new ExShowScreenMessage(msg, 5000));
+				member.sendMessage(msg);
+			}
+		}
+	}
+	
 	private static void spawnRoomMobs(Instance instance, FarmWorld world, RoomConfig cfg, Difficulty diff)
 	{
 		final List<Location> walkable = WALKABLE_SLOTS.computeIfAbsent(cfg.level, FarmInstance::collectWalkableSlots);
@@ -1066,17 +1217,20 @@ public class FarmInstance implements IVoicedCommandHandler
 				final int along = 368 + (col * 170) + Rnd.get(-25, 25);
 				final int across = 123 + ((row * 520) / Math.max(1, diff.rows - 1)) + Rnd.get(-25, 25);
 				final Location desired = hallPoint(hallFor(cfg.level), along, across);
-				spawnRandomMobAtSlot(instance, world, nearestWalkableSlot(walkable, desired));
+				if (spawnRandomMobAtSlot(instance, world, nearestWalkableSlot(walkable, desired)))
+				{
+					world.activeSlots.incrementAndGet();
+				}
 			}
 		}
 	}
 	
-	private static void spawnRandomMobAtSlot(Instance instance, FarmWorld world, Location slot)
+	private static boolean spawnRandomMobAtSlot(Instance instance, FarmWorld world, Location slot)
 	{
 		final List<Integer> pool = getMobPool(world.config);
 		if (pool.isEmpty())
 		{
-			return;
+			return false;
 		}
 		final int npcId = pool.get(Rnd.get(pool.size()));
 		try
@@ -1092,29 +1246,42 @@ public class FarmInstance implements IVoicedCommandHandler
 			final Npc npc = spawn.doSpawn(false);
 			if (npc != null)
 			{
+				final int mult = world.currentMultiplier();
+				world.currentMultiplier = mult;
 				if (npc.isAttackable())
 				{
 					npc.asAttackable().setChampion(Rnd.get(100) < world.difficulty.championChance);
 				}
-				final Skill hpBoost = SkillData.getInstance().getSkill(4408, world.difficulty.hpSkillLevel);
-				if (hpBoost != null)
+				final int hpLvl = Difficulty.hpSkillLevelForMultiplier(mult);
+				if (hpLvl > 0)
 				{
-					npc.addSkill(hpBoost);
+					final Skill hpBoost = SkillData.getInstance().getSkill(4408, hpLvl);
+					if (hpBoost != null)
+					{
+						npc.addSkill(hpBoost);
+					}
 				}
 				npc.setCurrentHpMp(npc.getMaxHp(), npc.getMaxMp());
-				npc.setTitle(world.difficulty.label + " x" + world.difficulty.multiplier);
+				npc.setTitle(world.difficulty.label + " x" + mult);
 				npc.broadcastInfo();
 				world.mobSlots.put(npc.getObjectId(), slot);
+				return true;
 			}
 		}
 		catch (Exception e)
 		{
 			LOGGER.log(Level.WARNING, "FarmInstance: Failed to spawn random NPC " + npcId, e);
 		}
+		return false;
 	}
 	
 	private static void stopSpawns(FarmWorld world)
 	{
+		if (world.stageTask != null)
+		{
+			world.stageTask.cancel(false);
+			world.stageTask = null;
+		}
 		if (world.cleanupTask != null)
 		{
 			world.cleanupTask.cancel(false);
@@ -1187,7 +1354,7 @@ public class FarmInstance implements IVoicedCommandHandler
 		sb.append("<table width=270 border=0 cellspacing=0 cellpadding=2 bgcolor=\"171A21\">");
 		sb.append("<tr><td fixwidth=266 align=\"center\"><img src=\"L2UI.SquareBlank\" width=1 height=2></td></tr>");
 		sb.append("<tr><td fixwidth=266 align=\"center\"><font color=\"E2C285\">FARM INSTANCES (Lv.5 - Lv.80)</font></td></tr>");
-		sb.append("<tr><td fixwidth=266 align=\"center\"><font color=\"8E95A5\">Izi x2: 10 | Normal x4: 20 | Hard x8: 30 mobs</font></td></tr>");
+		sb.append("<tr><td fixwidth=266 align=\"center\"><font color=\"8E95A5\">Izi x2:10 | Norm x4:20 | Hard x8:30 | Mega: 10->200</font></td></tr>");
 		sb.append("<tr><td fixwidth=266 align=\"center\"><img src=\"L2UI.SquareGray\" width=266 height=1></td></tr>");
 		sb.append("</table>");
 		sb.append("<table width=270 border=0 cellspacing=0 cellpadding=2 bgcolor=\"12151B\"><tr>");
@@ -1205,7 +1372,7 @@ public class FarmInstance implements IVoicedCommandHandler
 			final boolean canClose = (active.ownerId == player.getObjectId()) || ((party != null) && party.isLeader(player));
 			
 			sb.append("<table width=270 border=0 cellspacing=0 cellpadding=2 bgcolor=\"1D212B\">");
-			sb.append("<tr><td fixwidth=266><font color=\"E2C285\">ACTIVE Lv.").append(active.level).append("</font> <font color=\"").append(active.difficulty.color).append("\">[").append(active.difficulty.label.toUpperCase()).append("]</font> <font color=\"8E95A5\">").append(timeStr).append(" | </font><font color=\"5CE19A\">").append(alive).append("/").append(active.difficulty.totalMobs()).append("</font></td></tr>");
+			sb.append("<tr><td fixwidth=266><font color=\"E2C285\">ACTIVE Lv.").append(active.level).append("</font> <font color=\"").append(active.difficulty.color).append("\">[").append(active.difficulty.label.toUpperCase()).append(" x").append(active.currentMultiplier()).append("]</font> <font color=\"8E95A5\">").append(timeStr).append(" | </font><font color=\"5CE19A\">").append(alive).append("/").append(active.maxMobs()).append("</font></td></tr>");
 			sb.append("</table>");
 			sb.append("<table width=270 border=0 cellspacing=0 cellpadding=2 bgcolor=\"1D212B\"><tr>");
 			if (inside)
@@ -1238,11 +1405,12 @@ public class FarmInstance implements IVoicedCommandHandler
 			}
 			final String bg = ((row++ % 2) == 0) ? "171A21" : "1D212B";
 			sb.append("<table width=270 border=0 cellspacing=0 cellpadding=1 bgcolor=\"").append(bg).append("\"><tr>");
-			sb.append("<td fixwidth=36><font color=\"E2C285\">Lv.").append(cfg.level).append("</font></td>");
-			sb.append("<td fixwidth=88><font color=\"E6E8EC\">").append(cfg.label).append("</font></td>");
-			sb.append("<td fixwidth=44 align=\"right\"><button value=\"Izi\" action=\"bypass voice .instance enter ").append(cfg.level).append(" easy\" width=42 height=20 back=\"L2UI_CH3.smallbutton2_over\" fore=\"L2UI_CH3.smallbutton2\"></td>");
-			sb.append("<td fixwidth=54 align=\"right\"><button value=\"Normal\" action=\"bypass voice .instance enter ").append(cfg.level).append(" normal\" width=52 height=20 back=\"L2UI_CH3.smallbutton2_over\" fore=\"L2UI_CH3.smallbutton2\"></td>");
-			sb.append("<td fixwidth=44 align=\"right\"><button value=\"Hard\" action=\"bypass voice .instance enter ").append(cfg.level).append(" hard\" width=42 height=20 back=\"L2UI_CH3.smallbutton2_over\" fore=\"L2UI_CH3.smallbutton2\"></td>");
+			sb.append("<td fixwidth=34><font color=\"E2C285\">Lv.").append(cfg.level).append("</font></td>");
+			sb.append("<td fixwidth=68><font color=\"E6E8EC\">").append(cfg.label).append("</font></td>");
+			sb.append("<td fixwidth=38 align=\"right\"><button value=\"Izi\" action=\"bypass voice .instance enter ").append(cfg.level).append(" easy\" width=36 height=20 back=\"L2UI_CH3.smallbutton2_over\" fore=\"L2UI_CH3.smallbutton2\"></td>");
+			sb.append("<td fixwidth=44 align=\"right\"><button value=\"Norm\" action=\"bypass voice .instance enter ").append(cfg.level).append(" normal\" width=42 height=20 back=\"L2UI_CH3.smallbutton2_over\" fore=\"L2UI_CH3.smallbutton2\"></td>");
+			sb.append("<td fixwidth=38 align=\"right\"><button value=\"Hard\" action=\"bypass voice .instance enter ").append(cfg.level).append(" hard\" width=36 height=20 back=\"L2UI_CH3.smallbutton2_over\" fore=\"L2UI_CH3.smallbutton2\"></td>");
+			sb.append("<td fixwidth=44 align=\"right\"><button value=\"Mega\" action=\"bypass voice .instance enter ").append(cfg.level).append(" mega_hard\" width=42 height=20 back=\"L2UI_CH3.smallbutton2_over\" fore=\"L2UI_CH3.smallbutton2\"></td>");
 			sb.append("</tr></table>");
 		}
 		sb.append("<table width=270 border=0 cellspacing=0 cellpadding=2 bgcolor=\"12151B\"><tr><td fixwidth=266 align=\"center\">");
