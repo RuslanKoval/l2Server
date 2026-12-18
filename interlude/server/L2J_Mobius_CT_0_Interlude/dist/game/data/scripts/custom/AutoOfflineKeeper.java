@@ -67,6 +67,7 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLo
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogout;
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.taskmanagers.AutoPlayTaskManager;
 import org.l2jmobius.gameserver.taskmanagers.AutoPotionTaskManager;
 import org.l2jmobius.gameserver.taskmanagers.AutoUseTaskManager;
@@ -97,6 +98,14 @@ public class AutoOfflineKeeper
 		public volatile int partyLoot = PartyDistributionType.RANDOM.getId();
 		/** Skill IDs explicitly toggled off by the user so periodic sync does not re-add them. */
 		public final Set<Integer> disabledAutoSkills = ConcurrentHashMap.newKeySet();
+		/** Skill IDs explicitly enabled by the user (e.g. AOE / fighter active skills) so restarts restore them. */
+		public final Set<Integer> enabledAutoSkills = ConcurrentHashMap.newKeySet();
+		public volatile boolean pickup = true;
+		public volatile boolean shortRange = false;
+		public volatile boolean respectful = true;
+		public volatile boolean noMove = false;
+		public volatile int nextTargetMode = 1;
+		public volatile int autoPotionPercent = 50;
 		/** Persisted character IDs of the owner's own characters belonging to this leader's party. */
 		public final Set<Integer> savedPartyMembers = new CopyOnWriteArraySet<>();
 		/** Session-only exclusions for own characters explicitly kicked from the party. */
@@ -255,11 +264,12 @@ public class AutoOfflineKeeper
 		MANAGED_CHAR_IDS.add(charId);
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement(
-				"INSERT INTO tg_char_prefs (char_id, tg_id, paused, farm_mode, pref_room, pref_diff, pref_tier, target_party_size, auto_party, own_chars_first, party_loot, disabled_auto_skills, saved_party) "
-				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+				"INSERT INTO tg_char_prefs (char_id, tg_id, paused, farm_mode, pref_room, pref_diff, pref_tier, target_party_size, auto_party, own_chars_first, party_loot, disabled_auto_skills, saved_party, pickup, short_range, respectful, no_move, next_target_mode, auto_potion_pct, enabled_auto_skills) "
+				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
 				+ "ON DUPLICATE KEY UPDATE tg_id=VALUES(tg_id), paused=VALUES(paused), farm_mode=VALUES(farm_mode), "
 				+ "pref_room=VALUES(pref_room), pref_diff=VALUES(pref_diff), pref_tier=VALUES(pref_tier), target_party_size=VALUES(target_party_size), "
-				+ "auto_party=VALUES(auto_party), own_chars_first=VALUES(own_chars_first), party_loot=VALUES(party_loot), disabled_auto_skills=VALUES(disabled_auto_skills), saved_party=VALUES(saved_party)"))
+				+ "auto_party=VALUES(auto_party), own_chars_first=VALUES(own_chars_first), party_loot=VALUES(party_loot), disabled_auto_skills=VALUES(disabled_auto_skills), saved_party=VALUES(saved_party), "
+				+ "pickup=VALUES(pickup), short_range=VALUES(short_range), respectful=VALUES(respectful), no_move=VALUES(no_move), next_target_mode=VALUES(next_target_mode), auto_potion_pct=VALUES(auto_potion_pct), enabled_auto_skills=VALUES(enabled_auto_skills)"))
 		{
 			ps.setInt(1, charId);
 			ps.setLong(2, tgId);
@@ -274,6 +284,13 @@ public class AutoOfflineKeeper
 			ps.setInt(11, cfg.partyLoot);
 			ps.setString(12, formatDisabledSkills(cfg.disabledAutoSkills));
 			ps.setString(13, formatDisabledSkills(cfg.savedPartyMembers));
+			ps.setInt(14, cfg.pickup ? 1 : 0);
+			ps.setInt(15, cfg.shortRange ? 1 : 0);
+			ps.setInt(16, cfg.respectful ? 1 : 0);
+			ps.setInt(17, cfg.noMove ? 1 : 0);
+			ps.setInt(18, Math.max(0, Math.min(3, cfg.nextTargetMode)));
+			ps.setInt(19, Math.max(0, Math.min(95, cfg.autoPotionPercent)));
+			ps.setString(20, formatDisabledSkills(cfg.enabledAutoSkills));
 			ps.executeUpdate();
 		}
 		catch (Exception e)
@@ -334,6 +351,13 @@ public class AutoOfflineKeeper
 			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS party_loot INT NOT NULL DEFAULT 1");
 			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS disabled_auto_skills VARCHAR(255) NOT NULL DEFAULT ''");
 			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS saved_party VARCHAR(255) NOT NULL DEFAULT ''");
+			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS pickup TINYINT NOT NULL DEFAULT 1");
+			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS short_range TINYINT NOT NULL DEFAULT 0");
+			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS respectful TINYINT NOT NULL DEFAULT 1");
+			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS no_move TINYINT NOT NULL DEFAULT 0");
+			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS next_target_mode INT NOT NULL DEFAULT 1");
+			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS auto_potion_pct INT NOT NULL DEFAULT 50");
+			st.executeUpdate("ALTER TABLE tg_char_prefs ADD COLUMN IF NOT EXISTS enabled_auto_skills VARCHAR(512) NOT NULL DEFAULT ''");
 			
 			try (ResultSet rs = st.executeQuery("SELECT * FROM tg_char_prefs"))
 			{
@@ -353,6 +377,13 @@ public class AutoOfflineKeeper
 					cfg.partyLoot = Math.max(0, Math.min(4, rs.getInt("party_loot")));
 					parseDisabledSkills(rs.getString("disabled_auto_skills"), cfg.disabledAutoSkills);
 					parseDisabledSkills(rs.getString("saved_party"), cfg.savedPartyMembers);
+					cfg.pickup = rs.getInt("pickup") != 0;
+					cfg.shortRange = rs.getInt("short_range") != 0;
+					cfg.respectful = rs.getInt("respectful") != 0;
+					cfg.noMove = rs.getInt("no_move") != 0;
+					cfg.nextTargetMode = Math.max(0, Math.min(3, rs.getInt("next_target_mode")));
+					cfg.autoPotionPercent = Math.max(0, Math.min(95, rs.getInt("auto_potion_pct")));
+					parseDisabledSkills(rs.getString("enabled_auto_skills"), cfg.enabledAutoSkills);
 					CHAR_CONFIGS.put(cid, cfg);
 					MANAGED_CHAR_IDS.add(cid);
 				}
@@ -482,6 +513,7 @@ public class AutoOfflineKeeper
 			}
 		}
 		final CharFarmConfig loginCfg = getConfig(charId);
+		applyAutoPlayPrefs(player, loginCfg);
 		if (loginCfg.ownCharsFirst)
 		{
 			assembleOwnParty(player, loginCfg);
@@ -591,6 +623,11 @@ public class AutoOfflineKeeper
 			
 			final CharFarmConfig cfg = getConfig(charId);
 			PassiveBuffManager.getInstance().ensurePassiveBuffs(player);
+			applyAutoPlayPrefs(player, cfg);
+			if (player.getVariables().getBoolean("EXPOFF", false))
+			{
+				player.disableExpGain();
+			}
 			if (!cfg.paused && !isGlobalDefaultPaused(player))
 			{
 				ensureFarmingSetupStatic(player, cfg);
@@ -643,6 +680,49 @@ public class AutoOfflineKeeper
 		}
 	}
 	
+	public static void applyAutoPlayPrefs(Player player, CharFarmConfig cfg)
+	{
+		if ((player == null) || (cfg == null))
+		{
+			return;
+		}
+		player.getAutoPlaySettings().setPickup(cfg.pickup);
+		player.getAutoPlaySettings().setShortRange(cfg.shortRange);
+		player.getAutoPlaySettings().setRespectfulHunting(cfg.respectful);
+		player.getAutoPlaySettings().setNoMove(cfg.noMove);
+		player.getAutoPlaySettings().setAutoPotionPercent(Math.max(0, Math.min(95, cfg.autoPotionPercent)));
+		// Target mode 1 (monsters) skips raid bosses, so inside a raid room use 0 (any NPC).
+		player.getAutoPlaySettings().setNextTargetMode(isInRaidInstance(player) ? 0 : Math.max(0, Math.min(3, cfg.nextTargetMode)));
+		
+		final List<Integer> autoSkills = player.getAutoUseSettings().getAutoSkills();
+		autoSkills.removeIf(sid -> isAutoSkillDisabled(player, cfg, sid));
+		for (int sid : cfg.enabledAutoSkills)
+		{
+			if (!isAutoSkillDisabled(player, cfg, sid) && !autoSkills.contains(sid))
+			{
+				final Skill sk = player.getKnownSkill(sid);
+				if ((sk != null) && sk.isActive())
+				{
+					autoSkills.add(sid);
+				}
+			}
+		}
+		if (cfg.enabledAutoSkills.isEmpty())
+		{
+			for (Integer sid : player.getVariables().getIntegerList(PlayerVariables.AUTO_USE_SKILLS))
+			{
+				if ((sid != null) && !isAutoSkillDisabled(player, cfg, sid) && !autoSkills.contains(sid))
+				{
+					final Skill sk = player.getKnownSkill(sid);
+					if ((sk != null) && sk.isActive())
+					{
+						autoSkills.add(sid);
+					}
+				}
+			}
+		}
+	}
+	
 	private static void ensureFarmingSetupStatic(Player player, CharFarmConfig cfg)
 	{
 		PassiveBuffManager.getInstance().ensurePassiveBuffs(player);
@@ -651,10 +731,7 @@ public class AutoOfflineKeeper
 			player.giveAvailableSkills(PlayerConfig.AUTO_LEARN_FS_SKILLS, true, PlayerConfig.AUTO_LEARN_SKILLS_WITHOUT_ITEMS);
 		}
 		
-		player.getAutoPlaySettings().setPickup(true);
-		// Target mode 1 (monsters) skips raid bosses, so inside a raid room use 0 (any NPC).
-		player.getAutoPlaySettings().setNextTargetMode(isInRaidInstance(player) ? 0 : 1);
-		player.getAutoPlaySettings().setShortRange(false);
+		applyAutoPlayPrefs(player, cfg);
 		// Spoil (254, dwarven spoiler line only): auto-cast unless manually disabled.
 		if ((player.getKnownSkill(254) != null) && !isAutoSkillDisabled(player, cfg, 254) && !player.getAutoUseSettings().getAutoSkills().contains(254))
 		{
@@ -799,7 +876,8 @@ public class AutoOfflineKeeper
 	public static void syncRaidTargetMode(Player player)
 	{
 		final boolean inRaid = isInRaidInstance(player);
-		player.getAutoPlaySettings().setNextTargetMode(inRaid ? 0 : 1);
+		final CharFarmConfig cfg = getConfig(player.getObjectId());
+		player.getAutoPlaySettings().setNextTargetMode(inRaid ? 0 : Math.max(0, Math.min(3, cfg.nextTargetMode)));
 		final Party party = player.getParty();
 		if (party == null)
 		{

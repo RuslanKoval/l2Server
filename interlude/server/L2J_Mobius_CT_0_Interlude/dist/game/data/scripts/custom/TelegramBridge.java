@@ -2879,19 +2879,24 @@ public class TelegramBridge
 				final Skill skill = bot.getKnownSkill(intOf(q.get("skill"), -1));
 				if ((skill == null) || !AiBotManager.isConfigurableSkill(skill)) return err("Бот не знає цього скіла");
 				manager.togglePartySkill(bot, skill.getId());
+				bot.getVariables().saveNow();
 				return ok(skill.getName() + (manager.isPartySkillEnabled(bot, skill) ? ": увімкнено" : ": вимкнено"));
 			}
 			case "all":
 				manager.setAllPartySkills(bot, true);
+				bot.getVariables().saveNow();
 				return ok(bot.getName() + ": усі скіли увімкнено");
 			case "none":
 				manager.setAllPartySkills(bot, false);
+				bot.getVariables().saveNow();
 				return ok(bot.getName() + ": усі скіли вимкнено");
 			case "reset":
 				manager.resetPartySkills(bot);
+				bot.getVariables().saveNow();
 				return ok(bot.getName() + ": стандартні скіли");
 			case "heal":
 				manager.setPartyHealPercent(bot, intOf(q.get("pct"), AiBotManager.DEFAULT_PARTY_HEAL_PCT));
+				bot.getVariables().saveNow();
 				return ok(bot.getName() + ": хіл при HP < " + manager.getPartyHealPercent(bot) + "%");
 			default:
 				return err("Невідома дія");
@@ -5586,8 +5591,7 @@ public class TelegramBridge
 			msg = p.getName() + " відправлений у " + AutoOfflineKeeper.HUNTING_ZONE_NAMES[tier] + " і почав кач!";
 		}
 		
-		p.getAutoPlaySettings().setPickup(true);
-		p.getAutoPlaySettings().setNextTargetMode(1);
+		AutoOfflineKeeper.applyAutoPlayPrefs(p, cfg);
 		if (!p.isMageClass() && !p.getAutoUseSettings().getAutoActions().contains(2))
 		{
 			p.getAutoUseSettings().getAutoActions().add(2);
@@ -5992,7 +5996,7 @@ public class TelegramBridge
 					return err("Не вдалося відкрити рейд-кімнату");
 				}
 				raidAfterTeleport(p);
-				p.getAutoPlaySettings().setPickup(true);
+				AutoOfflineKeeper.applyAutoPlayPrefs(p, fc);
 				if (!p.isMageClass() && !p.getAutoUseSettings().getAutoActions().contains(2))
 				{
 					p.getAutoUseSettings().getAutoActions().add(2);
@@ -6235,14 +6239,32 @@ public class TelegramBridge
 				return enabled == null ? ok("AutoPlay started") : "{\"ok\":true,\"autoPlaying\":" + p.isAutoPlaying() + "}";
 			}
 			case "pickup":
-				p.getAutoPlaySettings().setPickup(!p.getAutoPlaySettings().doPickup());
-				return ok("Pickup: " + p.getAutoPlaySettings().doPickup());
+			{
+				final boolean next = !p.getAutoPlaySettings().doPickup();
+				p.getAutoPlaySettings().setPickup(next);
+				final AutoOfflineKeeper.CharFarmConfig cfg = AutoOfflineKeeper.getConfig(p.getObjectId());
+				cfg.pickup = next;
+				AutoOfflineKeeper.saveConfig(p.getObjectId(), ownerTgId(p), cfg);
+				return ok("Pickup: " + next);
+			}
 			case "shortRange":
-				p.getAutoPlaySettings().setShortRange(!p.getAutoPlaySettings().isShortRange());
-				return ok("Range: " + (p.getAutoPlaySettings().isShortRange() ? "Short" : "Long"));
+			{
+				final boolean next = !p.getAutoPlaySettings().isShortRange();
+				p.getAutoPlaySettings().setShortRange(next);
+				final AutoOfflineKeeper.CharFarmConfig cfg = AutoOfflineKeeper.getConfig(p.getObjectId());
+				cfg.shortRange = next;
+				AutoOfflineKeeper.saveConfig(p.getObjectId(), ownerTgId(p), cfg);
+				return ok("Range: " + (next ? "Short" : "Long"));
+			}
 			case "respectful":
-				p.getAutoPlaySettings().setRespectfulHunting(!p.getAutoPlaySettings().isRespectfulHunting());
-				return ok("Respectful: " + p.getAutoPlaySettings().isRespectfulHunting());
+			{
+				final boolean next = !p.getAutoPlaySettings().isRespectfulHunting();
+				p.getAutoPlaySettings().setRespectfulHunting(next);
+				final AutoOfflineKeeper.CharFarmConfig cfg = AutoOfflineKeeper.getConfig(p.getObjectId());
+				cfg.respectful = next;
+				AutoOfflineKeeper.saveConfig(p.getObjectId(), ownerTgId(p), cfg);
+				return ok("Respectful: " + next);
+			}
 			case "noMove":
 			{
 				final boolean next = !p.getAutoPlaySettings().isNoMove();
@@ -6252,12 +6274,16 @@ public class TelegramBridge
 					p.stopMove(null);
 					p.getAI().setIntentionIdle();
 				}
+				final AutoOfflineKeeper.CharFarmConfig cfg = AutoOfflineKeeper.getConfig(p.getObjectId());
+				cfg.noMove = next;
+				AutoOfflineKeeper.saveConfig(p.getObjectId(), ownerTgId(p), cfg);
 				return ok(next ? "Не рухатись: увімкнено" : "Не рухатись: вимкнено");
 			}
 			case "exp":
 			{
 				final boolean off = !p.getVariables().getBoolean("EXPOFF", false);
 				p.getVariables().set("EXPOFF", off);
+				p.getVariables().saveNow();
 				p.enableExpGain();
 				if (off) p.disableExpGain();
 				return ok(off ? "Досвід зупинено: рівень не росте" : "Досвід знову набирається");
@@ -6266,6 +6292,9 @@ public class TelegramBridge
 			{
 				final int next = (p.getAutoPlaySettings().getNextTargetMode() + 1) % 4;
 				p.getAutoPlaySettings().setNextTargetMode(next);
+				final AutoOfflineKeeper.CharFarmConfig cfg = AutoOfflineKeeper.getConfig(p.getObjectId());
+				cfg.nextTargetMode = next;
+				AutoOfflineKeeper.saveConfig(p.getObjectId(), ownerTgId(p), cfg);
 				return ok("NextTargetMode: " + next);
 			}
 			default:
@@ -6275,12 +6304,16 @@ public class TelegramBridge
 		{
 			final int pct = Math.max(0, Math.min(95, intOf(q.get("mpPotionPct"), AUTO_MP_DEFAULT)));
 			p.getVariables().set(AUTO_MP_VAR, pct);
+			p.getVariables().saveNow();
 			return ok(pct > 0 ? "Автобанки MP: нижче " + pct + "%" : "Автобанки MP вимкнено");
 		}
 		if (q.containsKey("potionPct"))
 		{
 			final int pct = Math.max(0, Math.min(95, intOf(q.get("potionPct"), 50)));
 			p.getAutoPlaySettings().setAutoPotionPercent(pct);
+			final AutoOfflineKeeper.CharFarmConfig cfg = AutoOfflineKeeper.getConfig(p.getObjectId());
+			cfg.autoPotionPercent = pct;
+			AutoOfflineKeeper.saveConfig(p.getObjectId(), ownerTgId(p), cfg);
 			return ok("AutoPotion threshold: " + pct + "%");
 		}
 		if (q.containsKey("skillId"))
@@ -6294,6 +6327,7 @@ public class TelegramBridge
 			if (list.contains(sid))
 			{
 				list.remove(Integer.valueOf(sid));
+				cfg.enabledAutoSkills.remove(sid);
 				cfg.disabledAutoSkills.add(sid);
 				if (!varDisabled.contains(sid))
 				{
@@ -6301,14 +6335,17 @@ public class TelegramBridge
 				}
 				p.getVariables().setIntegerList("AUTO_USE_DISABLED_SKILLS", varDisabled);
 				p.getVariables().setIntegerList(PlayerVariables.AUTO_USE_SKILLS, new ArrayList<>(list));
+				p.getVariables().saveNow();
 				AutoOfflineKeeper.saveConfig(p.getObjectId(), ownerTgId(p), cfg);
 				return ok("Removed " + sk.getName() + " from AutoUse");
 			}
 			list.add(sid);
+			cfg.enabledAutoSkills.add(sid);
 			cfg.disabledAutoSkills.remove(sid);
 			varDisabled.remove(Integer.valueOf(sid));
 			p.getVariables().setIntegerList("AUTO_USE_DISABLED_SKILLS", varDisabled);
 			p.getVariables().setIntegerList(PlayerVariables.AUTO_USE_SKILLS, new ArrayList<>(list));
+			p.getVariables().saveNow();
 			AutoOfflineKeeper.saveConfig(p.getObjectId(), ownerTgId(p), cfg);
 			return ok("Added " + sk.getName() + " to AutoUse");
 		}
@@ -6563,12 +6600,15 @@ public class TelegramBridge
 		{
 			case "preset_fighter":
 				mgr.applyPreset(p, false);
+				p.getVariables().saveNow();
 				return ok("Applied Fighter passive preset");
 			case "preset_mage":
 				mgr.applyPreset(p, true);
+				p.getVariables().saveNow();
 				return ok("Applied Mage passive preset");
 			case "berserk":
 				mgr.toggleBerserker(p);
+				p.getVariables().saveNow();
 				return ok("Toggled Berserker Spirit");
 			case "refresh":
 				mgr.ensurePassiveBuffs(p);
@@ -6579,6 +6619,7 @@ public class TelegramBridge
 				final int sid = intOf(q.get("skillId"), -1);
 				if (grp.isEmpty() || sid <= 0) return err("invalid group/skillId");
 				mgr.selectExclusiveBuff(p, grp, sid);
+				p.getVariables().saveNow();
 				return ok("Selected " + mgr.getLabel(sid));
 			}
 			default:
@@ -7404,6 +7445,7 @@ public class TelegramBridge
 		{
 			final boolean on = "1".equals(q.get("on")) || "true".equals(q.get("on"));
 			p.getVariables().set(RS_ON_VAR, on);
+			p.getVariables().saveNow();
 			if (on)
 			{
 				final String r = restockNow(p, false);
@@ -7415,6 +7457,7 @@ public class TelegramBridge
 		{
 			final long keep = Math.max(0L, Math.min(2000000000L, longOf(q.get("keep"), RS_KEEP_DEFAULT)));
 			p.getVariables().set(RS_KEEP_VAR, keep);
+			p.getVariables().saveNow();
 			return ok("Резерв Adena: " + keep);
 		}
 		if (q.containsKey("slot"))
@@ -7430,6 +7473,7 @@ public class TelegramBridge
 			int to = Math.max(0, Math.min(RS_MAX[i], intOf(q.get("to"), cur[1])));
 			if ((min > 0) && (to <= min)) to = Math.min(RS_MAX[i], min * 2);
 			p.getVariables().set("TG_RS_" + RS_KEYS[i].toUpperCase(), min + "," + to);
+			p.getVariables().saveNow();
 			return ok(min > 0 ? ("Купувати, коли менше " + min + ", до " + to) : "Цей розхідник не докуповується");
 		}
 		if (q.containsKey("now"))
