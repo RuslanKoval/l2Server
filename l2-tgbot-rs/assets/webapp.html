@@ -23,7 +23,10 @@
     --gold: var(--accent); --gold2: var(--accent-2); --gold-dim: var(--accent-line);
     --panel: var(--surface); --card: var(--surface-2); --card2: var(--surface-3); --line: var(--hair); --border: var(--stroke);
     --r: 18px; --r-md: 14px; --r-sm: 11px;
-    --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
+    --safe-t: calc(max(env(safe-area-inset-top, 0px), var(--tg-safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px));
+    --safe-b: calc(max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px)) + var(--tg-content-safe-area-inset-bottom, 0px));
+    --safe-l: calc(max(env(safe-area-inset-left, 0px), var(--tg-safe-area-inset-left, 0px)) + var(--tg-content-safe-area-inset-left, 0px));
+    --safe-r: calc(max(env(safe-area-inset-right, 0px), var(--tg-safe-area-inset-right, 0px)) + var(--tg-content-safe-area-inset-right, 0px));
     --ease: cubic-bezier(.22, 1, .36, 1);
     --nav-h: 64px;
   }
@@ -31,10 +34,10 @@
   html { background: var(--bg); }
   html, body { color: var(--text); font: 14px/1.45 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; overscroll-behavior-y: contain; }
   body {
-    max-width: 560px; margin: 0 auto;
-    padding: calc(10px + var(--safe-t)) 14px calc(var(--nav-h) + 22px + var(--safe-b));
-    min-height: 100vh;
-    background: radial-gradient(700px 320px at 50% -140px, rgba(240, 196, 108, .10), transparent 70%), var(--bg);
+    width: 100%; margin: 0 auto;
+    padding: calc(10px + var(--safe-t)) calc(14px + var(--safe-r)) calc(var(--nav-h) + 22px + var(--safe-b)) calc(14px + var(--safe-l));
+    min-height: 100vh; min-height: 100dvh;
+    background: radial-gradient(900px 360px at 50% -140px, rgba(240, 196, 108, .10), transparent 70%), var(--bg);
     background-attachment: fixed;
   }
   button { font: inherit; color: inherit; }
@@ -215,7 +218,7 @@
   .slot.pick { box-shadow: 0 0 0 2px var(--red) inset, 0 0 14px rgba(240,98,114,.35); }
   .slot.pick::before { content: "✓"; position: absolute; left: 4px; top: 3px; z-index: 2; width: 17px; height: 17px; border-radius: 50%; background: var(--red); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
   .slot.nopick { opacity: .4; }
-  .selbar { position: sticky; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 20; display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 10px 12px; border-radius: 14px; background: rgba(26,29,37,.94); backdrop-filter: blur(10px); border: 1px solid rgba(240,98,114,.35); box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+  .selbar { position: sticky; bottom: calc(var(--nav-h) + 20px + var(--safe-b)); z-index: 20; display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 10px 12px; border-radius: 14px; background: rgba(26,29,37,.94); backdrop-filter: blur(10px); border: 1px solid rgba(240,98,114,.35); box-shadow: 0 8px 24px rgba(0,0,0,.45); }
   .slot.eq::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--accent); border-radius: 13px; pointer-events: none; }
   .slot img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; display: block; border-radius: 9px; }
   .slot .cnt { position: absolute; right: 4px; bottom: 3px; font-size: 10.5px; font-weight: 750; padding: 0 4px; border-radius: 5px; background: rgba(0, 0, 0, .6); }
@@ -501,8 +504,10 @@
   .w3d-box { position: relative; border-radius: 14px; overflow: hidden; background: #07090f; }
   .w3d-box.fs { position: fixed; inset: 0; z-index: 900; border-radius: 0; }
   .w3d-box.fs .w3d-fr, .w3d-box.fs #w3d-cv { height: 100vh; height: 100dvh; min-height: 0; }
-  .w3d-box.fs .w3d-hud.tl, .w3d-box.fs .w3d-hud.tr { top: calc(10px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)); }
-  .w3d-box.fs .w3d-hud.bl { bottom: calc(8px + var(--tg-safe-area-inset-bottom, 0px)); }
+  .w3d-box.fs .w3d-hud.tl, .w3d-box.fs .w3d-hud.tr { top: calc(10px + var(--safe-t)); }
+  .w3d-box.fs .w3d-hud.tl { left: calc(10px + var(--safe-l)); }
+  .w3d-box.fs .w3d-hud.tr { right: calc(10px + var(--safe-r)); }
+  .w3d-box.fs .w3d-hud.bl { bottom: calc(8px + var(--safe-b)); left: calc(10px + var(--safe-l)); }
   body.w3d-fs { overflow: hidden; }
   #w3d-cv { display: block; width: 100%; height: min(68vh, 560px); touch-action: none; cursor: grab; }
   .w3d-hud { position: absolute; display: flex; gap: 6px; pointer-events: none; }
@@ -546,7 +551,57 @@
     100% { opacity: 0; transform: translate(-50%, -58px) scale(.94); }
   }
 
-  @media (min-width: 600px) { body { padding-left: 18px; padding-right: 18px; } }
+  @media (min-width: 768px) {
+    body { padding-left: calc(22px + var(--safe-l)); padding-right: calc(22px + var(--safe-r)); }
+    .nav { max-width: 680px; }
+    #hdr > .panel.gold.hero-card { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(300px, 1.35fr); gap: 14px 20px; align-items: center; }
+    #hdr > .panel.gold.hero-card .bars { margin-top: 0; grid-column: 2; grid-row: 1 / span 2; }
+    #hdr > .panel.gold.hero-card .hero-meta { margin-top: 0; }
+    #hdr > .panel.gold.hero-card .btns { grid-column: 1 / -1; max-width: 520px; margin-top: 4px !important; }
+    body[data-page="home"] #view > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    body[data-page="home"] #view > div > .banner,
+    body[data-page="home"] #view > div > .qa,
+    body[data-page="home"] #view > div > .phead { grid-column: 1 / -1; }
+    body[data-page="home"] #view > div > * { margin-bottom: 0; }
+    .qa .tile { flex-direction: row; justify-content: center; gap: 10px; padding: 12px 14px; font-size: 13.5px; }
+    .tiles { grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px; }
+    .cls { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 10px; }
+    .kpis { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
+    .stat-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    .w3d-fr, #w3d-cv { height: calc(100dvh - 185px - var(--safe-t) - var(--safe-b)); min-height: 440px; }
+    .me3d { height: calc(100dvh - 155px - var(--safe-t) - var(--safe-b)); min-height: 440px; }
+    #radar-cv { max-width: 600px; margin: 0 auto; }
+    .sheet-bg { align-items: center; padding: 20px; }
+    .sheet { max-width: 560px; border-radius: 22px; border-bottom: 1px solid var(--stroke); max-height: 86vh; padding: 14px 20px 20px; }
+    .sheet .grab { display: none; }
+    .toast { max-width: min(92vw, 600px); }
+  }
+  @media (min-width: 960px) {
+    .nav {
+      left: var(--safe-l); top: 0; bottom: 0; transform: none;
+      width: 204px; max-width: none; height: auto;
+      display: flex; flex-direction: column; gap: 6px;
+      padding: calc(16px + var(--safe-t)) 10px calc(16px + var(--safe-b));
+      border-radius: 0; border: 0; border-right: 1px solid var(--stroke);
+      background: rgba(15, 17, 23, .92);
+      box-shadow: 10px 0 36px -18px rgba(0, 0, 0, .75);
+    }
+    .nav button { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 12px 14px; font-size: 14px; border-radius: 13px; }
+    .nav button .nbadge { top: 10px; right: 12px; }
+    body { padding: calc(14px + var(--safe-t)) calc(24px + var(--safe-r)) calc(24px + var(--safe-b)) calc(204px + 24px + var(--safe-l)); }
+    .selbar { bottom: calc(18px + var(--safe-b)); }
+    .toast { left: calc(50% + 102px); }
+    .w3d-fr, #w3d-cv { height: calc(100dvh - 150px - var(--safe-t) - var(--safe-b)); }
+    .me3d { height: calc(100dvh - 125px - var(--safe-t) - var(--safe-b)); }
+    body:not([data-page="home"]) #view .list:not(.slog) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    body:not([data-page="home"]) #view .list:not(.slog):has(> :only-child) { grid-template-columns: 1fr; }
+    body:not([data-page="home"]) #view .list:not(.slog) > .empty { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1400px) {
+    body:not([data-page="home"]) #view .list:not(.slog) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body:not([data-page="home"]) #view .list:not(.slog):has(> :only-child) { grid-template-columns: 1fr; }
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
@@ -581,11 +636,61 @@
 'use strict';
 const tg = window.Telegram && window.Telegram.WebApp;
 const initData = (tg && tg.initData) || '';
+function syncSafeAreas() {
+  const rs = document.documentElement.style;
+  const s = (tg && tg.safeAreaInset) || {};
+  const c = (tg && tg.contentSafeAreaInset) || {};
+  for (const k of ['top', 'bottom', 'left', 'right']) {
+    rs.setProperty('--tg-safe-area-inset-' + k, (s[k] || 0) + 'px');
+    rs.setProperty('--tg-content-safe-area-inset-' + k, (c[k] || 0) + 'px');
+  }
+}
+function isAppFullscreen() {
+  return !!((tg && tg.isFullscreen) || document.fullscreenElement);
+}
+function canToggleFullscreen() {
+  return !!((tg && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && tg.requestFullscreen) || (document.documentElement && document.documentElement.requestFullscreen));
+}
+function syncFsBtn() {
+  const b = document.getElementById('fs-btn');
+  if (!b) return;
+  const onFs = isAppFullscreen();
+  b.classList.toggle('on', onFs);
+  b.title = onFs ? 'Звичайний екран' : 'На весь екран';
+  if (typeof ic === 'function') b.innerHTML = ic(onFs ? 'unfs' : 'fs', 'sm');
+}
+function toggleAppFullscreen() {
+  const want = !isAppFullscreen();
+  localStorage.setItem('l2.appFs', want ? '1' : '0');
+  if (tg && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && tg.requestFullscreen) {
+    try {
+      if (want && !tg.isFullscreen) tg.requestFullscreen();
+      else if (!want && tg.isFullscreen) tg.exitFullscreen();
+    } catch (_) {}
+  } else if (document.documentElement && document.documentElement.requestFullscreen) {
+    try {
+      if (want && !document.fullscreenElement) document.documentElement.requestFullscreen();
+      else if (!want && document.fullscreenElement) document.exitFullscreen();
+    } catch (_) {}
+  }
+  syncFsBtn();
+}
 if (tg) {
   tg.ready(); tg.expand();
   try { tg.setHeaderColor('#0a0b0f'); tg.setBackgroundColor('#0a0b0f'); tg.setBottomBarColor && tg.setBottomBarColor('#0a0b0f'); } catch (_) {}
   try { tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (_) {}
+  syncSafeAreas();
+  if (localStorage.getItem('l2.appFs') !== '0' && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && tg.requestFullscreen && !tg.isFullscreen) {
+    try { tg.requestFullscreen(); } catch (_) {}
+  }
+  if (tg.onEvent) {
+    for (const ev of ['safeAreaChanged', 'contentSafeAreaChanged', 'viewportChanged']) {
+      tg.onEvent(ev, syncSafeAreas);
+    }
+    tg.onEvent('fullscreenChanged', () => { syncSafeAreas(); syncFsBtn(); });
+  }
 }
+document.addEventListener('fullscreenchange', syncFsBtn);
 
 /* ---------- state ---------- */
 const S = {
@@ -667,6 +772,8 @@ const ICONS = {
   bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   stats: '<path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/>',
+  fs: '<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>',
+  unfs: '<path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>',
 };
 const ic = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -813,6 +920,7 @@ function renderHeaderInner() {
     ${s && !s.error ? (s.paused
       ? `<button class="icon-btn go" title="Запустити фарм" aria-label="Запустити фарм" ${on(() => act('/resume'))}>${ic('play', 'sm')}</button>`
       : `<button class="icon-btn" title="Пауза" aria-label="Поставити на паузу" ${on(() => act('/pause'))}>${ic('pause', 'sm')}</button>`) : ''}
+    ${canToggleFullscreen() ? `<button class="icon-btn ${isAppFullscreen() ? 'on' : ''}" id="fs-btn" title="${isAppFullscreen() ? 'Звичайний екран' : 'На весь екран'}" aria-label="Повноекранний режим" ${on(toggleAppFullscreen)}>${ic(isAppFullscreen() ? 'unfs' : 'fs', 'sm')}</button>` : ''}
   </div>`;
 
   if (compact) {
@@ -834,7 +942,7 @@ function renderHeaderInner() {
   if (!s) { h.innerHTML = topBar + chips + `<div class="skel" style="height:155px"></div>`; return; }
 
   h.innerHTML = topBar + chips + `
-  <div class="panel gold">
+  <div class="panel gold hero-card">
     <div class="hero-top">
       <div class="hero-av" title="Мій персонаж у 3D" ${on(() => go('me3d'))}>${img(s.weaponIcon || 'weapon_small_sword_i00', 'ico lg')}<span class="b3d">3D</span></div>
       <div class="grow" style="min-width:0">
@@ -905,6 +1013,7 @@ let liveTimer = null;
 async function render(silent) {
   clearInterval(liveTimer); liveTimer = null;
   const page = S.stack.length ? S.stack[S.stack.length - 1] : S.tab;
+  document.body.dataset.page = page;
   const v = $('view');
   if (!silent) v.innerHTML = '<div class="skel"></div>';
   renderHeader(); scope('p');
@@ -2406,7 +2515,10 @@ function w3dFs(v) {
   const b = $('w3d-fsb'); if (b) b.classList.toggle('on', v);
   document.body.classList.toggle('w3d-fs', v);
   try {
-    if (tg && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0')) { if (v && !tg.isFullscreen) tg.requestFullscreen(); else if (!v && tg.isFullscreen) tg.exitFullscreen(); }
+    if (tg && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0')) {
+      if (v && !tg.isFullscreen) tg.requestFullscreen();
+      else if (!v && tg.isFullscreen && localStorage.getItem('l2.appFs') === '0') tg.exitFullscreen();
+    }
   } catch (e) { /* older Telegram: the in-app full screen is enough */ }
   if (tg && tg.BackButton) { if (v) tg.BackButton.show(); else syncBack(); }
 }
