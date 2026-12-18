@@ -1057,7 +1057,7 @@ public class AutoOfflineKeeper
 		{
 			for (Player member : new ArrayList<>(party.getMembers()))
 			{
-				if ((member == null) || (member == player) || !AiBotManager.getInstance().isBot(member))
+				if ((member == null) || (member == player) || !AiBotManager.getInstance().isBot(member) || AiBotManager.getInstance().isTempBot(member))
 				{
 					continue;
 				}
@@ -1085,7 +1085,7 @@ public class AutoOfflineKeeper
 			final List<Player> candidates = new ArrayList<>();
 			for (Player bot : AiBotManager.getInstance().getBots())
 			{
-				if ((bot == null) || !bot.isOnline() || bot.isDead() || bot.isInStoreMode())
+				if ((bot == null) || !bot.isOnline() || bot.isDead() || bot.isInStoreMode() || AiBotManager.getInstance().isTempBot(bot))
 				{
 					continue;
 				}
@@ -1162,7 +1162,7 @@ public class AutoOfflineKeeper
 			final Set<Integer> botIds = ConcurrentHashMap.newKeySet();
 			for (Player member : party.getMembers())
 			{
-				if ((member != null) && AiBotManager.getInstance().isBot(member))
+				if ((member != null) && AiBotManager.getInstance().isBot(member) && !AiBotManager.getInstance().isTempBot(member))
 				{
 					botIds.add(Integer.valueOf(member.getObjectId()));
 				}

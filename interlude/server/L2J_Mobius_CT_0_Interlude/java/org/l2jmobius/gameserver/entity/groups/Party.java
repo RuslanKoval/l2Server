@@ -42,6 +42,7 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
+import org.l2jmobius.gameserver.managers.AiBotManager;
 import org.l2jmobius.gameserver.managers.DuelManager;
 import org.l2jmobius.gameserver.managers.ItemManager;
 import org.l2jmobius.gameserver.managers.PcCafePointsManager;
@@ -464,6 +465,10 @@ public class Party extends AbstractPlayerGroup
 			player.sendPacket(PartySmallWindowDeleteAll.STATIC_PACKET);
 			player.setParty(null);
 			broadcastPacket(new PartySmallWindowDelete(player));
+			if (AiBotManager.getInstance().isTempBot(player))
+			{
+				ThreadPool.execute(() -> AiBotManager.getInstance().dismissTemporaryBot(player));
+			}
 			
 			// if (player.hasSummon())
 			// {
@@ -510,6 +515,10 @@ public class Party extends AbstractPlayerGroup
 					if (leader.isInDuel())
 					{
 						DuelManager.getInstance().onRemoveFromParty(leader);
+					}
+					if (AiBotManager.getInstance().isTempBot(leader))
+					{
+						ThreadPool.execute(() -> AiBotManager.getInstance().dismissTemporaryBot(leader));
 					}
 				}
 				

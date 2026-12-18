@@ -2801,7 +2801,7 @@ public class TelegramBridge
 		final List<Player> list = new ArrayList<>();
 		for (Player bot : AiBotManager.getInstance().getBots())
 		{
-			if ((bot == null) || !bot.isOnline() || bot.isDead() || bot.isInStoreMode()) continue;
+			if ((bot == null) || !bot.isOnline() || bot.isDead() || bot.isInStoreMode() || AiBotManager.getInstance().isTempBot(bot)) continue;
 			if (Math.abs(bot.getLevel() - p.getLevel()) > 9) continue;
 			list.add(bot);
 		}
@@ -6432,13 +6432,21 @@ public class TelegramBridge
 					{
 						if ((m != null) && (m != p) && AiBotManager.getInstance().isBot(m))
 						{
-							if (m.getInstanceId() > 0)
+							if (AiBotManager.getInstance().isTempBot(m))
 							{
-								m.setInstanceId(0);
-								m.teleToLocation(TOWN, 0, 80);
-								m.onTeleported();
+								party.removePartyMember(m, PartyMessageType.NONE);
+								AiBotManager.getInstance().dismissTemporaryBot(m);
 							}
-							party.removePartyMember(m, PartyMessageType.NONE);
+							else
+							{
+								if (m.getInstanceId() > 0)
+								{
+									m.setInstanceId(0);
+									m.teleToLocation(TOWN, 0, 80);
+									m.onTeleported();
+								}
+								party.removePartyMember(m, PartyMessageType.NONE);
+							}
 						}
 					}
 				}
@@ -6452,6 +6460,12 @@ public class TelegramBridge
 				{
 					if ((m != null) && (m != p) && m.getName().equalsIgnoreCase(target))
 					{
+						if (AiBotManager.getInstance().isTempBot(m))
+						{
+							party.removePartyMember(m, PartyMessageType.EXPELLED);
+							AiBotManager.getInstance().dismissTemporaryBot(m);
+							return ok("Видалено тимчасового бота " + m.getName());
+						}
 						if (m.getInstanceId() > 0)
 						{
 							m.setInstanceId(0);
@@ -6486,6 +6500,7 @@ public class TelegramBridge
 				final long myOwner = ownerTgId(p);
 				final boolean mine = ((myOwner != 0) && (ownerTgId(t) == myOwner)) || ((p.getAccountName() != null) && p.getAccountName().equalsIgnoreCase(t.getAccountName()));
 				final boolean bot = AiBotManager.getInstance().isBot(t);
+				if (AiBotManager.getInstance().isTempBot(t)) return err(t.getName() + " — тимчасовий бот іншої паті");
 				if (mine || bot)
 				{
 					if (bot && t.isInParty() && !AiBotManager.getInstance().isBot(t.getParty().getLeader())) return err(t.getName() + " вже в паті іншого гравця");
@@ -6547,18 +6562,24 @@ public class TelegramBridge
 			case "recruit_healer":
 			case "recruit_dps":
 			{
+				if ((party != null) && !party.isLeader(p)) return err("Запрошувати може лише лідер паті");
 				if ((party != null) && (party.getMemberCount() >= 9)) return err("party is full (9/9)");
 				final boolean wantHealer = act.equals("recruit_healer");
-				final String specific = q.getOrDefault("target", "");
+				final String specific = q.getOrDefault("target", "").trim();
+				if (specific.isEmpty())
+				{
+					final PartyDistributionType lootType = AutoOfflineKeeper.resolveLootType(AutoOfflineKeeper.getConfig(p.getObjectId()).partyLoot);
+					final Player tempBot = AiBotManager.getInstance().spawnTemporaryBot(p, wantHealer, lootType);
+					if (tempBot == null) return err("Не вдалося згенерувати тимчасового бота");
+					return ok("Згенеровано " + (wantHealer ? "біша " : "ДД ") + tempBot.getName() + " (" + tempBot.getPlayerClass().name() + ", Lv." + tempBot.getLevel() + ")");
+				}
 				final List<Player> cands = new ArrayList<>();
 				for (Player bot : AiBotManager.getInstance().getBots())
 				{
-					if ((bot == null) || !bot.isOnline() || bot.isDead() || bot.isInStoreMode()) continue;
-					if (!specific.isEmpty() && !bot.getName().equalsIgnoreCase(specific)) continue;
-					if (specific.isEmpty() && (Math.abs(bot.getLevel() - p.getLevel()) > 9)) continue;
+					if ((bot == null) || !bot.isOnline() || bot.isDead() || bot.isInStoreMode() || AiBotManager.getInstance().isTempBot(bot)) continue;
+					if (!bot.getName().equalsIgnoreCase(specific)) continue;
 					if ((party != null) && (bot.getParty() == party)) continue;
 					if (bot.isInParty() && !AiBotManager.getInstance().isBot(bot.getParty().getLeader())) continue;
-					if (specific.isEmpty() && (wantHealer != hasHealSkill(bot))) continue;
 					cands.add(bot);
 				}
 				if (cands.isEmpty()) return err("no matching AI bot available");

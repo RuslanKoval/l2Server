@@ -42,6 +42,7 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.config.custom.AiBotsConfig;
 import org.l2jmobius.gameserver.config.custom.AutoPotionsConfig;
 import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.xml.ExperienceData;
 import org.l2jmobius.gameserver.data.xml.InitialEquipmentData;
 import org.l2jmobius.gameserver.data.xml.PlayerTemplateData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
@@ -56,6 +57,7 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
 import org.l2jmobius.gameserver.entity.actor.templates.PlayerTemplate;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.groups.PartyDistributionType;
+import org.l2jmobius.gameserver.entity.groups.PartyMessageType;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.InitialEquipment;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -66,6 +68,7 @@ import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillLearn;
+import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.holders.TradeList;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
@@ -151,8 +154,45 @@ public class AiBotManager
 	private static final int SOUL_ORE_MIN = 20;
 	private static final int SOUL_ORE_TARGET = 100;
 	
+	/** Account name reserved for on-demand temporary party bots. */
+	private static final String TEMP_BOT_ACCOUNT_NAME = "aibots_tmp";
+	private static final String[] TEMP_HEALER_PREFIXES =
+	{
+		"Bishop", "Cleric", "Healer", "Saint", "Mercy", "Grace"
+	};
+	private static final String[] TEMP_DPS_PREFIXES =
+	{
+		"Hunter", "Slayer", "Striker", "Blade", "Shadow", "Ranger", "Storm", "Fury"
+	};
+	private static final PlayerClass[] TEMP_DPS_T3 =
+	{
+		PlayerClass.SAGITTARIUS, PlayerClass.MOONLIGHT_SENTINEL, PlayerClass.GHOST_SENTINEL,
+		PlayerClass.ADVENTURER, PlayerClass.WIND_RIDER, PlayerClass.GHOST_HUNTER,
+		PlayerClass.DUELIST, PlayerClass.DREADNOUGHT, PlayerClass.TITAN, PlayerClass.GRAND_KHAVATARI,
+		PlayerClass.ARCHMAGE, PlayerClass.SOULTAKER, PlayerClass.MYSTIC_MUSE, PlayerClass.STORM_SCREAMER
+	};
+	private static final PlayerClass[] TEMP_DPS_T2 =
+	{
+		PlayerClass.HAWKEYE, PlayerClass.SILVER_RANGER, PlayerClass.PHANTOM_RANGER,
+		PlayerClass.TREASURE_HUNTER, PlayerClass.PLAINS_WALKER, PlayerClass.ABYSS_WALKER,
+		PlayerClass.GLADIATOR, PlayerClass.WARLORD, PlayerClass.DESTROYER, PlayerClass.TYRANT,
+		PlayerClass.SORCERER, PlayerClass.NECROMANCER, PlayerClass.SPELLSINGER, PlayerClass.SPELLHOWLER
+	};
+	private static final PlayerClass[] TEMP_DPS_T1 =
+	{
+		PlayerClass.ROGUE, PlayerClass.ELVEN_SCOUT, PlayerClass.ASSASSIN,
+		PlayerClass.WARRIOR, PlayerClass.ORC_RAIDER, PlayerClass.ORC_MONK,
+		PlayerClass.WIZARD, PlayerClass.ELVEN_WIZARD, PlayerClass.DARK_WIZARD
+	};
+	private static final PlayerClass[] TEMP_DPS_T0 =
+	{
+		PlayerClass.FIGHTER, PlayerClass.ELVEN_FIGHTER, PlayerClass.DARK_FIGHTER,
+		PlayerClass.ORC_FIGHTER, PlayerClass.MAGE, PlayerClass.ELVEN_MAGE, PlayerClass.DARK_MAGE
+	};
+	
 	private final Map<Integer, Player> _bots = new ConcurrentHashMap<>();
 	private final Set<Integer> _traderBotIds = ConcurrentHashMap.newKeySet();
+	private final Set<Integer> _tempBotIds = ConcurrentHashMap.newKeySet();
 	private final Map<Integer, Long> _lastZoneMove = new ConcurrentHashMap<>();
 	private final Map<Integer, Long> _lastChatTime = new ConcurrentHashMap<>();
 	private final Map<Integer, Long> _lastStoreTime = new ConcurrentHashMap<>();
@@ -173,6 +213,8 @@ public class AiBotManager
 		}
 		
 		ensureAccountExists(AiBotsConfig.AI_BOT_ACCOUNT_NAME);
+		ensureAccountExists(TEMP_BOT_ACCOUNT_NAME);
+		purgeOrphanTempBots();
 		
 		final List<Integer> existingIds = loadBotCharIds(AiBotsConfig.AI_BOT_ACCOUNT_NAME);
 		int count = 0;
@@ -244,6 +286,20 @@ public class AiBotManager
 	 */
 	public void storeAllBots()
 	{
+		for (Integer tempId : new ArrayList<>(_tempBotIds))
+		{
+			final Player tempBot = _bots.get(tempId);
+			if (tempBot != null)
+			{
+				dismissTemporaryBot(tempBot);
+			}
+			else
+			{
+				_tempBotIds.remove(tempId);
+				GameClient.deleteCharByObjId(tempId);
+			}
+		}
+		
 		if (_bots.isEmpty())
 		{
 			return;
@@ -268,6 +324,237 @@ public class AiBotManager
 	public boolean isBot(Player player)
 	{
 		return (player != null) && _bots.containsKey(player.getObjectId());
+	}
+	
+	public boolean isTempBot(Player player)
+	{
+		return (player != null) && _tempBotIds.contains(player.getObjectId());
+	}
+	
+	/**
+	 * Removes any leftover temporary bot rows from previous runs.
+	 */
+	private void purgeOrphanTempBots()
+	{
+		final List<Integer> orphans = loadBotCharIds(TEMP_BOT_ACCOUNT_NAME);
+		if (orphans.isEmpty())
+		{
+			return;
+		}
+		for (int cid : orphans)
+		{
+			GameClient.deleteCharByObjId(cid);
+		}
+		LOGGER.info("AiBotManager: Purged " + orphans.size() + " orphan temporary bot records.");
+	}
+	
+	/**
+	 * Generates, spawns, equips, and adds an on-demand temporary healer or DD bot matching the leader's level.
+	 */
+	public Player spawnTemporaryBot(Player leader, boolean healer, PartyDistributionType lootType)
+	{
+		if ((leader == null) || !leader.isOnline() || leader.isInOlympiadMode())
+		{
+			return null;
+		}
+		Party party = leader.getParty();
+		if ((party != null) && (!party.isLeader(leader) || (party.getMemberCount() >= 9)))
+		{
+			return null;
+		}
+		
+		final int targetLevel = Math.max(1, Math.min(ExperienceData.getInstance().getMaxLevel(), leader.getLevel()));
+		final PlayerClass chosen = pickTemporaryBotClass(targetLevel, healer);
+		final PlayerClass starter = chosen.getRootClass();
+		final PlayerTemplate template = PlayerTemplateData.getInstance().getTemplate(starter.getId());
+		if (template == null)
+		{
+			return null;
+		}
+		
+		final String name = pickUniqueTempBotName(healer);
+		final boolean female = Rnd.nextBoolean();
+		final PlayerAppearance app = new PlayerAppearance((byte) Rnd.get(3), (byte) Rnd.get(4), (byte) Rnd.get(female ? 7 : 5), female);
+		final Player bot = Player.create(template, TEMP_BOT_ACCOUNT_NAME, name, app);
+		if (bot == null)
+		{
+			return null;
+		}
+		
+		_tempBotIds.add(bot.getObjectId());
+		_bots.put(bot.getObjectId(), bot);
+		
+		try
+		{
+			final long pXp = bot.getExp();
+			final long tXp = ExperienceData.getInstance().getExpForLevel(targetLevel);
+			if (tXp > pXp)
+			{
+				bot.addExpAndSp(tXp - pXp, 0);
+			}
+			if (chosen != starter)
+			{
+				bot.setPlayerClass(chosen.getId());
+				bot.setBaseClass(chosen.getId());
+			}
+			bot.giveAvailableSkills(PlayerConfig.AUTO_LEARN_FS_SKILLS, true, PlayerConfig.AUTO_LEARN_SKILLS_WITHOUT_ITEMS);
+			if (healer && !hasAnyHealSkill(bot))
+			{
+				final Skill heal = SkillData.getInstance().getSkill(1011, 1);
+				if (heal != null)
+				{
+					bot.addSkill(heal, false);
+				}
+			}
+			PassiveBuffManager.getInstance().ensurePassiveBuffs(bot);
+			
+			final int sx = leader.getX() + Rnd.get(-40, 40);
+			final int sy = leader.getY() + Rnd.get(-40, 40);
+			final int sz = leader.getZ();
+			bot.setInstanceId(leader.getInstanceId());
+			bot.setXYZInvisible(sx, sy, sz);
+			bot.setOnlineStatus(true, false);
+			bot.spawnMe(sx, sy, sz);
+			bot.setOfflinePlay(true);
+			bot.setOnlineStatus(true, true);
+			bot.setRunning();
+			
+			maintainSuppliesAndGear(bot);
+			bot.setCurrentHpMp(bot.getMaxHp(), bot.getMaxMp());
+			bot.setCurrentCp(bot.getMaxCp());
+			
+			party = leader.getParty();
+			if (party == null)
+			{
+				party = new Party(leader, (lootType != null) ? lootType : PartyDistributionType.RANDOM);
+				leader.setParty(party);
+			}
+			bot.joinParty(party);
+			if (bot.getParty() != party)
+			{
+				dismissTemporaryBot(bot);
+				return null;
+			}
+			
+			configureAutoPlay(bot);
+			bot.broadcastUserInfo();
+			LOGGER.info("AiBotManager: Spawned temporary " + (healer ? "healer" : "DD") + " bot " + bot.getName() + " (" + bot.getPlayerClass() + " Lv." + bot.getLevel() + ") for " + leader.getName());
+			return bot;
+		}
+		catch (Exception e)
+		{
+			LOGGER.log(Level.WARNING, "AiBotManager: Failed spawning temporary bot for " + leader.getName(), e);
+			dismissTemporaryBot(bot);
+			return null;
+		}
+	}
+	
+	/**
+	 * Immediately despawns and deletes a temporary bot from the game and database.
+	 */
+	public void dismissTemporaryBot(Player bot)
+	{
+		if (bot == null)
+		{
+			return;
+		}
+		final int cid = bot.getObjectId();
+		if (!_tempBotIds.remove(cid))
+		{
+			return;
+		}
+		_bots.remove(cid);
+		_lastZoneMove.remove(cid);
+		_lastChatTime.remove(cid);
+		_lastStoreTime.remove(cid);
+		try
+		{
+			AutoPlayTaskManager.getInstance().stopAutoPlay(bot);
+			AutoUseTaskManager.getInstance().stopAutoUseTask(bot);
+			AutoPotionTaskManager.getInstance().remove(bot);
+		}
+		catch (Exception e)
+		{
+			LOGGER.log(Level.WARNING, "AiBotManager: Failed stopping tasks for temp bot " + bot.getName(), e);
+		}
+		try
+		{
+			final Party party = bot.getParty();
+			if (party != null)
+			{
+				party.removePartyMember(bot, PartyMessageType.NONE);
+			}
+		}
+		catch (Exception e)
+		{
+			LOGGER.log(Level.WARNING, "AiBotManager: Failed removing temp bot from party " + bot.getName(), e);
+		}
+		try
+		{
+			bot.deleteMe();
+		}
+		catch (Exception e)
+		{
+			LOGGER.log(Level.WARNING, "AiBotManager: Failed despawning temp bot " + bot.getName(), e);
+		}
+		try
+		{
+			GameClient.deleteCharByObjId(cid);
+		}
+		catch (Exception e)
+		{
+			LOGGER.log(Level.WARNING, "AiBotManager: Failed deleting temp bot DB row charId=" + cid, e);
+		}
+		LOGGER.info("AiBotManager: Dismissed and removed temporary bot " + bot.getName() + " (charId=" + cid + ").");
+	}
+	
+	private static PlayerClass pickTemporaryBotClass(int level, boolean healer)
+	{
+		if (healer)
+		{
+			if (level >= 76)
+			{
+				return PlayerClass.CARDINAL;
+			}
+			if (level >= 40)
+			{
+				return PlayerClass.BISHOP;
+			}
+			if (level >= 20)
+			{
+				return PlayerClass.CLERIC;
+			}
+			return PlayerClass.MAGE;
+		}
+		final PlayerClass[] pool = (level >= 76) ? TEMP_DPS_T3 : (level >= 40) ? TEMP_DPS_T2 : (level >= 20) ? TEMP_DPS_T1 : TEMP_DPS_T0;
+		return pool[Rnd.get(pool.length)];
+	}
+	
+	private static boolean hasAnyHealSkill(Player bot)
+	{
+		for (Skill skill : bot.getAllSkills())
+		{
+			if ((skill != null) && skill.isActive() && !skill.isToggle() && skill.hasEffectType(EffectType.HEAL))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	private String pickUniqueTempBotName(boolean healer)
+	{
+		final String[] prefixes = healer ? TEMP_HEALER_PREFIXES : TEMP_DPS_PREFIXES;
+		for (int i = 0; i < 64; i++)
+		{
+			final String prefix = prefixes[Rnd.get(prefixes.length)];
+			final String candidate = prefix + Rnd.get(10, 9999);
+			if ((candidate.length() <= 16) && !CharInfoTable.getInstance().doesCharNameExist(candidate) && (World.getPlayer(candidate) == null))
+			{
+				return candidate;
+			}
+		}
+		return (healer ? "Heal" : "Dps") + Rnd.get(100000, 999999);
 	}
 	
 	public Collection<Player> getBots()
@@ -717,6 +1004,17 @@ public class AiBotManager
 	
 	private void tickSingleBot(Player bot)
 	{
+		final boolean isTemp = _tempBotIds.contains(bot.getObjectId());
+		if (isTemp)
+		{
+			final Party p = bot.getParty();
+			if (!bot.isOnline() || (p == null) || (p.getLeader() == null) || !p.getLeader().isOnline() || isBot(p.getLeader()))
+			{
+				dismissTemporaryBot(bot);
+				return;
+			}
+		}
+		
 		if (!bot.isOnline())
 		{
 			return;
@@ -740,22 +1038,25 @@ public class AiBotManager
 		checkClassProgression(bot);
 		maintainSuppliesAndGear(bot);
 		
-		final long nowMs = System.currentTimeMillis();
-		final Long lastStore = _lastStoreTime.get(bot.getObjectId());
-		if (lastStore == null)
+		if (!isTemp)
 		{
-			_lastStoreTime.put(bot.getObjectId(), nowMs - Rnd.get(60000));
-		}
-		else if ((nowMs - lastStore) >= 120000L)
-		{
-			_lastStoreTime.put(bot.getObjectId(), nowMs);
-			try
+			final long nowMs = System.currentTimeMillis();
+			final Long lastStore = _lastStoreTime.get(bot.getObjectId());
+			if (lastStore == null)
 			{
-				bot.storeMe();
+				_lastStoreTime.put(bot.getObjectId(), nowMs - Rnd.get(60000));
 			}
-			catch (Exception e)
+			else if ((nowMs - lastStore) >= 120000L)
 			{
-				LOGGER.log(Level.WARNING, "AiBotManager: Failed storing bot " + bot.getName(), e);
+				_lastStoreTime.put(bot.getObjectId(), nowMs);
+				try
+				{
+					bot.storeMe();
+				}
+				catch (Exception e)
+				{
+					LOGGER.log(Level.WARNING, "AiBotManager: Failed storing bot " + bot.getName(), e);
+				}
 			}
 		}
 		
@@ -861,7 +1162,10 @@ public class AiBotManager
 			}
 			syncCombatSkills(bot);
 			bot.broadcastUserInfo();
-			bot.store(false);
+			if (!isTempBot(bot))
+			{
+				bot.store(false);
+			}
 		}
 	}
 	
@@ -883,6 +1187,11 @@ public class AiBotManager
 		final long have = bot.getInventory().getInventoryItemCount(SOUL_ORE_ID, -1);
 		if (have >= SOUL_ORE_MIN)
 		{
+			return;
+		}
+		if (isTempBot(bot))
+		{
+			bot.getInventory().addItem(ItemProcessType.REWARD, SOUL_ORE_ID, (int) (SOUL_ORE_TARGET - have), bot, null);
 			return;
 		}
 		final int qty = (int) Math.min(SOUL_ORE_TARGET - have, bot.getAdena() / SOUL_ORE_PRICE);
@@ -2063,7 +2372,7 @@ public class AiBotManager
 		
 		final List<Player> list = new ArrayList<>(_bots.values());
 		final Player bot = list.get(Rnd.get(list.size()));
-		if (!bot.isOnline())
+		if (!bot.isOnline() || isTempBot(bot))
 		{
 			return;
 		}
