@@ -1198,16 +1198,16 @@ public class Attackable extends Npc
 		dropFestivalAdena(mainDamageDealer);
 	}
 	
-	/** Regular monsters: 1% for 1-3 Festival Adena. Champions: 2% for 2-5. Raid bosses use BossDropList instead. */
+	/** Regular monsters: 2% for 1-5 Festival Adena. Champions: 6% for 5-15. Raid bosses use BossDropList instead. */
 	private void dropFestivalAdena(Creature mainDamageDealer)
 	{
 		final Player player = (mainDamageDealer == null) ? null : mainDamageDealer.asPlayer();
-		if ((player == null) || !isMonster() || _isRaid || _isRaidMinion || (Rnd.get(100) >= (_champion ? 2 : 1)))
+		if ((player == null) || !isMonster() || _isRaid || _isRaidMinion || (Rnd.get(100) >= (_champion ? 6 : 2)))
 		{
 			return;
 		}
 		
-		final ItemHolder drop = new ItemHolder(6673, _champion ? Rnd.get(2, 5) : Rnd.get(1, 3));
+		final ItemHolder drop = new ItemHolder(6673, _champion ? Rnd.get(5, 15) : Rnd.get(1, 5));
 		CharacterChronicleManager.getInstance().onItemDrop(player, this, drop);
 		if (PlayerConfig.AUTO_LOOT || isFlying())
 		{
